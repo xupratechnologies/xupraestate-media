@@ -1,0 +1,42 @@
+id: en-c11-first-24-hours
+idioma: en
+caption: |
+  A new lead just came in. What you do in the next 24 hours decides the rest 📲
+
+  Not a script, a routine. Five small things that take minutes and make you the agent they remember 👇
+
+  Which one do you skip when you are busy? 💬
+
+  —
+  14 days free, no credit card. Link in bio.
+hashtags: [realestateagent, realtor, realtorlife, realtortips, newleads, followup, latinorealtors, xupraestate]
+laminas:
+- tipo: portada
+  etiqueta: Tips
+  kick: new lead
+  titulo: "The first\n*24 hours* with\na new lead"
+  texto: Five small things that make you the agent they remember.
+  personaje: telefono.jpg
+- tipo: punto
+  chip: Right away
+  titulo: "Answer while\nthey still care"
+  texto: The moment they wrote to you is the moment they are *thinking about moving*. Reply now, even if it is only to set a time to talk.
+- tipo: punto
+  chip: The call
+  titulo: "Ask before\nyou pitch"
+  texto: "When do they want to move, what is the budget, who else decides. *Listen first.* The houses come later."
+- tipo: punto
+  chip: Write it down
+  titulo: "Save it before\nyou forget it"
+  texto: Name, phone, where they came from and what they are looking for. *One minute now* saves you asking twice.
+- tipo: punto
+  chip: Give value
+  titulo: "Send something\nuseful today"
+  texto: Two listings that fit, or a short note about the area. *Something they can use*, not "just checking in".
+- tipo: punto
+  chip: Next step
+  titulo: "Set the date of\nyour next contact"
+  texto: Before the day ends, every new lead needs *a next action and a date*. Otherwise it is already going cold.
+- tipo: cierre
+  titulo: "From first message to *next step*, in one place"
+  texto: Paste the chat or dictate a note, and XupraEstate creates the client and suggests the next step for you.
