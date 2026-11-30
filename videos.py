@@ -141,7 +141,10 @@ def al_dia(video):
 
 def volumen(ruta):
     """(media, pico) en dB segun ffmpeg, o None si no se pudo medir."""
-    salida = subprocess.run(["ffmpeg", "-hide_banner", "-i", ruta, "-af", "volumedetect", "-vn", "-f", "null", "-"],
+    ffmpeg = shutil.which("ffmpeg")
+    if not ffmpeg:
+        return None                      # sin medir no se guarda: ver problemas_de_sonido
+    salida = subprocess.run([ffmpeg, "-hide_banner", "-i", ruta, "-af", "volumedetect", "-vn", "-f", "null", "-"],
                             capture_output=True, text=True).stderr
     media = re.search(r"mean_volume: (-?[\d.]+) dB", salida)
     pico = re.search(r"max_volume: (-?[\d.]+) dB", salida)
