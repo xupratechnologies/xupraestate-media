@@ -1,0 +1,35 @@
+id: en-v03-listing-appointment
+idioma: en
+tema: noche
+caption: |
+  5 things to bring to a listing appointment 📋
+
+  A seller decides in the first meeting whether you are the agent or just one of three. Walk in with these five and you are already ahead 👇
+
+  Which one do you never leave without? 💬
+
+  —
+  14 days free, no credit card. Link in bio.
+hashtags: [realestateagent, realtor, realtorlife, realtortips, listingagent, listingappointment, latinorealtors, xupraestate]
+chip: Save this
+gancho: "5 things to bring to a *listing appointment*"
+sub: Walk in prepared.
+etiqueta: Bring
+burbuja: false
+puntos:
+- cat: The numbers
+  titulo: Recent sales nearby
+  texto: "Three to five recent sales, *printed*. Sellers trust what they can hold in their hands."
+- cat: The price
+  titulo: A range, not a number
+  texto: "Show a price range and *the reasoning behind it*. One number sounds like a guess."
+- cat: The plan
+  titulo: Your first two weeks
+  texto: "Photos, where it will be listed, the first showings. *One page*, no more."
+- cat: The questions
+  titulo: Ask before you pitch
+  texto: "Why are they selling, by when, what would make them say yes. *Listen first.*"
+- cat: The next step
+  titulo: Leave with a date
+  texto: "Agree on *when you will talk again* and who else has to decide."
+cierre: "Every seller, *one clear next step*"
