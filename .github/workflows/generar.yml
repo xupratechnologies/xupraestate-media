@@ -11,6 +11,8 @@ on:
     branches: [main]
     paths:
       - "contenido/**"
+      - "borradores/**"
+      - "recibir.py"
       - "videos/**"
       - "video/**"
       - "videos.py"
@@ -86,6 +88,10 @@ jobs:
             python videos.py
           fi
 
+      # Los episodios de la serie "What if...?" que dejo la tarea programada.
+      - name: Recibir episodios de la serie
+        run: python recibir.py
+
       # Si una imagen quedo mal o falta, la cola no se toca: la corrida falla aqui.
       - name: Revisar la cola completa
         run: python publicar.py --revisar
@@ -103,7 +109,7 @@ jobs:
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add posts cola.yaml calendario.json reels
+          git add -A posts cola.yaml calendario.json reels borradores serie
           if git diff --cached --quiet; then
             echo "nada nuevo que guardar"
             echo "hubo=no" >> "$GITHUB_OUTPUT"

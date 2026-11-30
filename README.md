@@ -156,6 +156,21 @@ quede cerca de -19 dB no se guarda.
 Los videos narrados, con voz y pantallas grabadas de la app, no se generan
 aquí: se hacen aparte y se suben ya hechos a `reels/`.
 
+## La serie "What if…?" se hace sola
+
+Una tarea programada en la nube de Claude hace un episodio (video Toy Planet con
+voz y música) y sube solo un borrador `borradores/epNN_tema.yaml` con la dirección
+del video. GitHub lo recibe (`recibir.py`): baja el video, comprueba tamaño,
+duración y volumen, lo deja en `reels/`, guarda su texto en `serie/hechos/` y lo
+coloca en la cola unos posts más adelante, nunca pegado a otro video.
+
+La dirección creativa, los temas y lo que se puede decir de la app están en
+`serie/GUIA.md`: para cambiar cómo salen los episodios, se edita ese archivo.
+`serie/episodios.yaml` lleva la lista de los ya hechos.
+
+Para quitar un episodio antes de que salga: borra su línea `- episodio: …` de
+`cola.yaml`.
+
 ## Añadir posts
 
 - **Imagen o carrusel:** crea `contenido/<id>.yaml` y súbelo. GitHub dibuja las

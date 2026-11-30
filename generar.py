@@ -298,7 +298,7 @@ def encolar_nuevos(posts, cola=os.path.join(RAIZ, "cola.yaml")):
     import yaml
     with open(cola, encoding="utf-8") as fh:
         texto = fh.read()
-    ya = {str(f.get("contenido") or f.get("video") or f.get("id")) for f in (yaml.safe_load(texto) or [])}
+    ya = {str(f.get("contenido") or f.get("video") or f.get("episodio") or f.get("id")) for f in (yaml.safe_load(texto) or [])}
     nuevos = [p["id"] for p in posts if p["id"] not in ya]
     if nuevos:
         with open(cola, "w", encoding="utf-8", newline="\n") as fh:

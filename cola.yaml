@@ -21,6 +21,8 @@
 # POSTS DE IMAGEN
 #   - video: <id>       un video de lista: su texto esta en videos/<id>.yaml y
 #                       lo arma videos.py, solo, en GitHub.
+#   - episodio: <id>    un episodio de la serie "What if...?": lo recibe recibir.py
+#                       de la tarea programada y lo coloca el solo en la cola.
 #   - contenido: <id>   toma todo de contenido/<id>.yaml (el texto de las
 #                       laminas, el caption y los hashtags). Las imagenes las
 #                       dibuja generar.py, solo, en GitHub. Un post nuevo se

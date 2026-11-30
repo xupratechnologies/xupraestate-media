@@ -65,6 +65,17 @@ def desde_contenido(fila, raiz=RAIZ):
     contenido/<id>.yaml: el post se escribe en un solo sitio y generar.py dibuja
     sus imagenes. Las demas filas (los videos) se devuelven tal cual."""
     import yaml
+    if fila.get("episodio"):
+        # Un episodio de la serie "What if...?": lo deja la tarea programada y
+        # recibir.py lo baja a reels/ y guarda su texto en serie/hechos/.
+        ident = str(fila["episodio"])
+        ruta = os.path.join(raiz, "serie", "hechos", f"{ident}.yaml")
+        post = {}
+        if os.path.isfile(ruta):
+            with open(ruta, encoding="utf-8") as fh:
+                post = yaml.safe_load(fh) or {}
+        return {"id": ident, "tipo": "reel", "archivos": [f"reels/{ident}.mp4"],
+                "caption": post.get("caption", ""), "hashtags": post.get("hashtags") or []}
     if fila.get("video"):
         # Un video de lista: el texto del post vive en videos/<id>.yaml y el
         # archivo lo arma videos.py en reels/<id>.mp4.

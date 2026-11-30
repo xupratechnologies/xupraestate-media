@@ -213,6 +213,54 @@ def test_un_video_entra_a_la_cola_y_la_cola_lo_entiende():
         assert "no existe reels/v-prueba.mp4" in " ".join(p.problemas_de([fila], raiz))   # sin el archivo armado no se publica
 
 
+def test_un_borrador_de_la_serie_se_revisa_antes_de_bajarlo():
+    import recibir as r
+    bueno = {"titulo": "What if 2", "video_url": "https://d2ol7oe51mr4n9.cloudfront.net/user_x/abc.mp4", "caption": "hola", "hashtags": ["a"]}
+    assert r.problemas_del_borrador("ep02_open_house", bueno) == []
+    assert "epNN_tema" in " ".join(r.problemas_del_borrador("Episodio 2", bueno))
+    for url in ("http://d2ol7oe51mr4n9.cloudfront.net/a.mp4", "https://evil.example.com/a.mp4", "https://x.cloudfront.net/a.zip", ""):
+        assert "video_url" in " ".join(r.problemas_del_borrador("ep02_x_y", dict(bueno, video_url=url))), url
+    assert "falta caption" in " ".join(r.problemas_del_borrador("ep02_x_y", dict(bueno, caption="")))
+    assert "2200" in " ".join(r.problemas_del_borrador("ep02_x_y", dict(bueno, caption="x" * 2300)))
+
+
+def test_un_video_que_no_sirve_no_entra():
+    import recibir as r
+    bien = {"ancho": 1080, "alto": 1920, "duracion": 52.0, "sonido": True, "media": -20.6, "pico": -1.2}
+    assert r.problemas_del_video(bien) == []
+    assert "no 1080x1920" in r.problemas_del_video(dict(bien, ancho=1920, alto=1080))[0]
+    assert "dura" in r.problemas_del_video(dict(bien, duracion=12.0))[0]
+    assert "no tiene sonido" in r.problemas_del_video(dict(bien, sonido=False, media=None))[0]
+    assert "volumen medio" in r.problemas_del_video(dict(bien, media=-34.0))[0]
+    assert "satura" in r.problemas_del_video(dict(bien, pico=0.0))[0]
+
+
+def test_el_episodio_entra_pronto_pero_nunca_pegado_a_otro_video():
+    import recibir as r
+    V, I, E = "- id: v{}NLX  tipo: reel".replace("NLX", chr(10)), "- contenido: i{}", "- episodio: e{}"
+    cola = [V.format(1), I.format(1), V.format(2), I.format(2), I.format(3), V.format(3), I.format(4), I.format(5)]
+    # nada publicado: salen primero los dos siguientes; el primer hueco entre dos imagenes es el 4
+    assert r.donde_poner(cola, {}) == 4
+    # con el primero publicado, el hueco sigue siendo el mismo
+    assert r.donde_poner(cola, {"v1": {}}) == 4
+    # si ya hay un episodio cerca, se va mas lejos
+    con_episodio = cola[:4] + [E.format(1)] + cola[4:]
+    assert r.donde_poner(con_episodio, {}) == 8
+    # una cola de solo videos: al final
+    assert r.donde_poner([V.format(1), V.format(2)], {}) == 2
+    assert r.es_video(E.format(1)) and r.es_video("- video: x") and not r.es_video(I.format(1))
+    assert r.es_de_la_serie("- id: aNLX  tipo: reelNLX  serie: what_if".replace("NLX", chr(10))) and not r.es_de_la_serie(V.format(1))
+    with tempfile.TemporaryDirectory() as raiz:
+        ruta, pub = os.path.join(raiz, "cola.yaml"), os.path.join(raiz, "publicados.json")
+        with open(ruta, "w", encoding="utf-8") as fh:
+            fh.write("# cabecera" + chr(10) + chr(10) + (chr(10) * 2).join(cola) + chr(10))
+        assert r.encolar("ep02_x", ruta, pub) == 5 and r.encolar("ep02_x", ruta, pub) is None
+        cabeza, bloques = r.bloques_de(open(ruta, encoding="utf-8").read())
+        assert cabeza == "# cabecera" and bloques[4] == "- episodio: ep02_x" and len(bloques) == 9
+        fila = p.desde_contenido({"episodio": "ep02_x"}, raiz)
+        assert fila["tipo"] == "reel" and fila["archivos"] == ["reels/ep02_x.mp4"]
+
+
 def json_texto(d):
     import json
     return json.dumps(d)
