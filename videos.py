@@ -190,15 +190,18 @@ def armar(video):
 
 
 def encolar_nuevos(videos, cola=os.path.join(RAIZ, "cola.yaml")):
-    """Anade al final de la cola los videos que aun no estan en ella. Devuelve cuales."""
-    import yaml
+    """Mete en la cola los videos que aun no estan: hacia el final y, si se puede,
+    entre dos imagenes, para que no salgan dos videos seguidos. Devuelve cuales."""
+    import recibir
     with open(cola, encoding="utf-8") as fh:
-        texto = fh.read()
-    ya = {str(f.get("video") or f.get("contenido") or f.get("episodio") or f.get("id")) for f in (yaml.safe_load(texto) or [])}
+        cabeza, bloques = recibir.bloques_de(fh.read())
+    ya = {recibir.id_de(b) for b in bloques}
     nuevos = [v["id"] for v in videos if v["id"] not in ya]
+    for i in nuevos:
+        bloques.insert(recibir.donde_poner_al_final(bloques), f"- video: {i}")
     if nuevos:
         with open(cola, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(texto.rstrip() + "\n" + "".join(f"- video: {i}\n" for i in nuevos))
+            fh.write((cabeza + "\n\n" if cabeza else "") + "\n\n".join(bloques) + "\n")
     return nuevos
 
 
@@ -209,27 +212,37 @@ def main():
     args = ap.parse_args()
 
     videos = [leer_video(r) for r in archivos_de_texto()]
-    problemas = [m for v in videos for m in problemas_del_video(v)]
     ids = [v["id"] for v in videos]
-    problemas += [f"{i}: id repetido" for i in sorted({i for i in ids if ids.count(i) > 1})]
-    if problemas:
-        print("\n".join(problemas))
-        sys.exit(1)
+    problemas, buenos = [], []
+    for video in videos:
+        malos = problemas_del_video(video)
+        if ids.count(video["id"]) > 1:
+            malos.append(f"{video['id']}: id repetido")
+        problemas += malos
+        if not malos:
+            buenos.append(video)
     if args.revisar:
+        if problemas:
+            print("\n".join(problemas))
+            sys.exit(1)
         print(f"videos correctos: {len(videos)}")
         return
 
-    pendientes = videos if args.todo else [v for v in videos if not al_dia(v)]
+    # Un video mal escrito se salta: los demas se arman y entran a la cola.
+    pendientes = buenos if args.todo else [v for v in buenos if not al_dia(v)]
     if not pendientes:
-        print(f"nada que armar: los {len(videos)} videos estan al dia")
+        print(f"nada que armar: {len(buenos)} videos al dia")
     for video in pendientes:
         problemas += armar(video)
-    if problemas:
-        print("\n".join(problemas))
-        sys.exit(1)
-    nuevos = encolar_nuevos(videos)
+    nuevos = encolar_nuevos([v for v in buenos if al_dia(v)])
     if nuevos:
-        print("anadidos al final de la cola: " + ", ".join(nuevos))
+        print("anadidos a la cola: " + ", ".join(nuevos))
+    os.makedirs(os.path.join(RAIZ, "problemas"), exist_ok=True)
+    with open(os.path.join(RAIZ, "problemas", "videos.txt"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("".join(p + "\n" for p in problemas))
+    if problemas:
+        print("\n".join("::error::" + m for m in problemas))
+        sys.exit(1)
 
 
 if __name__ == "__main__":

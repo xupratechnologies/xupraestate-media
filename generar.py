@@ -10,6 +10,10 @@ con escribir su archivo de texto: nadie tiene que abrir un programa de diseno.
     python generar.py              genera lo que haya cambiado
     python generar.py --todo       regenera todo
     python generar.py --revisar    solo comprueba los archivos de contenido
+    python generar.py --estado     cuantos posts faltan por salir y de que tratan
+
+Un post mal escrito no detiene a los demas: se salta, queda anotado en
+problemas/imagenes.txt y la corrida termina en rojo.
 
 El texto nunca lo dibuja un modelo de IA: sale tal cual esta escrito.
 Los videos no se fabrican aqui (llevan voz y pantallas grabadas): se suben ya
@@ -40,6 +44,60 @@ FIJOS = {
 }
 ARCHIVOS_DE_LAMINA = (("personaje", "personajes"), ("pantalla", "pantallas"), ("foto", "fotos"))
 COLORES = {"rojo": "#EF4444", "amarillo": "#F59E0B", "verde": "#10B981", "azul": "#3B82F6", "teal": "#0EA5A0"}
+
+
+# Lo que cabe en cada lamina: (lineas de titulo, letras por linea, letras de texto).
+# Son los tamanos mas largos ya dibujados y revisados; el navegador vuelve a
+# comprobarlo al dibujar. "+p" = con personaje, "+f" = con franja de foto.
+CABE = {
+    "portada": (3, 18, 90), "portada+p": (3, 14, 57),
+    "punto": (2, 18, 170), "punto+p": (2, 14, 122), "punto+f": (2, 14, 116),
+    "mensaje": (0, 0, 175), "mensaje+p": (0, 0, 110), "mensaje+f": (0, 0, 110),
+    "pantalla": (2, 21, 74), "frase": (2, 29, 64), "cierre": (1, 51, 117),
+}
+MAX_CHIP, MAX_KICK, MAX_ETIQUETA, MAX_LISTA, MAX_FILAS = 20, 25, 10, 25, 3
+PROBLEMAS = os.path.join(RAIZ, "problemas")
+
+
+def largo(texto):
+    """Las letras que se ven: los asteriscos de *acento* no cuentan."""
+    return len(str(texto or "").replace("*", "").strip())
+
+
+def problemas_de_tamano(lam):
+    """Los textos de la lamina que no caben en su sitio."""
+    tipo = lam["tipo"]
+    clave = tipo
+    if lam.get("personaje") and tipo in ("portada", "punto", "mensaje"):
+        clave += "+p"
+    elif lam.get("foto") and tipo in ("punto", "mensaje"):
+        clave += "+f"
+    lineas, por_linea, texto = CABE[clave]
+    malos = []
+    titulo = [x for x in str(lam.get("titulo") or "").split("\n") if x.strip()]
+    if lineas and len(titulo) > lineas:
+        malos.append(f"el titulo tiene {len(titulo)} lineas (maximo {lineas})")
+    if lineas and titulo and max(largo(x) for x in titulo) > por_linea:
+        malos.append(f"una linea del titulo tiene {max(largo(x) for x in titulo)} letras (maximo {por_linea})")
+    if largo(lam.get("texto")) > texto:
+        malos.append(f"el texto tiene {largo(lam.get('texto'))} letras (maximo {texto})")
+    for campo, tope in (("chip", MAX_CHIP), ("kick", MAX_KICK), ("etiqueta", MAX_ETIQUETA)):
+        if largo(lam.get(campo)) > tope:
+            malos.append(f"{campo} tiene {largo(lam.get(campo))} letras (maximo {tope})")
+    filas = lam.get("lista") or []
+    if len(filas) > MAX_FILAS:
+        malos.append(f"la lista tiene {len(filas)} filas (maximo {MAX_FILAS})")
+    for fila in filas:
+        if largo((fila or {}).get("texto")) > MAX_LISTA:
+            malos.append(f"una fila de la lista tiene {largo(fila.get('texto'))} letras (maximo {MAX_LISTA})")
+    return malos
+
+
+def anotar_problemas(nombre, problemas):
+    """Deja lo que fallo en problemas/<nombre>.txt (vacio = nada), para quien escribe los posts."""
+    os.makedirs(PROBLEMAS, exist_ok=True)
+    with open(os.path.join(PROBLEMAS, f"{nombre}.txt"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("".join(p + "\n" for p in problemas))
 
 
 def leer_yaml(ruta):
@@ -74,6 +132,11 @@ def problemas_del_post(post, plantilla=PLANTILLA):
         malos.append(f"{pid}: idioma debe ser en o es")
     if not str(post.get("caption", "")).strip():
         malos.append(f"{pid}: falta caption")
+    etiquetas = post.get("hashtags") or []
+    if not isinstance(etiquetas, list) or len(etiquetas) > 30:
+        malos.append(f"{pid}: hashtags debe ser una lista de hasta 30")
+    elif len(str(post.get("caption", ""))) + sum(len(str(e)) + 2 for e in etiquetas) > 2200:
+        malos.append(f"{pid}: el texto del post pasa de 2200 caracteres")
     if not 1 <= len(laminas) <= 10:
         malos.append(f"{pid}: un post lleva de 1 a 10 laminas, tiene {len(laminas)}")
     for n, lam in enumerate(laminas, 1):
@@ -101,6 +164,7 @@ def problemas_del_post(post, plantilla=PLANTILLA):
         for fila in lam.get("lista") or []:
             if (fila or {}).get("color", "teal") not in COLORES:
                 malos.append(f"{pid}: lamina {n}: color debe ser uno de {', '.join(COLORES)}")
+        malos += [f"{pid}: lamina {n}: {m}" for m in problemas_de_tamano(lam)]
     return malos
 
 
@@ -306,34 +370,72 @@ def encolar_nuevos(posts, cola=os.path.join(RAIZ, "cola.yaml")):
     return nuevos
 
 
+def estado(posts):
+    """Lo que necesita saber quien va a escribir posts nuevos: cuanto hay en espera y de que."""
+    import recibir
+    with open(os.path.join(RAIZ, "cola.yaml"), encoding="utf-8") as fh:
+        _, bloques = recibir.bloques_de(fh.read())
+    try:
+        with open(os.path.join(RAIZ, "publicados.json"), encoding="utf-8") as fh:
+            publicados = json.load(fh)
+    except (OSError, ValueError):
+        publicados = {}
+    espera = [b for b in bloques if recibir.id_de(b) not in publicados]
+    videos = sum(1 for b in espera if recibir.es_video(b))
+    print(f"en espera: {len(espera)} posts ({len(espera) - videos} de imagen, {videos} videos)")
+    print(f"publicados: {len(publicados)}")
+    print("posts de imagen ya escritos (id | tema | laminas | titulo):")
+    for post in posts:
+        laminas = post.get("laminas") or []
+        titulo = " ".join(str((laminas[0] if laminas else {}).get("titulo", "")).split()).replace("*", "")
+        forma = " ".join(str(l.get("tipo", "?"))[:3] + ("+p" if l.get("personaje") else "") + ("+f" if l.get("foto") else "") for l in laminas)
+        print(f"  {post['id']} | {post.get('tema', 'noche')} | {forma} | {titulo}")
+    print("videos de lista ya escritos (id | tema | gancho):")
+    for ruta in sorted(glob.glob(os.path.join(RAIZ, "videos", "*.yaml"))):
+        v = leer_yaml(ruta)
+        print(f"  {os.path.splitext(os.path.basename(ruta))[0]} | {v.get('tema', 'noche')} | {str(v.get('gancho', '')).replace('*', '')}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--todo", action="store_true", help="regenerar todos los posts")
     ap.add_argument("--revisar", action="store_true", help="solo comprobar los archivos de contenido")
+    ap.add_argument("--estado", action="store_true", help="cuantos posts faltan por salir y de que tratan")
     args = ap.parse_args()
 
     posts = [leer_post(r) for r in archivos_de_contenido()]
-    problemas = [m for post in posts for m in problemas_del_post(post)]
     ids = [p["id"] for p in posts]
-    problemas += [f"{i}: id repetido" for i in sorted({i for i in ids if ids.count(i) > 1})]
-    if problemas:
-        print("\n".join(problemas))
-        sys.exit(1)
-    if args.revisar:
-        print(f"contenido correcto: {len(posts)} posts")
+    problemas, buenos = [], []
+    for post in posts:
+        malos = problemas_del_post(post)
+        if ids.count(post["id"]) > 1:
+            malos.append(f"{post['id']}: id repetido")
+        problemas += malos
+        if not malos:
+            buenos.append(post)
+    if args.estado:
+        estado(posts)
         return
-
-    pendientes = posts if args.todo else [p for p in posts if not al_dia(p)]
-    if not pendientes:
-        print(f"nada que generar: los {len(posts)} posts estan al dia")
-    else:
-        problemas = generar(pendientes)
+    if args.revisar:
         if problemas:
             print("\n".join(problemas))
             sys.exit(1)
-    nuevos = encolar_nuevos(posts)
+        print(f"contenido correcto: {len(posts)} posts")
+        return
+
+    # Un post mal escrito se salta: los demas se dibujan y entran a la cola.
+    pendientes = buenos if args.todo else [p for p in buenos if not al_dia(p)]
+    if not pendientes:
+        print(f"nada que generar: {len(buenos)} posts al dia")
+    else:
+        problemas += generar(pendientes)
+    nuevos = encolar_nuevos([p for p in buenos if al_dia(p)])
     if nuevos:
         print("anadidos al final de la cola: " + ", ".join(nuevos))
+    anotar_problemas("imagenes", problemas)
+    if problemas:
+        print("\n".join("::error::" + m for m in problemas))
+        sys.exit(1)
 
 
 if __name__ == "__main__":

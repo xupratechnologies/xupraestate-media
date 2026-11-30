@@ -164,6 +164,19 @@ def donde_poner(bloques, publicados):
     return len(bloques)
 
 
+def donde_poner_al_final(bloques):
+    """La posicion de un video de lista nuevo: hacia el final de la cola y, si se
+    puede, entre dos imagenes (los posts de imagen de la semana ya entraron)."""
+    n = len(bloques)
+    for pos in (n - 2, n - 1, n, n - 3, n - 4):
+        if pos < 1:
+            continue
+        vecinos = [bloques[i] for i in (pos - 1, pos) if 0 <= i < n]
+        if not any(es_video(v) for v in vecinos):
+            return pos
+    return n
+
+
 def encolar(nombre, cola=COLA, publicados_json=PUBLICADOS):
     with open(cola, encoding="utf-8") as fh:
         cabeza, bloques = bloques_de(fh.read())

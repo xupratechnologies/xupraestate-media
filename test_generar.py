@@ -109,10 +109,55 @@ def test_la_cola_lee_el_post_desde_su_archivo_de_contenido():
 def test_todo_el_contenido_real_esta_bien():
     # Un post recien escrito aun no esta en la cola: ponerlo es trabajo del
     # generador, y la revision de la cola corre despues de el.
+    # En GitHub no se comprueba aqui: alli un post mal escrito se salta sin
+    # detener a los demas, y eso lo decide generar.py.
+    if os.environ.get("GITHUB_ACTIONS"):
+        return
     posts = [g.leer_post(r) for r in g.archivos_de_contenido()]
     assert posts, "no hay contenido"
     for post in posts:
         assert g.problemas_del_post(post) == [], post["id"]
+
+
+def test_un_texto_que_no_cabe_se_detecta_sin_abrir_el_navegador():
+    def malos(lam):
+        return " ".join(g.problemas_de_tamano(lam))
+    assert malos({"tipo": "portada", "titulo": "Short *title*\nsecond line", "texto": "x" * 90}) == ""
+    assert "4 lineas" in malos({"tipo": "portada", "titulo": "a\nb\nc\nd"})
+    assert "19 letras" in malos({"tipo": "portada", "titulo": "x" * 19})
+    assert malos({"tipo": "portada", "titulo": "*" + "x" * 18 + "*"}) == ""          # los asteriscos no cuentan
+    assert "maximo 14" in malos({"tipo": "portada", "titulo": "x" * 15, "personaje": "llave.jpg"})
+    assert malos({"tipo": "portada", "titulo": "x" * 18, "foto": "sala.jpg"}) == ""  # la foto de portada va de fondo
+    assert "maximo 116" in malos({"tipo": "punto", "titulo": "a", "texto": "x" * 117, "foto": "sala.jpg"})
+    assert "maximo 122" in malos({"tipo": "punto", "titulo": "a", "texto": "x" * 123, "personaje": "llave.jpg"})
+    assert malos({"tipo": "punto", "titulo": "a", "texto": "x" * 170}) == ""
+    assert "maximo 175" in malos({"tipo": "mensaje", "texto": "x" * 176})
+    assert "chip" in malos({"tipo": "punto", "titulo": "a", "chip": "x" * 21})
+    assert "4 filas" in malos({"tipo": "punto", "titulo": "a", "lista": [{"texto": "a"}] * 4})
+    post = post_de_prueba()
+    post["hashtags"] = ["x"] * 31
+    assert "hasta 30" in " ".join(g.problemas_del_post(post))
+    post["hashtags"], post["caption"] = ["x"], "y" * 2200
+    assert "2200" in " ".join(g.problemas_del_post(post))
+
+
+def test_un_video_de_lista_nuevo_queda_entre_dos_imagenes():
+    import recibir as r
+    import videos as v
+    I, V = "- contenido: i{}", "- video: v{}"
+    # la semana dejo cuatro imagenes al final: el video va en medio de ellas
+    assert r.donde_poner_al_final([V.format(1), I.format(1), I.format(2), I.format(3), I.format(4)]) == 3
+    # si el final de la cola son videos, se busca un hueco antes
+    assert r.donde_poner_al_final([I.format(1), I.format(2), I.format(3), V.format(1)]) == 2
+    assert r.donde_poner_al_final([]) == 0 and r.donde_poner_al_final([V.format(1)]) == 1
+    with tempfile.TemporaryDirectory() as raiz:
+        cola = os.path.join(raiz, "cola.yaml")
+        with open(cola, "w", encoding="utf-8") as fh:
+            fh.write("# cabecera\n\n- video: a\n- contenido: b\n- contenido: c\n- contenido: d\n")
+        assert v.encolar_nuevos([{"id": "nuevo"}], cola) == ["nuevo"]
+        with open(cola, encoding="utf-8") as fh:
+            cabeza, bloques = r.bloques_de(fh.read())
+        assert cabeza == "# cabecera" and bloques == ["- video: a", "- contenido: b", "- video: nuevo", "- contenido: c", "- contenido: d"]
 
 
 def test_el_calendario_junta_la_cola_y_lo_publicado():

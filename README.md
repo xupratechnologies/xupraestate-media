@@ -171,6 +171,20 @@ La dirección creativa, los temas y lo que se puede decir de la app están en
 Para quitar un episodio antes de que salga: borra su línea `- episodio: …` de
 `cola.yaml`.
 
+## Los posts de la semana se escriben solos
+
+Una tarea programada en la nube de Claude ("XupraEstate - posts de la semana")
+escribe cada domingo cuatro posts de imagen y un video de lista, siguiendo
+`GUIA-POSTS.md`, y sube solo sus archivos de texto. GitHub hace lo demás. Para
+cambiar de qué se habla o cómo, se edita `GUIA-POSTS.md`.
+
+- Si hay 35 posts o más en espera, esa semana no escribe nada.
+- `python generar.py --estado` dice cuántos posts faltan por salir y de qué tratan.
+- Los textos tienen tope de largo por lámina (`CABE` en `generar.py`).
+- Un post o video mal escrito **se salta sin detener a los demás**: queda
+  anotado en `problemas/` y la corrida termina en rojo. La tarea lo corrige o lo
+  borra la semana siguiente.
+
 ## Añadir posts
 
 - **Imagen o carrusel:** crea `contenido/<id>.yaml` y súbelo. GitHub dibuja las
