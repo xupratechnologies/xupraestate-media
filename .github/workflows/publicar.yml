@@ -32,6 +32,7 @@ concurrency:
 
 permissions:
   contents: write     # para anotar lo publicado en publicados.json
+  pages: write        # para que la pagina del calendario muestre lo publicado
 
 jobs:
   publicar:
@@ -95,12 +96,22 @@ jobs:
 
       # publicados.json es la unica memoria de lo que ya salio. Si este paso
       # falla, manana se repetiria el mismo post: por eso reintenta.
+      # La pagina del calendario (index.html) lee este archivo.
+      - name: Actualizar el calendario
+        env:
+          FB_PAGE_TOKEN:  ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID:     ${{ secrets.IG_USER_ID }}
+          POSTS_POR_DIA:  ${{ vars.POSTS_POR_DIA }}
+        run: python calendario.py
+
       - name: Anotar lo publicado
+        id: anotar
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add publicados.json
+          git add publicados.json calendario.json
           if git diff --cached --quiet; then echo "nada que anotar"; exit 0; fi
+          echo "hubo=si" >> "$GITHUB_OUTPUT"
           git commit -m "Publicado $(TZ=America/New_York date +%F)"
           for i in 1 2 3 4 5; do
             git push && exit 0
@@ -109,6 +120,13 @@ jobs:
           done
           echo "::error::No se pudo guardar publicados.json: el post de hoy podria repetirse manana."
           exit 1
+
+      # Lo que sube un robot no dispara GitHub Pages por si solo.
+      - name: Publicar el calendario en GitHub Pages
+        if: steps.anotar.outputs.hubo == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --jq .status
 
       # Va al final y con always() para que nunca impida publicar el post del
       # dia. Pone el job en rojo cuando quedan pocos posts: GitHub manda un

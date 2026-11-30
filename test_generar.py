@@ -115,6 +115,28 @@ def test_todo_el_contenido_real_esta_bien():
         assert g.problemas_del_post(post) == [], post["id"]
 
 
+def test_el_calendario_junta_la_cola_y_lo_publicado():
+    import calendario as c
+    import datetime
+    cola = [
+        {"id": "v", "tipo": "reel", "archivos": ["reels/v.mp4"], "caption": chr(10).join(["", "Primera linea", "segunda"]), "hashtags": ["a"]},
+        {"id": "f", "tipo": "foto", "archivos": ["posts/f/1.jpg"], "caption": "Foto"},
+    ]
+    d = c.armar(cola, {"v": {"fecha": "2026-12-01", "media_id": "1", "enlace": "https://x"}}, 2, "", datetime.datetime(2026, 12, 2, 9, 0))
+    assert d["por_dia"] == 2 and d["horas"] == ["12:30", "19:00"] and d["conectado"] is False
+    assert d["posts"][0]["portada"] == "reels/portadas/v.jpg" and d["posts"][1]["portada"] == "posts/f/1.jpg"
+    assert d["posts"][0]["titulo"] == "Primera linea"
+    assert d["posts"][0]["publicado"] == {"fecha": "2026-12-01", "enlace": "https://x"} and d["posts"][1]["publicado"] is None
+    assert "media_id" not in json_texto(d) and c.armar(cola, {}, 1, "x", datetime.datetime(2026, 12, 2))["horas"] == ["19:00"]
+    otra = dict(d, generado="otra hora")
+    assert c.igual_salvo_la_hora(d, otra) and not c.igual_salvo_la_hora(d, dict(d, por_dia=1))
+
+
+def json_texto(d):
+    import json
+    return json.dumps(d)
+
+
 if __name__ == "__main__":
     pruebas = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for prueba in pruebas:

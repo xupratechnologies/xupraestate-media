@@ -36,6 +36,12 @@ sale al día siguiente.
 | `publicados.json` | lo que ya salió (lo escribe el robot; no editar a mano) |
 | `publicar.py` | el publicador |
 
+## Calendario
+
+https://xupratechnologies.github.io/xupraestate-media/ muestra qué post sale cada
+día, con su imagen y su texto, y lo que ya se publicó. Lee `calendario.json`, que
+los dos workflows rehacen (`calendario.py`), así que siempre refleja la cola real.
+
 ## Las imágenes se hacen solas
 
 Un post de imagen es un archivo de texto en `contenido/`. Al subirlo, GitHub

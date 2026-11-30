@@ -12,6 +12,8 @@ on:
       - "contenido/**"
       - "plantilla/**"
       - "generar.py"
+      - "cola.yaml"
+      - "reels/**"
   workflow_dispatch:
     inputs:
       todo:
@@ -58,12 +60,20 @@ jobs:
       - name: Revisar la cola completa
         run: python publicar.py --revisar
 
+      # La pagina del calendario (index.html) lee este archivo.
+      - name: Actualizar el calendario
+        env:
+          FB_PAGE_TOKEN:  ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID:     ${{ secrets.IG_USER_ID }}
+          POSTS_POR_DIA:  ${{ vars.POSTS_POR_DIA }}
+        run: python calendario.py
+
       - name: Guardar las imagenes
         id: guardar
         run: |
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add posts cola.yaml
+          git add posts cola.yaml calendario.json reels/portadas
           if git diff --cached --quiet; then
             echo "nada nuevo que guardar"
             echo "hubo=no" >> "$GITHUB_OUTPUT"
