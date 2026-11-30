@@ -47,11 +47,25 @@ def test_sale_el_primero_que_no_se_ha_publicado():
         assert [f["id"] for f in p.pendientes(cola, {"a": {}})] == ["b"]
 
 
-def test_un_solo_post_al_dia():
-    publicados = {"a": {"fecha": "2026-12-01"}}
-    assert p.ya_salio_hoy(publicados, "2026-12-01") is True
-    assert p.ya_salio_hoy(publicados, "2026-12-02") is False
-    assert p.ya_salio_hoy({}, "2026-12-01") is False
+def test_cuenta_los_posts_de_cada_dia():
+    publicados = {"a": {"fecha": "2026-12-01"}, "b": {"fecha": "2026-12-01"}, "c": {"fecha": "2026-12-02"}}
+    assert p.publicados_el(publicados, "2026-12-01") == 2
+    assert p.publicados_el(publicados, "2026-12-02") == 1
+    assert p.publicados_el({}, "2026-12-01") == 0
+
+
+def test_el_limite_diario_es_1_o_2():
+    assert p.posts_por_dia("2") == 2
+    assert p.posts_por_dia("1") == 1
+    for raro in (None, "", "dos", "0", "5", "-1"):
+        assert p.posts_por_dia(raro) == 1, raro
+
+
+def test_mediodia_solo_publica_con_dos_al_dia():
+    assert p.toca_en_franja("tarde", 1) is True
+    assert p.toca_en_franja("mediodia", 1) is False
+    assert p.toca_en_franja("mediodia", 2) is True
+    assert p.toca_en_franja("tarde", 2) is True
 
 
 def test_el_texto_lleva_los_hashtags_con_almohadilla():

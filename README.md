@@ -1,7 +1,7 @@
 # xupraestate-media
 
-Publica un post al día en el Instagram de XupraEstate, sin depender de que haya
-un computador encendido.
+Publica uno o dos posts al día en el Instagram de XupraEstate, sin depender de
+que haya un computador encendido.
 
 GitHub Actions toma el siguiente post de la cola, Instagram descarga la imagen
 o el video desde GitHub Pages y la Graph API de Meta lo publica. El repositorio
@@ -47,6 +47,7 @@ Variable del repositorio:
 | | |
 |---|---|
 | `PAGES_BASE_URL` | `https://xupratechnologies.github.io/xupraestate-media` |
+| `POSTS_POR_DIA` | `1` (solo a las 7:00 pm) o `2` (12:30 pm y 7:00 pm). Sin definir cuenta como 1 |
 
 Mientras falten los secrets, la corrida diaria termina en verde con un aviso y
 no publica nada.

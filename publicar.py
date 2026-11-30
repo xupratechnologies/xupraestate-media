@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """publicar.py — publica en el Instagram de XupraEstate el siguiente post de la cola.
 
-Un post al dia, en el orden de cola.yaml. No hay fechas en la cola: cada dia
-sale "el siguiente que no se ha publicado". Asi la cola arranca el dia que se
-conecta la cuenta y un dia fallido no deja un hueco: el post sale al siguiente.
+Uno o dos posts al dia (variable POSTS_POR_DIA, por defecto 1), en el orden de
+cola.yaml. No hay fechas en la cola: cada vez sale "el siguiente que no se ha
+publicado". Asi la cola arranca el dia que se conecta la cuenta y un dia
+fallido no deja un hueco: el post sale en la siguiente corrida.
+
+Hay dos franjas: mediodia (12:30 de Miami) y tarde (19:00). Con 1 post al dia
+solo publica la de la tarde; con 2, publican las dos.
 
 Lo ya publicado se anota en publicados.json (lo commitea el workflow). Ese
 archivo es la unica memoria: sin el, el mismo post saldria todos los dias.
@@ -14,7 +18,7 @@ Uso:
   python publicar.py               publica el siguiente
   python publicar.py --vigilar     falla si quedan pocos posts en la cola
 
-Variables: FB_PAGE_TOKEN, IG_USER_ID, PAGES_BASE_URL.
+Variables: FB_PAGE_TOKEN, IG_USER_ID, PAGES_BASE_URL, POSTS_POR_DIA (1 o 2).
 """
 import argparse
 import datetime
@@ -130,8 +134,23 @@ def pendientes(cola, publicados):
     return [f for f in cola if str(f.get("id")) not in publicados]
 
 
-def ya_salio_hoy(publicados, fecha):
-    return any(v.get("fecha") == fecha for v in publicados.values())
+def publicados_el(publicados, fecha):
+    return sum(1 for v in publicados.values() if v.get("fecha") == fecha)
+
+
+def posts_por_dia(valor):
+    """1 o 2. Cualquier otra cosa (vacio, texto, 5) cuenta como 1: ante la duda,
+    publicar de menos."""
+    try:
+        n = int(str(valor).strip())
+    except (TypeError, ValueError):
+        return 1
+    return 2 if n == 2 else 1
+
+
+def toca_en_franja(franja, limite):
+    """La franja de mediodia solo existe cuando se publican 2 al dia."""
+    return franja != "mediodia" or limite >= 2
 
 
 # ── Meta ──────────────────────────────────────────────────────
@@ -215,7 +234,8 @@ def main():
     ap.add_argument("--revisar", action="store_true", help="comprueba la cola; no toca Instagram")
     ap.add_argument("--vigilar", action="store_true", help="falla si quedan pocos posts")
     ap.add_argument("--dry-run", action="store_true", help="crea el contenedor pero NO publica")
-    ap.add_argument("--forzar", action="store_true", help="publica aunque hoy ya haya salido uno")
+    ap.add_argument("--forzar", action="store_true", help="publica aunque hoy ya se haya llegado al limite")
+    ap.add_argument("--franja", choices=("mediodia", "tarde"), default="tarde")
     a = ap.parse_args()
 
     cola = leer_cola()
@@ -252,9 +272,14 @@ def main():
         log("ERROR: falta PAGES_BASE_URL")
         sys.exit(1)
 
+    limite = posts_por_dia(os.environ.get("POSTS_POR_DIA"))
+    if not toca_en_franja(a.franja, limite) and not a.forzar and not a.dry_run:
+        log("franja de mediodia y la cuenta publica 1 post al dia: no toca")
+        return
+
     fecha = hoy()
-    if ya_salio_hoy(publicados, fecha) and not a.forzar and not a.dry_run:
-        log(f"hoy ({fecha}) ya se publico un post; no se publica otro")
+    if publicados_el(publicados, fecha) >= limite and not a.forzar and not a.dry_run:
+        log(f"hoy ({fecha}) ya se publicaron {limite}; no se publica otro")
         return
 
     fila = siguiente(cola, publicados)

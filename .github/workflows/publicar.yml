@@ -1,15 +1,19 @@
 name: Publicar en Instagram
 
-# Un post al dia: el siguiente de cola.yaml que no este en publicados.json.
+# Publica el siguiente post de cola.yaml que no este en publicados.json.
 #
-# Hora objetivo: las 19:00 de Miami (America/New_York), el horario fijado para
-# la cuenta. El cron de GitHub solo entiende UTC y no sabe de horario de verano,
-# asi que solo ARRANCA temprano (21:37 UTC, antes de las 19:00 de Miami tanto en
-# EDT como en EST) y la espera real se calcula dentro del job con la zona. El
-# margen tambien absorbe el retraso habitual del cron de GitHub.
+# Dos franjas, hora de Miami (America/New_York):
+#   mediodia  12:30   solo si la variable POSTS_POR_DIA vale 2
+#   tarde     19:00   siempre
+#
+# El cron de GitHub solo entiende UTC y no sabe de horario de verano, asi que
+# cada cron solo ARRANCA temprano (antes de su hora de Miami tanto en EDT como
+# en EST) y la espera real se calcula dentro del job con la zona. El margen
+# tambien absorbe el retraso habitual del cron de GitHub.
 on:
   schedule:
-    - cron: "37 21 * * *"
+    - cron: "37 15 * * *"   # franja de mediodia
+    - cron: "37 21 * * *"   # franja de la tarde
   workflow_dispatch:
     inputs:
       dry_run:
@@ -46,17 +50,32 @@ jobs:
           python test_publicar.py
           python publicar.py --revisar
 
-      # Solo en las corridas por cron; un disparo manual publica al momento.
-      - name: Esperar a las 19:00 de Miami
-        if: github.event_name == 'schedule'
+      - name: Decidir la franja
+        id: franja
         run: |
-          objetivo=$(TZ=America/New_York date -d "today 19:00" +%s)
+          if [ "${{ github.event.schedule }}" = "37 15 * * *" ]; then
+            echo "nombre=mediodia" >> "$GITHUB_OUTPUT"; echo "hora=12:30" >> "$GITHUB_OUTPUT"
+          else
+            echo "nombre=tarde" >> "$GITHUB_OUTPUT"; echo "hora=19:00" >> "$GITHUB_OUTPUT"
+          fi
+          # Con 1 post al dia la franja de mediodia no publica: no hay que esperar.
+          if [ "${{ github.event.schedule }}" = "37 15 * * *" ] && [ "${{ vars.POSTS_POR_DIA }}" != "2" ]; then
+            echo "esperar=no" >> "$GITHUB_OUTPUT"
+          else
+            echo "esperar=si" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Solo en las corridas por cron; un disparo manual publica al momento.
+      - name: Esperar a la hora de Miami
+        if: github.event_name == 'schedule' && steps.franja.outputs.esperar == 'si'
+        run: |
+          objetivo=$(TZ=America/New_York date -d "today ${{ steps.franja.outputs.hora }}" +%s)
           ahora=$(date +%s)
           faltan=$(( objetivo - ahora ))
           echo "ahora en Miami: $(TZ=America/New_York date '+%F %H:%M %Z')"
           # El tope de 4 h evita que un disparo a deshora deje el runner colgado.
           if [ "$faltan" -gt 0 ] && [ "$faltan" -le 14400 ]; then
-            echo "esperando $faltan s hasta las 19:00 de Miami"
+            echo "esperando $faltan s hasta las ${{ steps.franja.outputs.hora }} de Miami"
             sleep "$faltan"
           else
             echo "fuera de ventana (faltan ${faltan}s); se publica ya"
@@ -67,8 +86,9 @@ jobs:
           FB_PAGE_TOKEN:  ${{ secrets.FB_PAGE_TOKEN }}
           IG_USER_ID:     ${{ secrets.IG_USER_ID }}
           PAGES_BASE_URL: ${{ vars.PAGES_BASE_URL }}
+          POSTS_POR_DIA:  ${{ vars.POSTS_POR_DIA }}
         run: |
-          EXTRA=""
+          EXTRA="--franja ${{ steps.franja.outputs.nombre }}"
           [ "${{ github.event.inputs.dry_run }}" = "true" ] && EXTRA="$EXTRA --dry-run"
           [ "${{ github.event.inputs.forzar }}" = "true" ] && EXTRA="$EXTRA --forzar"
           python publicar.py $EXTRA
