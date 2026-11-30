@@ -1,0 +1,98 @@
+name: Publicar en Instagram
+
+# Un post al dia: el siguiente de cola.yaml que no este en publicados.json.
+#
+# Hora objetivo: las 19:00 de Miami (America/New_York), el horario fijado para
+# la cuenta. El cron de GitHub solo entiende UTC y no sabe de horario de verano,
+# asi que solo ARRANCA temprano (21:37 UTC, antes de las 19:00 de Miami tanto en
+# EDT como en EST) y la espera real se calcula dentro del job con la zona. El
+# margen tambien absorbe el retraso habitual del cron de GitHub.
+on:
+  schedule:
+    - cron: "37 21 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Crear el contenedor pero NO publicar"
+        type: boolean
+        default: false
+      forzar:
+        description: "Publicar aunque hoy ya haya salido un post"
+        type: boolean
+        default: false
+
+concurrency:
+  # Dos corridas a la vez podrian publicar el mismo post dos veces.
+  group: publicar-instagram
+  cancel-in-progress: false
+
+permissions:
+  contents: write     # para anotar lo publicado en publicados.json
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install --quiet requests pyyaml
+
+      - name: Probar el publicador y revisar la cola
+        run: |
+          python test_publicar.py
+          python publicar.py --revisar
+
+      # Solo en las corridas por cron; un disparo manual publica al momento.
+      - name: Esperar a las 19:00 de Miami
+        if: github.event_name == 'schedule'
+        run: |
+          objetivo=$(TZ=America/New_York date -d "today 19:00" +%s)
+          ahora=$(date +%s)
+          faltan=$(( objetivo - ahora ))
+          echo "ahora en Miami: $(TZ=America/New_York date '+%F %H:%M %Z')"
+          # El tope de 4 h evita que un disparo a deshora deje el runner colgado.
+          if [ "$faltan" -gt 0 ] && [ "$faltan" -le 14400 ]; then
+            echo "esperando $faltan s hasta las 19:00 de Miami"
+            sleep "$faltan"
+          else
+            echo "fuera de ventana (faltan ${faltan}s); se publica ya"
+          fi
+
+      - name: Publicar
+        env:
+          FB_PAGE_TOKEN:  ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID:     ${{ secrets.IG_USER_ID }}
+          PAGES_BASE_URL: ${{ vars.PAGES_BASE_URL }}
+        run: |
+          EXTRA=""
+          [ "${{ github.event.inputs.dry_run }}" = "true" ] && EXTRA="$EXTRA --dry-run"
+          [ "${{ github.event.inputs.forzar }}" = "true" ] && EXTRA="$EXTRA --forzar"
+          python publicar.py $EXTRA
+
+      # publicados.json es la unica memoria de lo que ya salio. Si este paso
+      # falla, manana se repetiria el mismo post: por eso reintenta.
+      - name: Anotar lo publicado
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add publicados.json
+          if git diff --cached --quiet; then echo "nada que anotar"; exit 0; fi
+          git commit -m "Publicado $(TZ=America/New_York date +%F)"
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            git pull --rebase
+            sleep 5
+          done
+          echo "::error::No se pudo guardar publicados.json: el post de hoy podria repetirse manana."
+          exit 1
+
+      # Va al final y con always() para que nunca impida publicar el post del
+      # dia. Pone el job en rojo cuando quedan pocos posts: GitHub manda un
+      # correo y hay tiempo de cargar la siguiente tanda.
+      - name: Vigilar que la cola no se agote
+        if: always()
+        run: python publicar.py --vigilar

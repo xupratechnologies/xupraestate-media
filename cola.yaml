@@ -1,0 +1,138 @@
+# Cola de publicaciones del Instagram de XupraEstate.
+#
+# Sale UN post al dia, en este orden, a las 7:00 pm de Miami. No hay fechas:
+# cada dia se publica el primero que todavia no este en publicados.json.
+# Para cambiar el orden, mueve los bloques. Para quitar un post, borra su bloque.
+#
+# CAMPOS
+#   id         nombre unico del post. No lo cambies despues de publicado.
+#   tipo       foto | carrusel | reel
+#   archivos   rutas dentro de este repo. foto y reel: 1. carrusel: de 2 a 10.
+#              Imagenes en .jpg (1080x1350), videos en .mp4 (1080x1920).
+#   caption    el texto del post. Instagram no permite enlaces: va "Link en bio".
+#   hashtags   sin la almohadilla, se anade sola. Maximo 30.
+#
+# No hay revision antes de publicar: lo que esta aqui sale tal cual.
+
+- id: 01-mensajes
+  tipo: carrusel
+  archivos: [posts/01-mensajes/1.jpg, posts/01-mensajes/2.jpg, posts/01-mensajes/3.jpg, posts/01-mensajes/4.jpg, posts/01-mensajes/5.jpg, posts/01-mensajes/6.jpg, posts/01-mensajes/7.jpg]
+  caption: |
+    Guarda esto para tu próximo follow-up 📌
+
+    El dinero de un agente está en el seguimiento, no en el primer mensaje. Aquí tienes 5 mensajes que puedes copiar, pegar y adaptar hoy mismo. 👇
+
+    ¿Cuál vas a usar primero? Déjamelo en los comentarios 💬
+
+    —
+    ¿Cansad@ de perder leads entre WhatsApp, Excel y notas del celular? Con XupraEstate organizas todo y sabes a quién tocar cada día. 14 días gratis, sin tarjeta. Link en bio.
+  hashtags: [realtorlatino, bienesraices, agenteinmobiliario, realestateusa, realtorlife, seguimiento, realtortips, bienesraicesusa, latinosenusa, xupraestate]
+
+- id: 02-visitas
+  tipo: reel
+  archivos: [reels/02-visitas.mp4]
+  caption: |
+    Mostraste 3 casas hoy. ¿Te acuerdas cuál le gustó más a tu cliente? 🏠
+
+    Así funciona en XupraEstate:
+    1️⃣ Registras cada visita en 30 segundos: qué le pareció, qué le gustó y si quiere hacer oferta.
+    2️⃣ Comparas todas las propiedades lado a lado.
+    3️⃣ Le envías el resumen en PDF por WhatsApp o correo.
+
+    Tus notas privadas nunca van en el PDF 🔒
+
+    —
+    14 días gratis, sin tarjeta. Link en bio.
+  hashtags: [realtorlatino, bienesraices, agenteinmobiliario, realestateusa, realtorlife, showings, compradores, realtortips, latinosenusa, xupraestate]
+
+- id: 03-bra
+  tipo: carrusel
+  archivos: [posts/03-bra/1.jpg, posts/03-bra/2.jpg, posts/03-bra/3.jpg, posts/03-bra/4.jpg, posts/03-bra/5.jpg, posts/03-bra/6.jpg, posts/03-bra/7.jpg]
+  caption: |
+    El BRA en 5 puntos, sin letra chiquita 📑
+
+    Desde el acuerdo de la NAR (agosto 2024), el Buyer Representation Agreement es parte del proceso. Si todavía no lo dominas, este carrusel es para ti. Guárdalo y compártelo con tu compañero que sigue dudando 👇
+
+    ¿Ya lo usas con todos tus compradores? Cuéntame 💬
+
+    —
+    XupraEstate te avisa 7 días antes de que venza un BRA, para que nunca se te pase. 14 días gratis, sin tarjeta. Link en bio.
+  hashtags: [realtorlatino, bienesraices, BRA, NAR, realestateusa, agenteinmobiliario, realtortips, bienesraicesusa, latinosenusa, xupraestate]
+
+- id: 04-senales
+  tipo: reel
+  archivos: [reels/04-senales.mp4]
+  caption: |
+    5 señales de que tu lead YA quiere comprar 🔥 (guárdalo)
+
+    No todos los leads están listos. Pero cuando ves estas señales, el que pierde la venta es el que no da seguimiento a tiempo. ¿Cuál de las 5 has visto esta semana? 👇
+
+    —
+    XupraEstate marca a tu lead caliente y te recuerda contactarlo hoy. 14 días gratis, sin tarjeta. Link en bio.
+  hashtags: [realtorlatino, bienesraices, agenteinmobiliario, realestateusa, realtorlife, realtortips, compradores, bienesraicesusa, latinosenusa, xupraestate]
+
+- id: 05-errores
+  tipo: carrusel
+  archivos: [posts/05-errores/1.jpg, posts/05-errores/2.jpg, posts/05-errores/3.jpg, posts/05-errores/4.jpg, posts/05-errores/5.jpg, posts/05-errores/6.jpg, posts/05-errores/7.jpg]
+  caption: |
+    5 errores que te están costando comisiones 💸 (y cómo evitarlos)
+
+    No es que falten leads: es que se pierden por desorganización. Revisa cuántos de estos 5 estás cometiendo sin darte cuenta 👇
+
+    ¿Cuál te pegó más? 👀 Te leo en los comentarios.
+
+    —
+    Con XupraEstate dejas de perder clientes entre apps. Todo en un solo lugar. 14 días gratis, sin tarjeta. Link en bio.
+  hashtags: [realtorlatino, bienesraices, agenteinmobiliario, realestateusa, realtorlife, realtortips, errorescomunes, bienesraicesusa, latinosenusa, xupraestate]
+
+- id: 07-organizar
+  tipo: carrusel
+  archivos: [posts/07-organizar/1.jpg, posts/07-organizar/2.jpg, posts/07-organizar/3.jpg, posts/07-organizar/4.jpg, posts/07-organizar/5.jpg, posts/07-organizar/6.jpg, posts/07-organizar/7.jpg]
+  caption: |
+    Cómo organizo 40 leads en una sola tarde 🗂️
+
+    No necesitas Salesforce ni $300 al mes. Necesitas un sistema. Te muestro exactamente cómo paso del caos a saber a quién tocar cada día 👇
+
+    Guárdalo para cuando te sientes a ordenar tu cartera 📌
+
+    —
+    XupraEstate hace esto por ti: importas tus contactos y ya tienes tu cartera lista. 14 días gratis, sin tarjeta. Link en bio.
+  hashtags: [realtorlatino, bienesraices, agenteinmobiliario, realestateusa, realtorlife, productividad, organizacion, bienesraicesusa, latinosenusa, xupraestate]
+
+- id: 08-mensajes-reel
+  tipo: reel
+  archivos: [reels/08-mensajes.mp4]
+  caption: |
+    Los 5 mensajes de seguimiento que SÍ cierran 💬 (guárdalo)
+
+    Tu próximo cierre está en el follow-up que NO mandaste. Estos 5 los copias, pegas y adaptas en segundos.
+
+    —
+    XupraEstate te recuerda a quién contactar cada día. 14 días gratis, sin tarjeta. Link en bio.
+  hashtags: [realtorlatino, bienesraices, realestateusa, realtorlife, agenteinmobiliario, seguimiento, latinosenusa, realtortips, xupraestate]
+
+- id: 09-seguimiento
+  tipo: carrusel
+  archivos: [posts/09-seguimiento/1.jpg, posts/09-seguimiento/2.jpg, posts/09-seguimiento/3.jpg, posts/09-seguimiento/4.jpg, posts/09-seguimiento/5.jpg, posts/09-seguimiento/6.jpg, posts/09-seguimiento/7.jpg]
+  caption: |
+    La regla de los 3 días que separa al agente que cierra del que solo persigue 📌
+
+    El dinero está en el seguimiento, no en el primer mensaje. Guarda este carrusel y revisa: ¿a cuántos leads dejaste pasar más de 3 días esta semana? 👇
+
+    Te leo en los comentarios 💬
+
+    —
+    XupraEstate marca en rojo a quien lleva 3 días sin contacto, para que nunca se te pase. 14 días gratis, sin tarjeta. Link en bio.
+  hashtags: [realtorlatino, bienesraices, agenteinmobiliario, realestateusa, realtorlife, seguimiento, followup, realtortips, latinosenusa, xupraestate]
+
+- id: 10-errores-reel
+  tipo: reel
+  archivos: [reels/10-errores.mp4]
+  caption: |
+    Los errores que más comisiones cuestan 💸 (guárdalo)
+
+    Ninguno tiene que ver con vender mal. Todos tienen que ver con el desorden. ¿Cuál has cometido tú? 👇
+
+    —
+    Con XupraEstate todo queda en un solo lugar y sabes a quién contactar hoy. 14 días gratis, sin tarjeta. Link en bio.
+  hashtags: [realtorlatino, bienesraices, agenteinmobiliario, realestateusa, realtorlife, realtortips, errorescomunes, latinosenusa, xupraestate]
