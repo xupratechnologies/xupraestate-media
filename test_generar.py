@@ -106,13 +106,13 @@ def test_la_cola_lee_el_post_desde_su_archivo_de_contenido():
         assert p.problemas_de([p.desde_contenido({"contenido": "fantasma"}, raiz)], raiz) != []
 
 
-def test_todo_el_contenido_real_esta_bien_y_en_la_cola():
+def test_todo_el_contenido_real_esta_bien():
+    # Un post recien escrito aun no esta en la cola: ponerlo es trabajo del
+    # generador, y la revision de la cola corre despues de el.
     posts = [g.leer_post(r) for r in g.archivos_de_contenido()]
     assert posts, "no hay contenido"
     for post in posts:
         assert g.problemas_del_post(post) == [], post["id"]
-    en_cola = {f["id"] for f in p.leer_cola()}
-    assert not [x["id"] for x in posts if x["id"] not in en_cola]
 
 
 if __name__ == "__main__":
