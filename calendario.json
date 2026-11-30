@@ -1,11 +1,11 @@
 {
- "generado": "2026-11-30T15:10:39-05:00",
+ "generado": "2026-11-30T15:11:27-05:00",
  "zona": "America/New_York",
  "por_dia": 1,
  "horas": [
   "19:00"
  ],
- "conectado": true,
+ "conectado": false,
  "minimo_en_cola": 4,
  "posts": [
   {
@@ -76,6 +76,17 @@
    "publicado": null
   },
   {
+   "id": "en-v01-open-house",
+   "tipo": "reel",
+   "archivos": [
+    "reels/en-v01-open-house.mp4"
+   ],
+   "portada": "reels/portadas/en-v01-open-house.jpg",
+   "titulo": "5 things to do in the 24 hours after an open house 🏡",
+   "caption": "5 things to do in the 24 hours after an open house 🏡\n\nThe open house is not the work. The follow-up is. Many of the people who signed in never hear from the agent again. That is your opening 👇\n\nWhich one do you already do? 💬\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #openhouse #followup #latinorealtors #xupraestate",
+   "publicado": null
+  },
+  {
    "id": "en-c06-buyer-questions",
    "tipo": "carrusel",
    "archivos": [
@@ -93,17 +104,6 @@
    "publicado": null
   },
   {
-   "id": "en-senales",
-   "tipo": "reel",
-   "archivos": [
-    "reels/en-senales.mp4"
-   ],
-   "portada": "reels/portadas/en-senales.jpg",
-   "titulo": "5 signs your lead is READY to buy 🔥 (save this)",
-   "caption": "5 signs your lead is READY to buy 🔥 (save this)\n\nNot every lead is ready. But when you see these signs, the agent who loses the sale is the one who didn't follow up in time. Which of the 5 have you seen this week? 👇\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #realestatecrm #realestatemarketing #latinorealtors #followup #xupraestate",
-   "publicado": null
-  },
-  {
    "id": "en-c04-organize",
    "tipo": "carrusel",
    "archivos": [
@@ -118,6 +118,17 @@
    "portada": "posts/en-c04-organize/1.jpg",
    "titulo": "How I organize 40 leads in one afternoon 🗂️",
    "caption": "How I organize 40 leads in one afternoon 🗂️\n\nYou do not need Salesforce or $300 a month. You need a system. Here is exactly how to go from chaos to knowing who to contact each day 👇\n\nSave it for the day you sit down to clean up your book of business 📌\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #productivity #realestateorganization #latinorealtors #xupraestate",
+   "publicado": null
+  },
+  {
+   "id": "en-senales",
+   "tipo": "reel",
+   "archivos": [
+    "reels/en-senales.mp4"
+   ],
+   "portada": "reels/portadas/en-senales.jpg",
+   "titulo": "5 signs your lead is READY to buy 🔥 (save this)",
+   "caption": "5 signs your lead is READY to buy 🔥 (save this)\n\nNot every lead is ready. But when you see these signs, the agent who loses the sale is the one who didn't follow up in time. Which of the 5 have you seen this week? 👇\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #realestatecrm #realestatemarketing #latinorealtors #followup #xupraestate",
    "publicado": null
   },
   {
@@ -171,14 +182,14 @@
    "publicado": null
   },
   {
-   "id": "en-errores",
+   "id": "en-v02-seller-texts",
    "tipo": "reel",
    "archivos": [
-    "reels/en-errores.mp4"
+    "reels/en-v02-seller-texts.mp4"
    ],
-   "portada": "reels/portadas/en-errores.jpg",
-   "titulo": "5 mistakes that cost you commissions 💸 (save this)",
-   "caption": "5 mistakes that cost you commissions 💸 (save this)\n\nNone of them is about selling badly. All of them are about being disorganized. Which one have you made? 👇\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #realestatecrm #realestatemarketing #latinorealtors #followup #xupraestate",
+   "portada": "reels/portadas/en-v02-seller-texts.jpg",
+   "titulo": "4 texts that keep a seller calm while the house is on the market 💬",
+   "caption": "4 texts that keep a seller calm while the house is on the market 💬\n\nA seller who hears nothing assumes nothing is happening. One short update a week changes the whole relationship. Copy these and adapt them 👇\n\nWhich one would your sellers appreciate most? 💬\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #listingagent #realestatescripts #latinorealtors #xupraestate",
    "publicado": null
   },
   {
@@ -200,6 +211,17 @@
    "publicado": null
   },
   {
+   "id": "en-errores",
+   "tipo": "reel",
+   "archivos": [
+    "reels/en-errores.mp4"
+   ],
+   "portada": "reels/portadas/en-errores.jpg",
+   "titulo": "5 mistakes that cost you commissions 💸 (save this)",
+   "caption": "5 mistakes that cost you commissions 💸 (save this)\n\nNone of them is about selling badly. All of them are about being disorganized. Which one have you made? 👇\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #realestatecrm #realestatemarketing #latinorealtors #followup #xupraestate",
+   "publicado": null
+  },
+  {
    "id": "en-f04-compare-showings",
    "tipo": "foto",
    "archivos": [
@@ -208,17 +230,6 @@
    "portada": "posts/en-f04-compare-showings/1.jpg",
    "titulo": "Three showings on Saturday. Which one did they love? 🏠",
    "caption": "Three showings on Saturday. Which one did they love? 🏠\n\nBy Monday nobody remembers which kitchen was which. In XupraEstate you record each visit in seconds, and the app compares them side by side and builds a PDF for your client.\n\nHow do you keep track after a tour day? 👇\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #showings #buyeragent #latinorealtors #xupraestate",
-   "publicado": null
-  },
-  {
-   "id": "en-cartera",
-   "tipo": "reel",
-   "archivos": [
-    "reels/en-cartera.mp4"
-   ],
-   "portada": "reels/portadas/en-cartera.jpg",
-   "titulo": "How much is your book of business worth today? 💰",
-   "caption": "How much is your book of business worth today? 💰\n\nHere's what it looks like in XupraEstate:\n1️⃣ Your whole book on one board: drag each client to their stage.\n2️⃣ Your potential commission, always current.\n3️⃣ Your numbers at a glance (Pro plan).\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #realestatecrm #realestatemarketing #latinorealtors #followup #xupraestate",
    "publicado": null
   },
   {
@@ -239,6 +250,17 @@
    "publicado": null
   },
   {
+   "id": "en-cartera",
+   "tipo": "reel",
+   "archivos": [
+    "reels/en-cartera.mp4"
+   ],
+   "portada": "reels/portadas/en-cartera.jpg",
+   "titulo": "How much is your book of business worth today? 💰",
+   "caption": "How much is your book of business worth today? 💰\n\nHere's what it looks like in XupraEstate:\n1️⃣ Your whole book on one board: drag each client to their stage.\n2️⃣ Your potential commission, always current.\n3️⃣ Your numbers at a glance (Pro plan).\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #realestatecrm #realestatemarketing #latinorealtors #followup #xupraestate",
+   "publicado": null
+  },
+  {
    "id": "en-c07-your-morning",
    "tipo": "carrusel",
    "archivos": [
@@ -254,14 +276,14 @@
    "publicado": null
   },
   {
-   "id": "en-mensajes",
+   "id": "en-v03-listing-appointment",
    "tipo": "reel",
    "archivos": [
-    "reels/en-mensajes.mp4"
+    "reels/en-v03-listing-appointment.mp4"
    ],
-   "portada": "reels/portadas/en-mensajes.jpg",
-   "titulo": "5 follow-up messages that actually get replies 💬 (save this)",
-   "caption": "5 follow-up messages that actually get replies 💬 (save this)\n\nYour next closing is in the follow-up you didn't send. Copy, paste and adapt these in seconds.\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #realestatecrm #realestatemarketing #latinorealtors #followup #xupraestate",
+   "portada": "reels/portadas/en-v03-listing-appointment.jpg",
+   "titulo": "5 things to bring to a listing appointment 📋",
+   "caption": "5 things to bring to a listing appointment 📋\n\nA seller decides in the first meeting whether you are the agent or just one of three. Walk in with these five and you are already ahead 👇\n\nWhich one do you never leave without? 💬\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #listingagent #listingappointment #latinorealtors #xupraestate",
    "publicado": null
   },
   {
@@ -294,14 +316,14 @@
    "publicado": null
   },
   {
-   "id": "en-calendario",
+   "id": "en-mensajes",
    "tipo": "reel",
    "archivos": [
-    "reels/en-calendario.mp4"
+    "reels/en-mensajes.mp4"
    ],
-   "portada": "reels/portadas/en-calendario.jpg",
-   "titulo": "Appointments, follow-ups and BRAs: all in one calendar 🗓️",
-   "caption": "Appointments, follow-ups and BRAs: all in one calendar 🗓️\n\n1️⃣ Your month at a glance, each thing with its color.\n2️⃣ Overdue comes first, and you see every BRA before it expires.\n\nNo more checking three apps.\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #realestatecrm #realestatemarketing #latinorealtors #followup #xupraestate",
+   "portada": "reels/portadas/en-mensajes.jpg",
+   "titulo": "5 follow-up messages that actually get replies 💬 (save this)",
+   "caption": "5 follow-up messages that actually get replies 💬 (save this)\n\nYour next closing is in the follow-up you didn't send. Copy, paste and adapt these in seconds.\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #realestatecrm #realestatemarketing #latinorealtors #followup #xupraestate",
    "publicado": null
   },
   {
@@ -322,6 +344,17 @@
    "publicado": null
   },
   {
+   "id": "en-calendario",
+   "tipo": "reel",
+   "archivos": [
+    "reels/en-calendario.mp4"
+   ],
+   "portada": "reels/portadas/en-calendario.jpg",
+   "titulo": "Appointments, follow-ups and BRAs: all in one calendar 🗓️",
+   "caption": "Appointments, follow-ups and BRAs: all in one calendar 🗓️\n\n1️⃣ Your month at a glance, each thing with its color.\n2️⃣ Overdue comes first, and you see every BRA before it expires.\n\nNo more checking three apps.\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #realestatecrm #realestatemarketing #latinorealtors #followup #xupraestate",
+   "publicado": null
+  },
+  {
    "id": "en-f06-pipeline",
    "tipo": "foto",
    "archivos": [
@@ -330,17 +363,6 @@
    "portada": "posts/en-f06-pipeline/1.jpg",
    "titulo": "If your pipeline lives in your head, it is not a pipeline 🧠",
    "caption": "If your pipeline lives in your head, it is not a pipeline 🧠\n\nNew, contacted, appointment, offer sent, closed. In XupraEstate you see every client in its stage and move the card when the deal moves. The total of each column adds itself up.\n\nHow many deals do you have open right now? 👇\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #pipeline #realestatecrm #latinorealtors #xupraestate",
-   "publicado": null
-  },
-  {
-   "id": "en-v01-open-house",
-   "tipo": "reel",
-   "archivos": [
-    "reels/en-v01-open-house.mp4"
-   ],
-   "portada": "reels/portadas/en-v01-open-house.jpg",
-   "titulo": "5 things to do in the 24 hours after an open house 🏡",
-   "caption": "5 things to do in the 24 hours after an open house 🏡\n\nThe open house is not the work. The follow-up is. Many of the people who signed in never hear from the agent again. That is your opening 👇\n\nWhich one do you already do? 💬\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #openhouse #followup #latinorealtors #xupraestate",
    "publicado": null
   },
   {
@@ -358,28 +380,6 @@
    "portada": "posts/en-c11-first-24-hours/1.jpg",
    "titulo": "A new lead just came in. What you do in the next 24 hours decides the rest 📲",
    "caption": "A new lead just came in. What you do in the next 24 hours decides the rest 📲\n\nNot a script, a routine. Five small things that take minutes and make you the agent they remember 👇\n\nWhich one do you skip when you are busy? 💬\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #newleads #followup #latinorealtors #xupraestate",
-   "publicado": null
-  },
-  {
-   "id": "en-v02-seller-texts",
-   "tipo": "reel",
-   "archivos": [
-    "reels/en-v02-seller-texts.mp4"
-   ],
-   "portada": "reels/portadas/en-v02-seller-texts.jpg",
-   "titulo": "4 texts that keep a seller calm while the house is on the market 💬",
-   "caption": "4 texts that keep a seller calm while the house is on the market 💬\n\nA seller who hears nothing assumes nothing is happening. One short update a week changes the whole relationship. Copy these and adapt them 👇\n\nWhich one would your sellers appreciate most? 💬\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #listingagent #realestatescripts #latinorealtors #xupraestate",
-   "publicado": null
-  },
-  {
-   "id": "en-v03-listing-appointment",
-   "tipo": "reel",
-   "archivos": [
-    "reels/en-v03-listing-appointment.mp4"
-   ],
-   "portada": "reels/portadas/en-v03-listing-appointment.jpg",
-   "titulo": "5 things to bring to a listing appointment 📋",
-   "caption": "5 things to bring to a listing appointment 📋\n\nA seller decides in the first meeting whether you are the agent or just one of three. Walk in with these five and you are already ahead 👇\n\nWhich one do you never leave without? 💬\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #listingagent #listingappointment #latinorealtors #xupraestate",
    "publicado": null
   }
  ]

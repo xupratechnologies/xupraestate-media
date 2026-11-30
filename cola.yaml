@@ -66,7 +66,11 @@
 
 - contenido: en-c02-bra
 
+- video: en-v01-open-house
+
 - contenido: en-c06-buyer-questions
+
+- contenido: en-c04-organize
 
 - id: en-senales
   tipo: reel
@@ -79,8 +83,6 @@
     —
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
-
-- contenido: en-c04-organize
 
 - contenido: en-f02-agreement-calendar
 
@@ -103,6 +105,10 @@
 
 - contenido: en-f03-ai-notes
 
+- video: en-v02-seller-texts
+
+- contenido: en-c05-three-day-rule
+
 - id: en-errores
   tipo: reel
   archivos: [reels/en-errores.mp4]
@@ -115,9 +121,9 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
-- contenido: en-c05-three-day-rule
-
 - contenido: en-f04-compare-showings
+
+- contenido: en-c08-referral-scripts
 
 - id: en-cartera
   tipo: reel
@@ -134,9 +140,13 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
-- contenido: en-c08-referral-scripts
-
 - contenido: en-c07-your-morning
+
+- video: en-v03-listing-appointment
+
+- contenido: en-c10-own-boss
+
+- contenido: en-f05-metrics
 
 - id: en-mensajes
   tipo: reel
@@ -150,9 +160,7 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
-- contenido: en-c10-own-boss
-
-- contenido: en-f05-metrics
+- contenido: en-c03-mistakes
 
 - id: en-calendario
   tipo: reel
@@ -169,13 +177,6 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
-- contenido: en-c03-mistakes
-
 - contenido: en-f06-pipeline
 
-- video: en-v01-open-house
-
 - contenido: en-c11-first-24-hours
-
-- video: en-v02-seller-texts
-- video: en-v03-listing-appointment
