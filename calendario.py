@@ -89,6 +89,14 @@ def main():
     if nuevas:
         print("portadas de video nuevas: " + ", ".join(nuevas))
     conectado = os.environ.get("FB_PAGE_TOKEN", "").strip() and os.environ.get("IG_USER_ID", "").strip()
+    if not os.environ.get("GITHUB_ACTIONS"):
+        # Fuera de GitHub no estan las llaves: se conserva lo que ya decia el
+        # archivo, para que una corrida de prueba no marque la cuenta como desconectada.
+        try:
+            with open(SALIDA, encoding="utf-8") as fh:
+                conectado = json.load(fh).get("conectado", False)
+        except (OSError, ValueError):
+            pass
     datos = armar(cola, p.leer_publicados(), p.posts_por_dia(os.environ.get("POSTS_POR_DIA")),
                   conectado, datetime.datetime.now(p.ZONA))
     try:
