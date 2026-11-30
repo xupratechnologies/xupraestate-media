@@ -124,11 +124,44 @@ Variable del repositorio:
 Mientras falten los secrets, la corrida diaria termina en verde con un aviso y
 no publica nada.
 
+## Los videos de listas también se hacen solos
+
+Un video de lista ("5 cosas", con música y sin voz) es un archivo de texto en
+`videos/`. Al subirlo, GitHub lo arma (`videos.py` + el proyecto de `video/`),
+comprueba que el volumen esté en su sitio y lo pone al final de la cola.
+
+```yaml
+id: en-v03-ejemplo
+idioma: en
+tema: teal                 # noche | claro | teal
+caption: |
+  El texto que acompaña al post.
+hashtags: [realtor, xupraestate]
+chip: Save this
+gancho: "5 things to do *after* an open house"   # *asi* sale en el color de acento
+sub: The follow-up is the real work.
+etiqueta: Step             # "Step 1 / 5"
+burbuja: false             # true: cada punto se ve como un mensaje de chat
+puntos:                    # de 3 a 6
+  - cat: That same evening
+    titulo: Write down who came          # opcional
+    texto: "Name, phone and one detail *while you still remember it*."
+cierre: "Every visitor, *followed up on time*"
+```
+
+Cada punto dura 3.4 segundos; un video de 5 puntos, unos 24. Los textos tienen
+tope de largo para que nada se salga de su tarjeta, y un video cuyo sonido no
+quede cerca de -19 dB no se guarda.
+
+Los videos narrados, con voz y pantallas grabadas de la app, no se generan
+aquí: se hacen aparte y se suben ya hechos a `reels/`.
+
 ## Añadir posts
 
 - **Imagen o carrusel:** crea `contenido/<id>.yaml` y súbelo. GitHub dibuja las
   imágenes y lo pone al final de la cola.
-- **Video:** copia el `.mp4` a `reels/` y añade su bloque a `cola.yaml`.
+- **Video de lista:** crea `videos/<id>.yaml` y súbelo. GitHub lo arma y lo pone al final de la cola.
+- **Video narrado:** copia el `.mp4` a `reels/` y añade su bloque a `cola.yaml`.
 - **Cambiar el orden:** mueve las líneas de `cola.yaml`.
 
 Comprueba con `python generar.py --revisar` y `python publicar.py --revisar`.

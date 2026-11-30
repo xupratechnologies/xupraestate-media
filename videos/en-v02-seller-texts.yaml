@@ -1,0 +1,28 @@
+id: en-v02-seller-texts
+idioma: en
+tema: claro
+caption: |
+  4 texts that keep a seller calm while the house is on the market 💬
+
+  A seller who hears nothing assumes nothing is happening. One short update a week changes the whole relationship. Copy these and adapt them 👇
+
+  Which one would your sellers appreciate most? 💬
+
+  —
+  14 days free, no credit card. Link in bio.
+hashtags: [realestateagent, realtor, realtorlife, realtortips, listingagent, realestatescripts, latinorealtors, xupraestate]
+chip: Copy and paste
+gancho: "4 texts that keep your *seller* calm"
+sub: One short update a week.
+etiqueta: Message
+burbuja: true
+puntos:
+- cat: The weekly update
+  texto: "Hi [name], quick update: [number] showings this week and [number] online saves. I will send you the feedback as it comes in."
+- cat: After a showing
+  texto: "Hi [name], today's buyers liked the kitchen and the yard. Their concern was [detail]. I will let you know if they come back."
+- cat: A quiet week
+  texto: "Hi [name], it was a slow week for the whole area, not just your home. Here is what I am doing next: [action]."
+- cat: Time to talk price
+  texto: "Hi [name], we have had [number] showings and no offers. Can we talk for ten minutes tomorrow about what the market is telling us?"
+cierre: "Never forget to *update a seller*"

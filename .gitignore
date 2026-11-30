@@ -2,3 +2,5 @@ __pycache__/
 .env
 # El anuncio de Sofia se guarda aqui a pedido del dueno, pero no esta en la cola.
 reels/sofia-anuncio.mp4
+video/node_modules/
+video/out/

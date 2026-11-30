@@ -19,6 +19,8 @@
 # despues las imagenes y carruseles, que siguen en espanol.
 #
 # POSTS DE IMAGEN
+#   - video: <id>       un video de lista: su texto esta en videos/<id>.yaml y
+#                       lo arma videos.py, solo, en GitHub.
 #   - contenido: <id>   toma todo de contenido/<id>.yaml (el texto de las
 #                       laminas, el caption y los hashtags). Las imagenes las
 #                       dibuja generar.py, solo, en GitHub. Un post nuevo se
@@ -171,4 +173,8 @@
 
 - contenido: en-f06-pipeline
 
+- video: en-v01-open-house
+
 - contenido: en-c11-first-24-hours
+
+- video: en-v02-seller-texts

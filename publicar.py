@@ -64,10 +64,21 @@ def desde_contenido(fila, raiz=RAIZ):
     """Una fila `- contenido: <id>` toma tipo, archivos, texto y hashtags de
     contenido/<id>.yaml: el post se escribe en un solo sitio y generar.py dibuja
     sus imagenes. Las demas filas (los videos) se devuelven tal cual."""
+    import yaml
+    if fila.get("video"):
+        # Un video de lista: el texto del post vive en videos/<id>.yaml y el
+        # archivo lo arma videos.py en reels/<id>.mp4.
+        ident = str(fila["video"])
+        ruta = os.path.join(raiz, "videos", f"{ident}.yaml")
+        post = {}
+        if os.path.isfile(ruta):
+            with open(ruta, encoding="utf-8") as fh:
+                post = yaml.safe_load(fh) or {}
+        return {"id": ident, "tipo": "reel", "archivos": [f"reels/{ident}.mp4"],
+                "caption": post.get("caption", ""), "hashtags": post.get("hashtags") or []}
     ident = fila.get("contenido")
     if not ident:
         return fila
-    import yaml
     ruta = os.path.join(raiz, "contenido", f"{ident}.yaml")
     if not os.path.isfile(ruta):
         return {"id": str(ident), "tipo": "foto", "archivos": [f"contenido/{ident}.yaml"], "caption": ""}
