@@ -17,6 +17,13 @@
 #
 # Orden actual (2026-11-30): primero los 8 videos en ingles, con voz y musica;
 # despues las imagenes y carruseles, que siguen en espanol.
+#
+# POSTS DE IMAGEN
+#   - contenido: <id>   toma todo de contenido/<id>.yaml (el texto de las
+#                       laminas, el caption y los hashtags). Las imagenes las
+#                       dibuja generar.py, solo, en GitHub. Un post nuevo se
+#                       anade al final de esta cola automaticamente.
+
 
 - id: en-coach
   tipo: reel
@@ -35,6 +42,8 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
+- contenido: en-c01-messages
+
 - id: en-visitas
   tipo: reel
   archivos: [reels/en-visitas.mp4]
@@ -52,6 +61,8 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
+- contenido: en-f01-commission
+
 - id: en-senales
   tipo: reel
   archivos: [reels/en-senales.mp4]
@@ -63,6 +74,8 @@
     —
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
+
+- contenido: en-c02-bra
 
 - id: en-notas
   tipo: reel
@@ -79,6 +92,8 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
+- contenido: en-c04-organize
+
 - id: en-errores
   tipo: reel
   archivos: [reels/en-errores.mp4]
@@ -90,6 +105,8 @@
     —
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
+
+- contenido: en-f02-agreement-calendar
 
 - id: en-cartera
   tipo: reel
@@ -106,6 +123,8 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
+- contenido: en-c05-three-day-rule
+
 - id: en-mensajes
   tipo: reel
   archivos: [reels/en-mensajes.mp4]
@@ -117,6 +136,8 @@
     —
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
+
+- contenido: en-f04-compare-showings
 
 - id: en-calendario
   tipo: reel
@@ -133,112 +154,20 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
-- id: 01-mensajes
-  tipo: carrusel
-  archivos: [posts/01-mensajes/1.jpg, posts/01-mensajes/2.jpg, posts/01-mensajes/3.jpg, posts/01-mensajes/4.jpg, posts/01-mensajes/5.jpg, posts/01-mensajes/6.jpg, posts/01-mensajes/7.jpg]
-  caption: |
-    Guarda esto para tu próximo follow-up 📌
+- contenido: en-c06-buyer-questions
 
-    El dinero de un agente está en el seguimiento, no en el primer mensaje. Aquí tienes 5 mensajes que puedes copiar, pegar y adaptar hoy mismo. 👇
+- contenido: en-f03-ai-notes
 
-    ¿Cuál vas a usar primero? Déjamelo en los comentarios 💬
+- contenido: en-c03-mistakes
 
-    —
-    ¿Cansad@ de perder leads entre WhatsApp, Excel y notas del celular? Con XupraEstate organizas todo y sabes a quién tocar cada día. 14 días gratis, sin tarjeta. Link en bio.
-  hashtags: [realtorlatino, bienesraices, agenteinmobiliario, realestateusa, realtorlife, seguimiento, realtortips, bienesraicesusa, latinosenusa, xupraestate]
+- contenido: en-c07-your-morning
 
-- id: 03-bra
-  tipo: carrusel
-  archivos: [posts/03-bra/1.jpg, posts/03-bra/2.jpg, posts/03-bra/3.jpg, posts/03-bra/4.jpg, posts/03-bra/5.jpg, posts/03-bra/6.jpg, posts/03-bra/7.jpg]
-  caption: |
-    El BRA en 5 puntos, sin letra chiquita 📑
+- contenido: en-f05-metrics
 
-    Desde el acuerdo de la NAR (agosto 2024), el Buyer Representation Agreement es parte del proceso. Si todavía no lo dominas, este carrusel es para ti. Guárdalo y compártelo con tu compañero que sigue dudando 👇
+- contenido: en-c08-referral-scripts
 
-    ¿Ya lo usas con todos tus compradores? Cuéntame 💬
+- contenido: en-c09-offer-to-keys
 
-    —
-    XupraEstate te avisa 7 días antes de que venza un BRA, para que nunca se te pase. 14 días gratis, sin tarjeta. Link en bio.
-  hashtags: [realtorlatino, bienesraices, BRA, NAR, realestateusa, agenteinmobiliario, realtortips, bienesraicesusa, latinosenusa, xupraestate]
+- contenido: en-f06-pipeline
 
-- id: 05-errores
-  tipo: carrusel
-  archivos: [posts/05-errores/1.jpg, posts/05-errores/2.jpg, posts/05-errores/3.jpg, posts/05-errores/4.jpg, posts/05-errores/5.jpg, posts/05-errores/6.jpg, posts/05-errores/7.jpg]
-  caption: |
-    5 errores que te están costando comisiones 💸 (y cómo evitarlos)
-
-    No es que falten leads: es que se pierden por desorganización. Revisa cuántos de estos 5 estás cometiendo sin darte cuenta 👇
-
-    ¿Cuál te pegó más? 👀 Te leo en los comentarios.
-
-    —
-    Con XupraEstate dejas de perder clientes entre apps. Todo en un solo lugar. 14 días gratis, sin tarjeta. Link en bio.
-  hashtags: [realtorlatino, bienesraices, agenteinmobiliario, realestateusa, realtorlife, realtortips, errorescomunes, bienesraicesusa, latinosenusa, xupraestate]
-
-- id: 07-organizar
-  tipo: carrusel
-  archivos: [posts/07-organizar/1.jpg, posts/07-organizar/2.jpg, posts/07-organizar/3.jpg, posts/07-organizar/4.jpg, posts/07-organizar/5.jpg, posts/07-organizar/6.jpg, posts/07-organizar/7.jpg]
-  caption: |
-    Cómo organizo 40 leads en una sola tarde 🗂️
-
-    No necesitas Salesforce ni $300 al mes. Necesitas un sistema. Te muestro exactamente cómo paso del caos a saber a quién tocar cada día 👇
-
-    Guárdalo para cuando te sientes a ordenar tu cartera 📌
-
-    —
-    XupraEstate hace esto por ti: importas tus contactos y ya tienes tu cartera lista. 14 días gratis, sin tarjeta. Link en bio.
-  hashtags: [realtorlatino, bienesraices, agenteinmobiliario, realestateusa, realtorlife, productividad, organizacion, bienesraicesusa, latinosenusa, xupraestate]
-
-- id: 09-seguimiento
-  tipo: carrusel
-  archivos: [posts/09-seguimiento/1.jpg, posts/09-seguimiento/2.jpg, posts/09-seguimiento/3.jpg, posts/09-seguimiento/4.jpg, posts/09-seguimiento/5.jpg, posts/09-seguimiento/6.jpg, posts/09-seguimiento/7.jpg]
-  caption: |
-    La regla de los 3 días que separa al agente que cierra del que solo persigue 📌
-
-    El dinero está en el seguimiento, no en el primer mensaje. Guarda este carrusel y revisa: ¿a cuántos leads dejaste pasar más de 3 días esta semana? 👇
-
-    Te leo en los comentarios 💬
-
-    —
-    XupraEstate marca en rojo a quien lleva 3 días sin contacto, para que nunca se te pase. 14 días gratis, sin tarjeta. Link en bio.
-  hashtags: [realtorlatino, bienesraices, agenteinmobiliario, realestateusa, realtorlife, seguimiento, followup, realtortips, latinosenusa, xupraestate]
-
-- id: 12-comision
-  tipo: foto
-  archivos: [posts/12-comision/1.jpg]
-  caption: |
-    ¿Sabes cuánto vale tu cartera hoy? 💰
-
-    La mayoría de los agentes lo calcula de memoria, y casi siempre se queda corta. En XupraEstate tu comisión potencial se calcula sola con cada cliente que agregas, con tu propio porcentaje.
-
-    ¿Tú la llevas en Excel, en la cabeza o no la llevas? 👇
-
-    —
-    14 días gratis, sin tarjeta. Link en bio.
-  hashtags: [realtorlatino, bienesraices, agenteinmobiliario, realestateusa, realtorlife, comisiones, realtortips, bienesraicesusa, latinosenusa, xupraestate]
-
-- id: 14-bra
-  tipo: foto
-  archivos: [posts/14-bra/1.jpg]
-  caption: |
-    El BRA que vence, lo ves venir 📑
-
-    Un Buyer Representation Agreement vencido es un cliente que puede irse con otro agente. En XupraEstate cada vencimiento aparece en tu calendario junto a tus citas y seguimientos.
-
-    ¿Cuántos BRA tienes por vencer este mes? 👇
-
-    —
-    14 días gratis, sin tarjeta. Link en bio.
-  hashtags: [realtorlatino, bienesraices, BRA, NAR, agenteinmobiliario, realestateusa, realtortips, bienesraicesusa, latinosenusa, xupraestate]
-
-- id: 16-notas-ia
-  tipo: foto
-  archivos: [posts/16-notas-ia/1.jpg]
-  caption: |
-    Dicta la nota. La IA actualiza al cliente ✨
-
-    «Su presupuesto subió a 350 mil y quiere ver casas el sábado.» Lo dices una vez y XupraEstate te propone actualizar el valor, agendar la cita y subir el interés. Tú decides qué se guarda.
-
-    —
-    14 días gratis, sin tarjeta. Link en bio.
-  hashtags: [realtorlatino, bienesraices, agenteinmobiliario, realestateusa, realtorlife, inteligenciaartificial, productividad, realtortips, latinosenusa, xupraestate]
+- contenido: en-c10-own-boss

@@ -1,0 +1,30 @@
+id: en-f02-agreement-calendar
+idioma: en
+caption: |
+  The agreement that is about to expire, you see it coming 📑
+
+  An expired buyer agreement is a client who can walk away with another agent. In XupraEstate every end date shows up on your calendar next to your appointments and follow-ups.
+
+  How many of yours expire this month? 👇
+
+  —
+  14 days free, no credit card. Link in bio.
+hashtags:
+- realestateagent
+- realtor
+- realtorlife
+- realtortips
+- buyeragreement
+- realestatecrm
+- latinorealtors
+- xupraestate
+laminas:
+- tipo: pantalla
+  etiqueta: Product
+  kick: nothing sneaks up on you
+  titulo: 'Expiring agreements,
+
+    *on your calendar*'
+  texto: Appointments, overdue follow-ups and agreements about to expire. One list.
+  pantalla: calendario-lista.png
+  subir: 120

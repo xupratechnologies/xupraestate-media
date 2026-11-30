@@ -1,0 +1,48 @@
+id: en-c01-messages
+idioma: en
+caption: |
+  Save this for your next follow-up 📌
+
+  An agent's money is in the follow-up, not in the first message. Here are 5 messages you can copy, paste and adapt today. 👇
+
+  Which one are you using first? Tell me in the comments 💬
+
+  —
+  14 days free, no credit card. Link in bio.
+hashtags:
+- realestateagent
+- realtor
+- realtorlife
+- realtortips
+- followup
+- realestatescripts
+- latinorealtors
+- xupraestate
+laminas:
+- tipo: portada
+  etiqueta: Tips
+  kick: copy and paste
+  titulo: '5 follow-up
+
+    messages that
+
+    *get replies*'
+  texto: Copy, paste and adapt. Save it for your next follow-up.
+- tipo: mensaje
+  chip: New lead
+  texto: Hi [name], this is [your name], your real estate agent 🏡. I saw you were interested in [area]. Is it to live in or as an investment? That way I send you exactly what you need.
+- tipo: mensaje
+  chip: No reply
+  texto: 'Hi [name] 👋 Just so I don''t lose track of you: are you still looking in [area]? Two options just came up that I think you''ll love. Want me to send them?'
+- tipo: mensaje
+  chip: Gone cold
+  texto: Hi [name], how is the search going? 😊 The market in [area] moved this week and I thought of you. Happy to update you, no pressure.
+- tipo: mensaje
+  chip: After a showing
+  texto: '[name], thanks for your time today! 🙌 What did you like MOST and LEAST about the house? That helps me narrow the search and not waste your time.'
+- tipo: mensaje
+  chip: The close
+  texto: '[name], the house in [area] already has 2 offers 👀. If you are still interested, today is a good day to talk. Can I call you at [time]?'
+- tipo: cierre
+  titulo: Losing follow-ups between *WhatsApp and phone notes?*
+  texto: XupraEstate reminds you who to contact every day and keeps your message templates ready to send.

@@ -60,10 +60,33 @@ def hoy():
 
 # ── La cola ───────────────────────────────────────────────────
 
+def desde_contenido(fila, raiz=RAIZ):
+    """Una fila `- contenido: <id>` toma tipo, archivos, texto y hashtags de
+    contenido/<id>.yaml: el post se escribe en un solo sitio y generar.py dibuja
+    sus imagenes. Las demas filas (los videos) se devuelven tal cual."""
+    ident = fila.get("contenido")
+    if not ident:
+        return fila
+    import yaml
+    ruta = os.path.join(raiz, "contenido", f"{ident}.yaml")
+    if not os.path.isfile(ruta):
+        return {"id": str(ident), "tipo": "foto", "archivos": [f"contenido/{ident}.yaml"], "caption": ""}
+    with open(ruta, encoding="utf-8") as fh:
+        post = yaml.safe_load(fh) or {}
+    laminas = post.get("laminas") or []
+    return {
+        "id": str(ident),
+        "tipo": "foto" if len(laminas) == 1 else "carrusel",
+        "archivos": [f"posts/{ident}/{n}.jpg" for n in range(1, len(laminas) + 1)],
+        "caption": post.get("caption", ""),
+        "hashtags": post.get("hashtags") or [],
+    }
+
+
 def leer_cola():
     import yaml
     with open(COLA, encoding="utf-8") as fh:
-        return yaml.safe_load(fh) or []
+        return [desde_contenido(fila) for fila in (yaml.safe_load(fh) or [])]
 
 
 def leer_publicados():

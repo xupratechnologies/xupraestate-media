@@ -1,0 +1,59 @@
+id: en-c07-your-morning
+idioma: en
+caption: |
+  Your morning in 3 screens ☀️
+
+  No spreadsheet, no scrolling through chats to remember who was who. This is what an agent sees at 8 am in XupraEstate 👇
+
+  How does your morning start today? 💬
+
+  —
+  14 days free, no credit card. Link in bio.
+hashtags:
+- realestateagent
+- realtor
+- realtorlife
+- realtortips
+- morningroutine
+- realestatecrm
+- latinorealtors
+- xupraestate
+laminas:
+- tipo: portada
+  etiqueta: Product
+  kick: 8:00 am
+  titulo: 'Your morning in
+
+    *3 screens*'
+  texto: What you see when you open XupraEstate.
+  personaje: mujer-2.jpg
+- tipo: pantalla
+  etiqueta: 1 / 3
+  kick: who comes first
+  titulo: 'Your coach
+
+    *plans the day*'
+  texto: Who has gone days without contact, and who to start with.
+  pantalla: dashboard.png
+  subir: 625
+- tipo: pantalla
+  etiqueta: 2 / 3
+  kick: what is on today
+  titulo: 'Your day,
+
+    *in one list*'
+  texto: Appointments, overdue follow-ups and agreements about to expire.
+  pantalla: calendario-lista.png
+  subir: 120
+- tipo: pantalla
+  etiqueta: 3 / 3
+  kick: where every deal stands
+  titulo: 'Your whole
+
+    *pipeline*'
+  texto: Every client in its stage. Drag a card when a deal moves.
+  pantalla: cartera.png
+  subir: 120
+- tipo: cierre
+  titulo: Start the day *knowing who to call*
+  texto: XupraEstate organizes your clients, reminds you of every follow-up and keeps count of your commissions.

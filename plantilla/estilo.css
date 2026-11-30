@@ -1,0 +1,80 @@
+/* Diseño de marca de XupraEstate para los posts de Instagram (1080x1350).
+   Sora para titulares, DM Sans para el texto; navy, teal y dorado.
+   Los textos NUNCA se hornean en imagenes: salen de contenido/*.yaml. */
+:root { --navy:#0D1F3C; --teal:#0EA5A0; --teal-soft:rgba(14,165,160,.16); --gold:#F59E0B; --ink:#0D1F3C; --soft:#c4d2ef; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#1a1a1a; }
+.slide {
+  width:1080px; height:1350px; position:relative; overflow:hidden;
+  font-family:'DM Sans',sans-serif; color:#fff; display:flex; flex-direction:column; padding:96px 88px;
+  background:
+    radial-gradient(130% 80% at 15% 0%, #1d3e72 0%, rgba(29,62,114,0) 55%),
+    radial-gradient(120% 90% at 100% 100%, #15827e 0%, rgba(21,130,126,0) 45%),
+    linear-gradient(165deg,#0f2547 0%,#0a1830 100%);
+}
+.disp { font-family:'Sora',sans-serif; font-weight:800; letter-spacing:-1.2px; line-height:1.05; }
+.hl { color:var(--teal); }
+.bub { position:absolute; border-radius:50%; background:radial-gradient(circle at 35% 30%, rgba(255,255,255,.10), rgba(14,165,160,.06)); border:1px solid rgba(255,255,255,.06); }
+.b1 { width:340px; height:340px; top:-90px; right:-70px; } .b2 { width:160px; height:160px; bottom:240px; left:-60px; } .b3 { width:90px; height:90px; top:430px; right:90px; opacity:.7; }
+
+.topbar { display:flex; align-items:center; justify-content:space-between; position:relative; z-index:3; }
+.brand { display:flex; align-items:center; gap:18px; }
+.brand img { width:54px; height:54px; object-fit:contain; }
+.brand .wm { font-weight:700; font-size:30px; } .brand .wm .e { color:var(--teal); }
+.count { font-weight:700; font-size:26px; color:#7f93bd; letter-spacing:1px; text-transform:uppercase; }
+.body { flex:1; display:flex; flex-direction:column; position:relative; z-index:3; min-height:0; }
+
+/* Personaje 3D a la derecha: su fondo se funde con un velo navy sobre la zona del texto. */
+.char { position:absolute; right:-130px; top:0; height:1350px; z-index:1; }
+.scrim { position:absolute; inset:0; z-index:2; background:linear-gradient(90deg,#0c1d3a 0%,#0c1d3a 44%,rgba(12,29,58,.72) 58%,rgba(12,29,58,0) 82%); }
+.con-personaje .body { max-width:560px; }
+.con-personaje .count { color:#dbe6fb; background:rgba(12,29,58,.62); padding:8px 18px; border-radius:100px; }
+
+.kick { display:inline-flex; align-items:center; gap:14px; background:var(--teal-soft); border:1.5px solid rgba(14,165,160,.5);
+  color:#5fe6df; font-weight:700; font-size:24px; letter-spacing:2px; padding:13px 26px; border-radius:100px; text-transform:uppercase; width:fit-content; margin-top:54px; }
+.cover-h { font-size:92px; margin-top:auto; }
+.con-personaje .cover-h { font-size:76px; }
+.cover-sub { font-size:38px; color:var(--soft); margin-top:36px; line-height:1.38; max-width:840px; font-weight:500; }
+.con-personaje .cover-sub { font-size:34px; }
+.swipe { margin-top:54px; display:inline-flex; align-items:center; gap:18px; font-size:32px; font-weight:700; color:var(--gold); }
+.swipe .arrow { background:var(--gold); color:var(--navy); width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:34px; }
+
+.msg-head { display:flex; align-items:center; gap:30px; margin-top:44px; }
+.numC { width:104px; height:104px; border-radius:50%; background:linear-gradient(150deg,var(--teal),#0b837f); flex-shrink:0;
+  display:flex; align-items:center; justify-content:center; font-family:'Sora'; font-weight:800; font-size:50px; color:#fff; box-shadow:0 16px 34px rgba(14,165,160,.35); }
+.chip { font-weight:700; font-size:29px; letter-spacing:2px; color:var(--gold); text-transform:uppercase; }
+.pt-title { font-family:'Sora'; font-weight:800; font-size:62px; letter-spacing:-1px; line-height:1.08; margin-top:40px; }
+.con-personaje .pt-title { font-size:54px; }
+.cardwrap { margin-top:auto; margin-bottom:auto; padding:30px 0; }
+.card { background:#fff; color:var(--ink); border-radius:36px; padding:54px 56px; font-size:41px; line-height:1.45; font-weight:500; box-shadow:0 34px 70px rgba(0,0,0,.4); }
+.card .hl { font-weight:700; }
+.card.quote { font-style:italic; border-left:12px solid var(--teal); }
+.plain { font-size:38px; line-height:1.5; color:var(--soft); font-weight:500; margin-top:34px; }
+.plain .hl { font-weight:700; }
+
+/* Lista con puntos de color (caliente / tibio / frio, pasos, etc.) */
+.lista { margin-top:auto; margin-bottom:auto; display:flex; flex-direction:column; gap:34px; padding:30px 0; }
+.lista .fila { display:flex; align-items:center; gap:28px; font-family:'Sora'; font-weight:700; font-size:44px; line-height:1.2; }
+.lista .dot { width:40px; height:40px; border-radius:50%; flex-shrink:0; box-shadow:0 0 26px currentColor; background:currentColor; }
+
+/* Mensaje tipo chat */
+.chatwrap { margin-top:auto; margin-bottom:auto; padding:30px 0; }
+.bubble { background:#fff; color:var(--ink); border-radius:40px 40px 40px 10px; padding:50px 54px 44px; font-size:42px; line-height:1.42; font-weight:500; box-shadow:0 34px 70px rgba(0,0,0,.4); }
+.bubble .meta { display:block; text-align:right; margin-top:22px; font-size:26px; color:#7b8aa5; font-weight:500; font-style:normal; }
+.bubble .meta .ok { color:#34b7f1; margin-left:10px; letter-spacing:-6px; }
+
+/* Pantalla real de la app dentro de un telefono */
+.slide.pantalla { padding-bottom:0; }
+.pantalla .pt-h { font-size:74px; margin-top:34px; }
+.pantalla .pt-sub { font-size:35px; color:var(--soft); margin-top:22px; line-height:1.38; font-weight:500; max-width:860px; }
+.phone { margin:46px auto 0; width:600px; flex:1; min-height:0; border-radius:64px 64px 0 0; padding:18px 18px 0; background:#0b1a33;
+  border:2px solid rgba(255,255,255,.14); border-bottom:0; box-shadow:0 -10px 80px rgba(14,165,160,.28), 0 40px 90px rgba(0,0,0,.5); overflow:hidden; position:relative; z-index:3; }
+.phone img { width:100%; display:block; border-radius:48px 48px 0 0; }
+
+.slide.cta { justify-content:center; align-items:center; text-align:center; }
+.cta-logo { width:170px; height:170px; object-fit:contain; margin-bottom:38px; filter:drop-shadow(0 18px 40px rgba(14,165,160,.35)); position:relative; z-index:3; }
+.cta-h { font-size:72px; max-width:900px; position:relative; z-index:3; }
+.cta-sub { font-size:35px; color:var(--soft); margin-top:30px; max-width:800px; line-height:1.42; font-weight:500; position:relative; z-index:3; }
+.cta-btn { margin-top:50px; background:linear-gradient(150deg,var(--teal),#0b837f); color:#fff; font-weight:700; font-size:44px; padding:34px 60px; border-radius:22px; box-shadow:0 20px 44px rgba(14,165,160,.4); position:relative; z-index:3; }
+.cta-link { margin-top:30px; font-size:32px; font-weight:700; color:#9fb0c9; position:relative; z-index:3; }
+.wmf { position:absolute; bottom:70px; left:0; width:100%; text-align:center; font-weight:700; font-size:30px; color:#fff; z-index:3; } .wmf .e { color:var(--teal); }

@@ -1,0 +1,28 @@
+id: en-f03-ai-notes
+idioma: en
+caption: |
+  Dictate the note. The AI updates the client ✨
+
+  "His budget went up to 350k and he wants to see homes on Saturday." You say it once and XupraEstate offers to update the budget, book the appointment and raise the interest level. You decide what gets saved.
+
+  —
+  14 days free, no credit card. Link in bio.
+hashtags:
+- realestateagent
+- realtor
+- realtorlife
+- realtortips
+- ai
+- realestatecrm
+- latinorealtors
+- xupraestate
+laminas:
+- tipo: pantalla
+  etiqueta: Product
+  kick: say it once
+  titulo: 'Dictate the note.
+
+    *The AI does the rest.*'
+  texto: It suggests the changes. You decide what gets saved.
+  pantalla: nota-sugerencias.png
+  subir: 260

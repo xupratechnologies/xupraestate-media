@@ -1,0 +1,318 @@
+"""
+Fabrica las imagenes de los posts a partir de texto.
+
+Cada archivo de contenido/*.yaml describe un post (sus laminas, su texto y sus
+hashtags). Este programa lo convierte en imagenes .jpg de 1080x1350 con el
+diseno de la marca y las deja en posts/<id>/. Lo corre GitHub Actions cada vez
+que cambia el contenido o la plantilla, asi que para crear un post nuevo basta
+con escribir su archivo de texto: nadie tiene que abrir un programa de diseno.
+
+    python generar.py              genera lo que haya cambiado
+    python generar.py --todo       regenera todo
+    python generar.py --revisar    solo comprueba los archivos de contenido
+
+El texto nunca lo dibuja un modelo de IA: sale tal cual esta escrito.
+Los videos no se fabrican aqui (llevan voz y pantallas grabadas): se suben ya
+hechos a reels/.
+"""
+import argparse
+import base64
+import glob
+import hashlib
+import html
+import json
+import os
+import re
+import sys
+
+RAIZ = os.path.dirname(os.path.abspath(__file__))
+CONTENIDO = os.path.join(RAIZ, "contenido")
+PLANTILLA = os.path.join(RAIZ, "plantilla")
+POSTS = os.path.join(RAIZ, "posts")
+ANCHO, ALTO = 1080, 1350
+TIPOS_LAMINA = ("portada", "punto", "mensaje", "pantalla", "cierre")
+
+# Lo unico que cambia con el idioma del post.
+FIJOS = {
+    "en": {"desliza": "Swipe", "gratis": "14 days free · no card", "bio": "→ Link in bio"},
+    "es": {"desliza": "Desliza", "gratis": "14 días gratis · sin tarjeta", "bio": "→ Link en la bio"},
+}
+COLORES = {"rojo": "#EF4444", "amarillo": "#F59E0B", "verde": "#10B981", "azul": "#3B82F6", "teal": "#0EA5A0"}
+
+
+def leer_yaml(ruta):
+    import yaml
+    with open(ruta, encoding="utf-8") as fh:
+        return yaml.safe_load(fh) or {}
+
+
+def archivos_de_contenido():
+    return sorted(glob.glob(os.path.join(CONTENIDO, "*.yaml")))
+
+
+def leer_post(ruta):
+    post = leer_yaml(ruta)
+    post.setdefault("id", os.path.splitext(os.path.basename(ruta))[0])
+    return post
+
+
+def archivos_del_post(post):
+    """Las imagenes que le corresponden: posts/<id>/1.jpg, 2.jpg..."""
+    return [f"posts/{post['id']}/{i}.jpg" for i in range(1, len(post.get("laminas") or []) + 1)]
+
+
+def problemas_del_post(post, plantilla=PLANTILLA):
+    """Lo que impediria fabricar o publicar el post. Lista vacia = todo bien."""
+    pid = post.get("id", "?")
+    malos = []
+    laminas = post.get("laminas") or []
+    if not re.fullmatch(r"[a-z0-9][a-z0-9-]*", str(pid)):
+        malos.append(f"{pid}: el id solo lleva minusculas, numeros y guiones")
+    if post.get("idioma", "en") not in FIJOS:
+        malos.append(f"{pid}: idioma debe ser en o es")
+    if not str(post.get("caption", "")).strip():
+        malos.append(f"{pid}: falta caption")
+    if not 1 <= len(laminas) <= 10:
+        malos.append(f"{pid}: un post lleva de 1 a 10 laminas, tiene {len(laminas)}")
+    for n, lam in enumerate(laminas, 1):
+        tipo = (lam or {}).get("tipo")
+        if tipo not in TIPOS_LAMINA:
+            malos.append(f"{pid}: lamina {n}: tipo debe ser uno de {', '.join(TIPOS_LAMINA)}")
+            continue
+        if not str(lam.get("titulo", "")).strip() and tipo != "mensaje":
+            malos.append(f"{pid}: lamina {n}: falta titulo")
+        if tipo == "mensaje" and not str(lam.get("texto", "")).strip():
+            malos.append(f"{pid}: lamina {n}: falta texto")
+        for campo, carpeta in (("personaje", "personajes"), ("pantalla", "pantallas")):
+            nombre = lam.get(campo)
+            if nombre and not os.path.isfile(os.path.join(plantilla, carpeta, str(nombre))):
+                malos.append(f"{pid}: lamina {n}: no existe plantilla/{carpeta}/{nombre}")
+        if tipo == "pantalla" and not lam.get("pantalla"):
+            malos.append(f"{pid}: lamina {n}: falta pantalla")
+        for fila in lam.get("lista") or []:
+            if (fila or {}).get("color", "teal") not in COLORES:
+                malos.append(f"{pid}: lamina {n}: color debe ser uno de {', '.join(COLORES)}")
+    return malos
+
+
+# ── Texto → HTML ────────────────────────────────────────────────
+
+def t(texto):
+    """Texto del post a HTML: escapa todo, *asi* resalta en teal, salto de linea = <br>."""
+    seguro = html.escape(str(texto or "").strip(), quote=False)
+    seguro = re.sub(r"\*([^*\n]+)\*", r'<span class="hl">\1</span>', seguro)
+    return seguro.replace("\n", "<br>")
+
+
+def data_uri(ruta):
+    ext = os.path.splitext(ruta)[1].lower().lstrip(".")
+    mime = "image/jpeg" if ext in ("jpg", "jpeg") else "image/png"
+    with open(ruta, "rb") as fh:
+        return f"data:{mime};base64," + base64.b64encode(fh.read()).decode()
+
+
+def cabecera(etiqueta, logo):
+    return (f'<div class="topbar"><div class="brand"><img src="{logo}" alt="">'
+            f'<span class="wm">Xupra<span class="e">Estate</span></span></div>'
+            f'<span class="count">{html.escape(str(etiqueta or ""))}</span></div>')
+
+
+def html_lamina(lam, n, numeradas, total_numeradas, fijos, logo, plantilla=PLANTILLA):
+    tipo = lam["tipo"]
+    personaje = ""
+    clases = ["slide"]
+    if lam.get("personaje"):
+        clases.append("con-personaje")
+        personaje = (f'<img class="char" src="{data_uri(os.path.join(plantilla, "personajes", lam["personaje"]))}" alt="">'
+                     '<div class="scrim"></div>')
+    burbujas = '<div class="bub b1"></div><div class="bub b2"></div><div class="bub b3"></div>'
+
+    if tipo == "cierre":
+        return (f'<div class="slide cta" id="s{n}">{burbujas}<img class="cta-logo" src="{logo}" alt="">'
+                f'<h2 class="cta-h disp">{t(lam["titulo"])}</h2><p class="cta-sub">{t(lam.get("texto"))}</p>'
+                f'<div class="cta-btn">{fijos["gratis"]}</div><div class="cta-link">{fijos["bio"]}</div>'
+                f'<div class="wmf">Xupra<span class="e">Estate</span></div></div>')
+
+    if tipo == "portada":
+        kick = f'<span class="kick">● {t(lam["kick"])}</span>' if lam.get("kick") else ""
+        sub = f'<p class="cover-sub">{t(lam["texto"])}</p>' if lam.get("texto") else ""
+        desliza = "" if lam.get("sola") else f'<div class="swipe"><span class="arrow">→</span> {fijos["desliza"]}</div>'
+        return (f'<div class="{" ".join(clases)}" id="s{n}">{burbujas}{personaje}{cabecera(lam.get("etiqueta"), logo)}'
+                f'<div class="body">{kick}<h1 class="cover-h disp">{t(lam["titulo"])}</h1>{sub}{desliza}</div></div>')
+
+    if tipo == "pantalla":
+        clases.append("pantalla")
+        kick = f'<span class="kick" style="margin-top:44px">● {t(lam["kick"])}</span>' if lam.get("kick") else ""
+        sub = f'<p class="pt-sub">{t(lam["texto"])}</p>' if lam.get("texto") else ""
+        corte = int(lam.get("subir", 0))   # px que se sube la captura para mostrar otra parte
+        img = data_uri(os.path.join(plantilla, "pantallas", lam["pantalla"]))
+        return (f'<div class="{" ".join(clases)}" id="s{n}">{burbujas}{cabecera(lam.get("etiqueta"), logo)}'
+                f'<div class="body">{kick}<h1 class="pt-h disp">{t(lam["titulo"])}</h1>{sub}'
+                f'<div class="phone"><img src="{img}" style="margin-top:-{corte}px" alt=""></div></div></div>')
+
+    # punto y mensaje: laminas numeradas
+    etiqueta = lam.get("etiqueta") or f"{numeradas:02d} / {total_numeradas:02d}"
+    cabeza = (f'<div class="msg-head"><div class="numC">{numeradas}</div>'
+              f'<div class="chip">{t(lam.get("chip"))}</div></div>')
+    titulo = f'<div class="pt-title">{t(lam["titulo"])}</div>' if lam.get("titulo") else ""
+    if tipo == "mensaje":
+        cuerpo = (f'<div class="chatwrap"><div class="bubble">{t(lam["texto"])}'
+                  f'<span class="meta">{html.escape(str(lam.get("hora", "10:24 AM")))}<span class="ok">✓✓</span></span></div></div>')
+    elif lam.get("lista"):
+        filas = "".join(f'<div class="fila"><span class="dot" style="color:{COLORES[f.get("color", "teal")]}"></span>'
+                        f'<span>{t(f.get("texto"))}</span></div>' for f in lam["lista"])
+        cuerpo = f'<div class="lista">{filas}</div>'
+    elif lam.get("personaje"):
+        cuerpo = f'<p class="plain">{t(lam.get("texto"))}</p>'
+    else:
+        clase = "card quote" if lam.get("cita") else "card"
+        cuerpo = f'<div class="cardwrap"><div class="{clase}">{t(lam.get("texto"))}</div></div>'
+    return (f'<div class="{" ".join(clases)}" id="s{n}"><div class="bub b1"></div><div class="bub b3"></div>{personaje}'
+            f'{cabecera(etiqueta, logo)}<div class="body">{cabeza}{titulo}{cuerpo}</div></div>')
+
+
+def html_del_post(post, plantilla=PLANTILLA):
+    fijos = FIJOS[post.get("idioma", "en")]
+    logo = data_uri(os.path.join(plantilla, "logo.png"))
+    with open(os.path.join(plantilla, "estilo.css"), encoding="utf-8") as fh:
+        css = fh.read()
+    laminas = post["laminas"]
+    total = sum(1 for l in laminas if l["tipo"] in ("punto", "mensaje"))
+    partes, numeradas = [], 0
+    for n, lam in enumerate(laminas, 1):
+        if lam["tipo"] in ("punto", "mensaje"):
+            numeradas += 1
+        partes.append(html_lamina(lam, n, numeradas, total, fijos, logo, plantilla))
+    fuentes = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
+               '<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">')
+    return f'<!DOCTYPE html><html><head><meta charset="UTF-8">{fuentes}<style>{css}</style></head><body>{"".join(partes)}</body></html>'
+
+
+def huella(post, plantilla=PLANTILLA):
+    """Cambia cuando cambia el contenido del post o el diseno: asi solo se rehace lo necesario."""
+    h = hashlib.sha256(json.dumps(post, sort_keys=True, ensure_ascii=False).encode())
+    # Los saltos de linea se igualan: el mismo archivo en Windows y en GitHub da la misma huella.
+    for ruta in (os.path.join(plantilla, "estilo.css"), os.path.abspath(__file__)):
+        with open(ruta, "rb") as fh:
+            h.update(fh.read().replace(bytes([13, 10]), bytes([10])))
+    with open(os.path.join(plantilla, "logo.png"), "rb") as fh:
+        h.update(fh.read())
+    for lam in post.get("laminas") or []:
+        for campo, carpeta in (("personaje", "personajes"), ("pantalla", "pantallas")):
+            if lam.get(campo):
+                with open(os.path.join(plantilla, carpeta, lam[campo]), "rb") as fh:
+                    h.update(fh.read())
+    return h.hexdigest()[:16]
+
+
+# Comprueba en el navegador que nada se salga de su lamina ni quede cortado.
+REVISION_JS = """
+() => {
+  const malos = [];
+  if (!document.fonts.check("800 40px Sora") || !document.fonts.check("500 40px 'DM Sans'")) malos.push('las fuentes de la marca no cargaron');
+  document.querySelectorAll('.slide').forEach((s, i) => {
+    const caja = s.getBoundingClientRect();
+    const zona = s.querySelector('.body') || s;
+    if (zona.scrollHeight > zona.clientHeight + 2) malos.push(`lamina ${i + 1}: el texto no cabe (sobran ${zona.scrollHeight - zona.clientHeight}px)`);
+    s.querySelectorAll('.cover-h,.cover-sub,.pt-title,.card,.bubble,.plain,.lista,.cta-h,.cta-sub,.cta-btn,.pt-h,.pt-sub,.kick,.chip').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.right > caja.right - 40 || r.left < caja.left + 40) malos.push(`lamina ${i + 1}: un texto se sale por un lado`);
+      if (el.scrollWidth > el.clientWidth + 2) malos.push(`lamina ${i + 1}: una palabra es demasiado larga para su caja`);
+    });
+  });
+  return [...new Set(malos)];
+}
+"""
+
+
+def generar(posts, destino=POSTS, plantilla=PLANTILLA):
+    """Dibuja las laminas de cada post. Devuelve la lista de problemas encontrados."""
+    from playwright.sync_api import sync_playwright
+    problemas = []
+    with sync_playwright() as p:
+        canal = os.environ.get("NAVEGADOR")           # en un computador con Edge: NAVEGADOR=msedge
+        navegador = p.chromium.launch(channel=canal) if canal else p.chromium.launch()
+        pagina = navegador.new_page(viewport={"width": ANCHO, "height": ALTO}, device_scale_factor=1)
+        for post in posts:
+            pagina.set_content(html_del_post(post, plantilla), wait_until="networkidle")
+            pagina.evaluate("() => document.fonts.ready")
+            pagina.wait_for_timeout(500)
+            # Una captura nunca se sube mas de lo que mide: el telefono no queda con un hueco abajo.
+            pagina.evaluate("""() => document.querySelectorAll('.phone img').forEach(img => {
+              const pedido = -parseFloat(img.style.marginTop || '0');
+              const tope = Math.max(0, img.getBoundingClientRect().height - img.parentElement.clientHeight + 18);
+              img.style.marginTop = `-${Math.min(pedido, tope)}px`;
+            })""")
+            malos = pagina.evaluate(REVISION_JS)
+            if malos:
+                problemas += [f"{post['id']}: {m}" for m in malos]
+                continue                                   # no se guarda una imagen defectuosa
+            carpeta = os.path.join(destino, post["id"])
+            os.makedirs(carpeta, exist_ok=True)
+            for viejo in glob.glob(os.path.join(carpeta, "*.jpg")):
+                os.remove(viejo)
+            for n in range(1, len(post["laminas"]) + 1):
+                pagina.locator(f"#s{n}").screenshot(path=os.path.join(carpeta, f"{n}.jpg"), type="jpeg", quality=92)
+            with open(os.path.join(carpeta, "huella.txt"), "w", encoding="utf-8") as fh:
+                fh.write(huella(post, plantilla) + "\n")
+            print(f"hecho  {post['id']}  ({len(post['laminas'])} laminas)")
+        navegador.close()
+    return problemas
+
+
+def al_dia(post, destino=POSTS, plantilla=PLANTILLA):
+    carpeta = os.path.join(destino, post["id"])
+    try:
+        with open(os.path.join(carpeta, "huella.txt"), encoding="utf-8") as fh:
+            guardada = fh.read().strip()
+    except OSError:
+        return False
+    completas = all(os.path.isfile(os.path.join(os.path.dirname(destino), a)) for a in archivos_del_post(post))
+    return completas and guardada == huella(post, plantilla)
+
+
+def encolar_nuevos(posts, cola=os.path.join(RAIZ, "cola.yaml")):
+    """Anade al final de la cola los posts que aun no estan en ella. Devuelve cuales."""
+    import yaml
+    with open(cola, encoding="utf-8") as fh:
+        texto = fh.read()
+    ya = {str(f.get("contenido") or f.get("id")) for f in (yaml.safe_load(texto) or [])}
+    nuevos = [p["id"] for p in posts if p["id"] not in ya]
+    if nuevos:
+        with open(cola, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(texto.rstrip() + "\n" + "".join(f"- contenido: {i}\n" for i in nuevos))
+    return nuevos
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--todo", action="store_true", help="regenerar todos los posts")
+    ap.add_argument("--revisar", action="store_true", help="solo comprobar los archivos de contenido")
+    args = ap.parse_args()
+
+    posts = [leer_post(r) for r in archivos_de_contenido()]
+    problemas = [m for post in posts for m in problemas_del_post(post)]
+    ids = [p["id"] for p in posts]
+    problemas += [f"{i}: id repetido" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    if problemas:
+        print("\n".join(problemas))
+        sys.exit(1)
+    if args.revisar:
+        print(f"contenido correcto: {len(posts)} posts")
+        return
+
+    pendientes = posts if args.todo else [p for p in posts if not al_dia(p)]
+    if not pendientes:
+        print(f"nada que generar: los {len(posts)} posts estan al dia")
+    else:
+        problemas = generar(pendientes)
+        if problemas:
+            print("\n".join(problemas))
+            sys.exit(1)
+    nuevos = encolar_nuevos(posts)
+    if nuevos:
+        print("anadidos al final de la cola: " + ", ".join(nuevos))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,87 @@
+name: Generar imagenes
+
+# Dibuja las imagenes de los posts a partir de contenido/*.yaml.
+#
+# Corre solo cada vez que cambia un texto, la plantilla o el generador, y deja
+# las imagenes en posts/. Un post nuevo queda ademas al final de la cola. Asi,
+# crear un post es escribir su archivo de texto: lo demas lo hace GitHub.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "contenido/**"
+      - "plantilla/**"
+      - "generar.py"
+  workflow_dispatch:
+    inputs:
+      todo:
+        description: "Volver a dibujar TODOS los posts"
+        type: boolean
+        default: false
+
+concurrency:
+  # Comparte turno con la publicacion: los dos escriben en el repositorio.
+  group: publicar-instagram
+  cancel-in-progress: false
+
+permissions:
+  contents: write     # guardar las imagenes y la cola
+  pages: write        # pedir que GitHub Pages sirva las imagenes nuevas
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar el navegador que dibuja
+        run: |
+          pip install --quiet pyyaml requests playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Probar el generador
+        run: python test_generar.py
+
+      - name: Dibujar las imagenes
+        run: |
+          if [ "${{ github.event.inputs.todo }}" = "true" ]; then
+            python generar.py --todo
+          else
+            python generar.py
+          fi
+
+      # Si una imagen quedo mal o falta, la cola no se toca: la corrida falla aqui.
+      - name: Revisar la cola completa
+        run: python publicar.py --revisar
+
+      - name: Guardar las imagenes
+        id: guardar
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add posts cola.yaml
+          if git diff --cached --quiet; then
+            echo "nada nuevo que guardar"
+            echo "hubo=no" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "Imagenes generadas $(TZ=America/New_York date +%F)"
+          for i in 1 2 3 4 5; do
+            git push && { echo "hubo=si" >> "$GITHUB_OUTPUT"; exit 0; }
+            git pull --rebase
+            sleep 5
+          done
+          echo "::error::No se pudieron guardar las imagenes generadas."
+          exit 1
+
+      # Lo que sube un robot no dispara la publicacion de GitHub Pages por si
+      # solo, e Instagram descarga las imagenes desde alli: se pide a mano.
+      - name: Publicar las imagenes en GitHub Pages
+        if: steps.guardar.outputs.hubo == 'si'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --jq .status

@@ -27,11 +27,63 @@ sale al día siguiente.
 
 | | |
 |---|---|
-| `cola.yaml` | la cola: tipo, archivos, texto y hashtags de cada post |
+| `cola.yaml` | la cola: el orden en que sale cada post |
+| `contenido/` | un archivo de texto por post de imagen: láminas, texto y hashtags |
+| `plantilla/` | el diseño de la marca: estilos, logo, personajes y capturas de la app |
+| `generar.py` | convierte cada archivo de `contenido/` en imágenes `.jpg` de 1080×1350 |
+| `posts/` | las imágenes ya dibujadas (las escribe el robot; no editar a mano) |
+| `reels/` | videos `.mp4` de 1080×1920, que se suben ya hechos |
 | `publicados.json` | lo que ya salió (lo escribe el robot; no editar a mano) |
-| `posts/` | imágenes `.jpg` de 1080×1350 |
-| `reels/` | videos `.mp4` de 1080×1920 |
 | `publicar.py` | el publicador |
+
+## Las imágenes se hacen solas
+
+Un post de imagen es un archivo de texto en `contenido/`. Al subirlo, GitHub
+Actions (`Generar imagenes`) dibuja sus láminas con el diseño de la marca, las
+guarda en `posts/` y pone el post al final de la cola. Nadie abre un programa
+de diseño.
+
+```yaml
+id: en-c11-ejemplo
+idioma: en                 # en | es: cambia "Swipe", "14 days free" y "Link in bio"
+caption: |
+  El texto que acompaña al post.
+hashtags: [realtor, xupraestate]
+laminas:
+  - tipo: portada          # la primera
+    etiqueta: Tips
+    kick: copy and paste
+    titulo: "5 ways to ask
+for a *referral*"     # *asi* sale en teal
+    texto: Copy, paste and adapt.
+    personaje: mujer-1.jpg                          # opcional, de plantilla/personajes/
+  - tipo: punto            # numerada: tarjeta blanca, cita, lista de colores o personaje
+    chip: Timing
+    titulo: "When do you
+need to move?"
+    texto: A date tells you *how serious they are*.
+  - tipo: mensaje          # numerada: burbuja de chat
+    chip: New lead
+    texto: Hi [name], this is [your name]...
+  - tipo: pantalla         # una captura de la app dentro de un teléfono
+    titulo: "Your whole pipeline,
+*on one screen*"
+    pantalla: cartera.png                           # de plantilla/pantallas/
+    subir: 120                                      # píxeles que se sube la captura
+  - tipo: cierre           # la última: logo, "14 days free" y enlace
+    titulo: Know exactly *when to ask*
+    texto: XupraEstate keeps every closing, date and note.
+```
+
+Una sola lámina es una foto; de 2 a 10, un carrusel. Antes de guardar, el
+generador comprueba en el navegador que ningún texto se salga de su lámina y
+que las fuentes de la marca cargaron: si algo no cabe, la corrida falla y no
+se guarda ninguna imagen defectuosa.
+
+El texto nunca lo dibuja un modelo de IA: sale tal cual está escrito. Los
+videos no se generan aquí, porque llevan voz y pantallas grabadas.
+
+Para probar en un computador con Edge: `NAVEGADOR=msedge python generar.py`.
 
 ## Configuración (una sola vez)
 
@@ -54,9 +106,12 @@ no publica nada.
 
 ## Añadir posts
 
-1. Copia las imágenes a `posts/<nombre>/` o el video a `reels/`.
-2. Añade un bloque al final de `cola.yaml`.
-3. Comprueba con `python publicar.py --revisar` y haz commit.
+- **Imagen o carrusel:** crea `contenido/<id>.yaml` y súbelo. GitHub dibuja las
+  imágenes y lo pone al final de la cola.
+- **Video:** copia el `.mp4` a `reels/` y añade su bloque a `cola.yaml`.
+- **Cambiar el orden:** mueve las líneas de `cola.yaml`.
+
+Comprueba con `python generar.py --revisar` y `python publicar.py --revisar`.
 
 No hay revisión antes de publicar: lo que se encola sale tal cual.
 

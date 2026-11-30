@@ -1,0 +1,72 @@
+id: en-c02-bra
+idioma: en
+caption: |
+  The buyer agreement in 5 points, no fine print 📑
+
+  Since the NAR settlement (August 2024), a written buyer agreement is part of the process. If you are still not comfortable with it, this one is for you. Save it and send it to the colleague who keeps putting it off 👇
+
+  Do you already use it with every buyer? Tell me 💬
+
+  General information, not legal advice: rules vary by state and by brokerage.
+
+  —
+  14 days free, no credit card. Link in bio.
+hashtags:
+- realestateagent
+- realtor
+- realtorlife
+- realtortips
+- buyeragreement
+- narsettlement
+- latinorealtors
+- xupraestate
+laminas:
+- tipo: portada
+  etiqueta: Authority
+  kick: after NAR 2024
+  titulo: 'The buyer
+
+    agreement in
+
+    *5 points*'
+  texto: What every agent should know about the Buyer Representation Agreement. Save it.
+- tipo: punto
+  chip: What it is
+  titulo: 'Your contract with
+
+    the buyer'
+  texto: 'The *Buyer Representation Agreement* says that YOU represent the buyer: what it covers, for how long and, most important, *how and how much you get paid*.'
+- tipo: punto
+  chip: Why now
+  titulo: 'It is no longer
+
+    optional'
+  texto: Since the NAR settlement (August 2024), agents in most MLSs need a written agreement *BEFORE* touring a home with a buyer. No agreement? You are working with no protection.
+- tipo: punto
+  chip: What goes in it
+  titulo: 'The 4 things
+
+    it must say'
+  texto: '*1.* How long it lasts
+
+    *2.* How you are paid
+
+    *3.* What it covers and if it is exclusive
+
+    *4.* The areas or homes included'
+- tipo: punto
+  chip: How to explain it
+  titulo: 'Without scaring
+
+    the client'
+  texto: '"This agreement lets me represent you 100% and protect your interests. It says how I get paid and how long we work together."'
+  cita: true
+- tipo: punto
+  chip: The costly mistake
+  titulo: 'Not tracking the
+
+    end date'
+  texto: Every agreement has an *end date*. If it runs out and you keep working with that buyer, *you may not get paid*. Set a reminder BEFORE it expires.
+- tipo: cierre
+  titulo: Your agreements, *always up to date*
+  texto: XupraEstate counts down every buyer agreement and warns you 7 days before it expires.

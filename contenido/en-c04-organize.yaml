@@ -1,0 +1,75 @@
+id: en-c04-organize
+idioma: en
+caption: |
+  How I organize 40 leads in one afternoon 🗂️
+
+  You do not need Salesforce or $300 a month. You need a system. Here is exactly how to go from chaos to knowing who to contact each day 👇
+
+  Save it for the day you sit down to clean up your book of business 📌
+
+  —
+  14 days free, no credit card. Link in bio.
+hashtags:
+- realestateagent
+- realtor
+- realtorlife
+- realtortips
+- productivity
+- realestateorganization
+- latinorealtors
+- xupraestate
+laminas:
+- tipo: portada
+  etiqueta: Product
+  kick: a system in one afternoon
+  titulo: 'How I organize
+
+    40 leads in
+
+    *one afternoon*'
+  texto: 5 steps. From chaos to a pipeline.
+  personaje: hombre-2.jpg
+- tipo: punto
+  chip: Centralize
+  titulo: 'Everything in
+
+    one place'
+  texto: 'Take your leads out of WhatsApp, Excel and notes and *import them* in one go: a spreadsheet, your phone contacts or a vCard.'
+  personaje: mujer-1.jpg
+- tipo: punto
+  chip: Classify
+  titulo: 'Give every lead
+
+    an *interest level*'
+  texto: null
+  lista:
+  - color: verde
+    texto: 'Hot: talk to them TODAY'
+  - color: amarillo
+    texto: 'Warm: nurture this week'
+  - color: rojo
+    texto: 'Cold: long-term follow-up'
+- tipo: punto
+  chip: Last contact
+  titulo: 'Mark when you
+
+    last spoke'
+  texto: Anyone who goes *3+ days* without hearing from you turns red. Those come first.
+  personaje: telefono.jpg
+- tipo: punto
+  chip: Next action
+  titulo: 'One action and
+
+    one date each'
+  texto: '"Call Tuesday", "Send houses Friday". *Nothing is left hanging.* Every lead has a next step.'
+  personaje: hombre-1.jpg
+- tipo: punto
+  chip: Execute
+  titulo: 'Work only
+
+    today''s list'
+  texto: The app tells you *who to contact today*. You end the afternoon with all 40 leads up to date.
+  personaje: mujer-2.jpg
+- tipo: cierre
+  titulo: 'The best part: *the app does it for you*'
+  texto: XupraEstate organizes, prioritizes and reminds you. You just close.
