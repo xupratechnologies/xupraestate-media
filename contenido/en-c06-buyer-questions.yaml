@@ -1,5 +1,6 @@
 id: en-c06-buyer-questions
 idioma: en
+tema: claro
 caption: |
   5 questions to ask a new buyer BEFORE the first showing 🏡
 
@@ -28,7 +29,7 @@ laminas:
 
     *first showing*'
   texto: Ask them on the first call and stop showing the wrong houses.
-  personaje: mujer-1.jpg
+  foto: puerta.jpg
 - tipo: punto
   chip: Timing
   titulo: 'When do you
@@ -59,6 +60,7 @@ laminas:
 
     homes already?'
   texto: What they liked and hated in homes they toured tells you more than *any wish list*.
+  foto: sala.jpg
 - tipo: cierre
   titulo: Write it once. *Find it forever.*
   texto: In XupraEstate every answer lives on the client's profile, and the AI keeps the wish list up to date from your notes.

@@ -26,6 +26,7 @@ laminas:
 
     follow-up rule'
   texto: The simple rule that separates the agent who closes from the one who just chases. Save it.
+  foto: llamada.jpg
 - tipo: punto
   chip: The part that hurts
   titulo: 'You are not
@@ -44,12 +45,18 @@ laminas:
 
     still interested?"'
   texto: 'On day 3, send something of *value*: a new listing, a price change, news about the area. You give them a reason to answer, not pressure.'
+- tipo: frase
+  titulo: 'Give them a reason to answer,
+
+    *not pressure.*'
+  texto: A new listing, a price change, news about the area.
 - tipo: punto
   chip: The costly mistake
   titulo: 'Trusting
 
     your memory'
   texto: Phone notes, WhatsApp, Excel. With no system to remind you, you will *always* miss the one lead that was ready to buy.
+  foto: planear.jpg
 - tipo: punto
   chip: The fix
   titulo: 'Let the app

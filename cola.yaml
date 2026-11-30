@@ -24,7 +24,6 @@
 #                       dibuja generar.py, solo, en GitHub. Un post nuevo se
 #                       anade al final de esta cola automaticamente.
 
-
 - id: en-coach
   tipo: reel
   archivos: [reels/en-coach.mp4]
@@ -44,6 +43,8 @@
 
 - contenido: en-c01-messages
 
+- contenido: en-f01-commission
+
 - id: en-visitas
   tipo: reel
   archivos: [reels/en-visitas.mp4]
@@ -61,7 +62,9 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
-- contenido: en-f01-commission
+- contenido: en-c02-bra
+
+- contenido: en-c06-buyer-questions
 
 - id: en-senales
   tipo: reel
@@ -75,7 +78,9 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
-- contenido: en-c02-bra
+- contenido: en-c04-organize
+
+- contenido: en-f02-agreement-calendar
 
 - id: en-notas
   tipo: reel
@@ -92,7 +97,9 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
-- contenido: en-c04-organize
+- contenido: en-c09-offer-to-keys
+
+- contenido: en-f03-ai-notes
 
 - id: en-errores
   tipo: reel
@@ -106,7 +113,9 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
-- contenido: en-f02-agreement-calendar
+- contenido: en-c05-three-day-rule
+
+- contenido: en-f04-compare-showings
 
 - id: en-cartera
   tipo: reel
@@ -123,7 +132,9 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
-- contenido: en-c05-three-day-rule
+- contenido: en-c08-referral-scripts
+
+- contenido: en-c07-your-morning
 
 - id: en-mensajes
   tipo: reel
@@ -137,7 +148,9 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
-- contenido: en-f04-compare-showings
+- contenido: en-c10-own-boss
+
+- contenido: en-f05-metrics
 
 - id: en-calendario
   tipo: reel
@@ -154,21 +167,8 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
-- contenido: en-c06-buyer-questions
-
-- contenido: en-f03-ai-notes
-
 - contenido: en-c03-mistakes
-
-- contenido: en-c07-your-morning
-
-- contenido: en-f05-metrics
-
-- contenido: en-c08-referral-scripts
-
-- contenido: en-c09-offer-to-keys
 
 - contenido: en-f06-pipeline
 
-- contenido: en-c10-own-boss
 - contenido: en-c11-first-24-hours

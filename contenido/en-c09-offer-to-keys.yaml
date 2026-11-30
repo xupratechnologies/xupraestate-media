@@ -28,13 +28,14 @@ laminas:
 
     offer to *keys*'
   texto: 5 steps where deals quietly fall apart. Save it.
-  personaje: llave.jpg
+  foto: llaves.jpg
 - tipo: punto
   chip: Day 1
   titulo: 'Deposit and
 
     contract dates'
   texto: 'Write down every deadline from the contract *the day it is signed*: deposit, inspection, financing, closing.'
+  foto: reunion.jpg
 - tipo: punto
   chip: Inspection
   titulo: 'Do not let the
@@ -59,6 +60,7 @@ laminas:
 
     walk-through'
   texto: 'Confirm the day, the time and what was agreed in repairs. Then: *the keys*.'
+  foto: puerta.jpg
 - tipo: cierre
   titulo: Every step, *with its date*
   texto: XupraEstate gives each buyer, renter and seller a closing checklist, with dates that follow your contract.

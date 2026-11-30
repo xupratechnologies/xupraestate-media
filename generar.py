@@ -30,13 +30,15 @@ CONTENIDO = os.path.join(RAIZ, "contenido")
 PLANTILLA = os.path.join(RAIZ, "plantilla")
 POSTS = os.path.join(RAIZ, "posts")
 ANCHO, ALTO = 1080, 1350
-TIPOS_LAMINA = ("portada", "punto", "mensaje", "pantalla", "cierre")
+TIPOS_LAMINA = ("portada", "punto", "mensaje", "pantalla", "frase", "cierre")
+TEMAS = ("noche", "claro", "teal")     # ver plantilla/estilo.css
 
 # Lo unico que cambia con el idioma del post.
 FIJOS = {
     "en": {"desliza": "Swipe", "gratis": "14 days free · no card", "bio": "→ Link in bio"},
     "es": {"desliza": "Desliza", "gratis": "14 días gratis · sin tarjeta", "bio": "→ Link en la bio"},
 }
+ARCHIVOS_DE_LAMINA = (("personaje", "personajes"), ("pantalla", "pantallas"), ("foto", "fotos"))
 COLORES = {"rojo": "#EF4444", "amarillo": "#F59E0B", "verde": "#10B981", "azul": "#3B82F6", "teal": "#0EA5A0"}
 
 
@@ -83,10 +85,17 @@ def problemas_del_post(post, plantilla=PLANTILLA):
             malos.append(f"{pid}: lamina {n}: falta titulo")
         if tipo == "mensaje" and not str(lam.get("texto", "")).strip():
             malos.append(f"{pid}: lamina {n}: falta texto")
-        for campo, carpeta in (("personaje", "personajes"), ("pantalla", "pantallas")):
+        for campo, carpeta in ARCHIVOS_DE_LAMINA:
             nombre = lam.get(campo)
             if nombre and not os.path.isfile(os.path.join(plantilla, carpeta, str(nombre))):
                 malos.append(f"{pid}: lamina {n}: no existe plantilla/{carpeta}/{nombre}")
+        tema = lam.get("tema", post.get("tema", "noche"))
+        if tema not in TEMAS:
+            malos.append(f"{pid}: lamina {n}: tema debe ser uno de {', '.join(TEMAS)}")
+        if lam.get("personaje") and tema != "noche":
+            malos.append(f"{pid}: lamina {n}: los personajes solo van con el tema noche (su fondo es navy)")
+        if lam.get("personaje") and lam.get("foto"):
+            malos.append(f"{pid}: lamina {n}: personaje o foto, no los dos")
         if tipo == "pantalla" and not lam.get("pantalla"):
             malos.append(f"{pid}: lamina {n}: falta pantalla")
         for fila in lam.get("lista") or []:
@@ -117,36 +126,49 @@ def cabecera(etiqueta, logo):
             f'<span class="count">{html.escape(str(etiqueta or ""))}</span></div>')
 
 
-def html_lamina(lam, n, numeradas, total_numeradas, fijos, logo, plantilla=PLANTILLA):
+def html_lamina(lam, n, numeradas, total_numeradas, fijos, logo, plantilla=PLANTILLA, tema_post="noche"):
     tipo = lam["tipo"]
-    personaje = ""
-    clases = ["slide"]
+    tema = lam.get("tema", tema_post)
+    clases = ["slide", f"t-{tema}"]
+    fondo = ""          # lo que va detras del texto: un personaje 3D o una foto real
+    foto = data_uri(os.path.join(plantilla, "fotos", lam["foto"])) if lam.get("foto") else None
     if lam.get("personaje"):
         clases.append("con-personaje")
-        personaje = (f'<img class="char" src="{data_uri(os.path.join(plantilla, "personajes", lam["personaje"]))}" alt="">'
-                     '<div class="scrim"></div>')
+        fondo = (f'<img class="char" src="{data_uri(os.path.join(plantilla, "personajes", lam["personaje"]))}" alt="">'
+                 '<div class="scrim"></div>')
+    elif foto and tipo in ("punto", "mensaje"):
+        clases.append("con-franja")        # la foto arriba, el contenido debajo
+        fondo = f'<div class="franja"><img src="{foto}" alt=""></div>'
+    elif foto:
+        clases.append("con-foto")          # la foto a sangre, con duotono y velo
+        fondo = f'<img class="foto-bg" src="{foto}" alt=""><div class="foto-tinte"></div><div class="foto-velo"></div>'
     burbujas = '<div class="bub b1"></div><div class="bub b2"></div><div class="bub b3"></div>'
+    abre = lambda extra="": f'<div class="{" ".join(clases + ([extra] if extra else []))}" id="s{n}">'
 
     if tipo == "cierre":
-        return (f'<div class="slide cta" id="s{n}">{burbujas}<img class="cta-logo" src="{logo}" alt="">'
+        return (f'{abre("cta")}{burbujas}{fondo}<img class="cta-logo" src="{logo}" alt="">'
                 f'<h2 class="cta-h disp">{t(lam["titulo"])}</h2><p class="cta-sub">{t(lam.get("texto"))}</p>'
                 f'<div class="cta-btn">{fijos["gratis"]}</div><div class="cta-link">{fijos["bio"]}</div>'
                 f'<div class="wmf">Xupra<span class="e">Estate</span></div></div>')
+
+    if tipo == "frase":
+        sub = f'<p class="frase-sub">{t(lam["texto"])}</p>' if lam.get("texto") else ""
+        return (f'{abre("frase")}{burbujas}{fondo}{cabecera(lam.get("etiqueta"), logo)}'
+                f'<div class="comilla">“</div><h2 class="frase-h">{t(lam["titulo"])}</h2>{sub}</div>')
 
     if tipo == "portada":
         kick = f'<span class="kick">● {t(lam["kick"])}</span>' if lam.get("kick") else ""
         sub = f'<p class="cover-sub">{t(lam["texto"])}</p>' if lam.get("texto") else ""
         desliza = "" if lam.get("sola") else f'<div class="swipe"><span class="arrow">→</span> {fijos["desliza"]}</div>'
-        return (f'<div class="{" ".join(clases)}" id="s{n}">{burbujas}{personaje}{cabecera(lam.get("etiqueta"), logo)}'
+        return (f'{abre()}{burbujas}{fondo}{cabecera(lam.get("etiqueta"), logo)}'
                 f'<div class="body">{kick}<h1 class="cover-h disp">{t(lam["titulo"])}</h1>{sub}{desliza}</div></div>')
 
     if tipo == "pantalla":
-        clases.append("pantalla")
         kick = f'<span class="kick" style="margin-top:44px">● {t(lam["kick"])}</span>' if lam.get("kick") else ""
         sub = f'<p class="pt-sub">{t(lam["texto"])}</p>' if lam.get("texto") else ""
         corte = int(lam.get("subir", 0))   # px que se sube la captura para mostrar otra parte
         img = data_uri(os.path.join(plantilla, "pantallas", lam["pantalla"]))
-        return (f'<div class="{" ".join(clases)}" id="s{n}">{burbujas}{cabecera(lam.get("etiqueta"), logo)}'
+        return (f'{abre("pantalla")}{burbujas}{cabecera(lam.get("etiqueta"), logo)}'
                 f'<div class="body">{kick}<h1 class="pt-h disp">{t(lam["titulo"])}</h1>{sub}'
                 f'<div class="phone"><img src="{img}" style="margin-top:-{corte}px" alt=""></div></div></div>')
 
@@ -162,12 +184,12 @@ def html_lamina(lam, n, numeradas, total_numeradas, fijos, logo, plantilla=PLANT
         filas = "".join(f'<div class="fila"><span class="dot" style="color:{COLORES[f.get("color", "teal")]}"></span>'
                         f'<span>{t(f.get("texto"))}</span></div>' for f in lam["lista"])
         cuerpo = f'<div class="lista">{filas}</div>'
-    elif lam.get("personaje"):
+    elif lam.get("personaje") or lam.get("foto"):
         cuerpo = f'<p class="plain">{t(lam.get("texto"))}</p>'
     else:
         clase = "card quote" if lam.get("cita") else "card"
         cuerpo = f'<div class="cardwrap"><div class="{clase}">{t(lam.get("texto"))}</div></div>'
-    return (f'<div class="{" ".join(clases)}" id="s{n}"><div class="bub b1"></div><div class="bub b3"></div>{personaje}'
+    return (f'{abre()}<div class="bub b1"></div><div class="bub b3"></div>{fondo}'
             f'{cabecera(etiqueta, logo)}<div class="body">{cabeza}{titulo}{cuerpo}</div></div>')
 
 
@@ -182,7 +204,7 @@ def html_del_post(post, plantilla=PLANTILLA):
     for n, lam in enumerate(laminas, 1):
         if lam["tipo"] in ("punto", "mensaje"):
             numeradas += 1
-        partes.append(html_lamina(lam, n, numeradas, total, fijos, logo, plantilla))
+        partes.append(html_lamina(lam, n, numeradas, total, fijos, logo, plantilla, post.get("tema", "noche")))
     fuentes = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
                '<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">')
     return f'<!DOCTYPE html><html><head><meta charset="UTF-8">{fuentes}<style>{css}</style></head><body>{"".join(partes)}</body></html>'
@@ -198,7 +220,7 @@ def huella(post, plantilla=PLANTILLA):
     with open(os.path.join(plantilla, "logo.png"), "rb") as fh:
         h.update(fh.read())
     for lam in post.get("laminas") or []:
-        for campo, carpeta in (("personaje", "personajes"), ("pantalla", "pantallas")):
+        for campo, carpeta in ARCHIVOS_DE_LAMINA:
             if lam.get(campo):
                 with open(os.path.join(plantilla, carpeta, lam[campo]), "rb") as fh:
                     h.update(fh.read())
@@ -214,7 +236,7 @@ REVISION_JS = """
     const caja = s.getBoundingClientRect();
     const zona = s.querySelector('.body') || s;
     if (zona.scrollHeight > zona.clientHeight + 2) malos.push(`lamina ${i + 1}: el texto no cabe (sobran ${zona.scrollHeight - zona.clientHeight}px)`);
-    s.querySelectorAll('.cover-h,.cover-sub,.pt-title,.card,.bubble,.plain,.lista,.cta-h,.cta-sub,.cta-btn,.pt-h,.pt-sub,.kick,.chip').forEach(el => {
+    s.querySelectorAll('.cover-h,.cover-sub,.pt-title,.card,.bubble,.plain,.lista,.cta-h,.cta-sub,.cta-btn,.pt-h,.pt-sub,.kick,.chip,.frase-h,.frase-sub').forEach(el => {
       const r = el.getBoundingClientRect();
       if (r.right > caja.right - 40 || r.left < caja.left + 40) malos.push(`lamina ${i + 1}: un texto se sale por un lado`);
       if (el.scrollWidth > el.clientWidth + 2) malos.push(`lamina ${i + 1}: una palabra es demasiado larga para su caja`);

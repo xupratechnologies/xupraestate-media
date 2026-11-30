@@ -1,5 +1,6 @@
 id: en-c10-own-boss
 idioma: en
+tema: claro
 caption: |
   5 habits of agents who run their business like a business 💼
 
@@ -28,7 +29,7 @@ laminas:
 
     *real business*'
   texto: Simple. And almost nobody does all five.
-  personaje: mujer-1.jpg
+  foto: acuerdo.jpg
 - tipo: punto
   chip: Mornings
   titulo: 'They start with
@@ -59,6 +60,11 @@ laminas:
 
     after closing'
   texto: A message at one month and at one year. *Past clients are the next clients.*
+- tipo: frase
+  titulo: 'Past clients are the
+
+    *next clients.*'
+  texto: One message at a month. One at a year. That is the whole system.
 - tipo: cierre
   titulo: Close every lead. *Own your book of business.*
   texto: XupraEstate is the assistant that organizes your clients, reminds you of every follow-up and counts your commissions.

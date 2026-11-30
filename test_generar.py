@@ -132,6 +132,28 @@ def test_el_calendario_junta_la_cola_y_lo_publicado():
     assert c.igual_salvo_la_hora(d, otra) and not c.igual_salvo_la_hora(d, dict(d, por_dia=1))
 
 
+def test_los_temas_y_las_fotos():
+    post = post_de_prueba()
+    post["tema"] = "claro"
+    post["laminas"][0]["foto"] = "puerta.jpg"                 # portada: foto a sangre
+    post["laminas"][1]["foto"] = "sala.jpg"                   # punto: foto en franja
+    post["laminas"].insert(3, {"tipo": "frase", "titulo": "Una *frase*", "tema": "teal"})
+    assert g.problemas_del_post(post) == []
+    h = g.html_del_post(post)
+    assert 'class="slide t-claro con-foto"' in h and 'class="slide t-claro con-franja"' in h
+    assert 'class="slide t-teal frase"' in h and 'class="foto-velo"' in h
+    malo = post_de_prueba()
+    malo["tema"] = "morado"
+    assert "tema debe ser" in " ".join(g.problemas_del_post(malo))
+    malo = post_de_prueba()
+    malo["tema"] = "claro"
+    malo["laminas"][0]["personaje"] = "mujer-1.jpg"
+    assert "solo van con el tema noche" in " ".join(g.problemas_del_post(malo))
+    malo = post_de_prueba()
+    malo["laminas"][0]["foto"] = "no-existe.jpg"
+    assert "no existe plantilla/fotos/no-existe.jpg" in " ".join(g.problemas_del_post(malo))
+
+
 def json_texto(d):
     import json
     return json.dumps(d)

@@ -81,6 +81,20 @@ need to move?"
     texto: XupraEstate keeps every closing, date and note.
 ```
 
+Para que el feed no se vea igual todos los días hay varios estilos:
+
+| | |
+|---|---|
+| `tema: noche` | navy profundo (el de siempre). El único que admite `personaje` |
+| `tema: claro` | fondo claro y texto navy, como el modo claro de la app |
+| `tema: teal` | teal intenso con acentos dorados |
+| `foto: puerta.jpg` | una foto real de `plantilla/fotos/`: a sangre en la portada, en franja arriba en un punto |
+| `tipo: frase` | una lámina de solo tipografía, con una frase grande |
+
+El tema se pone una vez en el post y, si hace falta, se cambia en una lámina.
+En `cola.yaml` conviene alternar: un video cada tres posts y nunca dos posts
+seguidos con el mismo estilo.
+
 Una sola lámina es una foto; de 2 a 10, un carrusel. Antes de guardar, el
 generador comprueba en el navegador que ningún texto se salga de su lámina y
 que las fuentes de la marca cargaron: si algo no cabe, la corrida falla y no
