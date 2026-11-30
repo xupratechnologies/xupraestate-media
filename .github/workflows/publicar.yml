@@ -24,6 +24,10 @@ on:
         description: "Publicar aunque hoy ya haya salido un post"
         type: boolean
         default: false
+      esperar:
+        description: "Esperar a las 7:00 pm de Miami antes de publicar"
+        type: boolean
+        default: false
 
 concurrency:
   # Dos corridas a la vez podrian publicar el mismo post dos veces.
@@ -66,9 +70,10 @@ jobs:
             echo "esperar=si" >> "$GITHUB_OUTPUT"
           fi
 
-      # Solo en las corridas por cron; un disparo manual publica al momento.
+      # En las corridas por cron, y en un disparo manual que lo pida (sirve de
+      # respaldo cuando el cron de GitHub no arranca); si no, publica al momento.
       - name: Esperar a la hora de Miami
-        if: github.event_name == 'schedule' && steps.franja.outputs.esperar == 'si'
+        if: (github.event_name == 'schedule' && steps.franja.outputs.esperar == 'si') || github.event.inputs.esperar == 'true'
         run: |
           objetivo=$(TZ=America/New_York date -d "today ${{ steps.franja.outputs.hora }}" +%s)
           ahora=$(date +%s)
