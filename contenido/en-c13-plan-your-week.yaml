@@ -1,0 +1,48 @@
+id: en-c13-plan-your-week
+idioma: en
+tema: claro
+caption: |
+  20 minutes on Friday can save your whole Monday 🗓️
+
+  Before you close the laptop for the weekend, look back, check your dates and decide what matters next week. Four steps 👇
+
+  Do you plan your week, or does your week plan you? 💬
+
+  —
+  14 days free, no credit card. Link in bio.
+hashtags: [realestateagent, realtor, realtorlife, realtortips, weeklyplanning, timemanagement, latinorealtors, xupraestate]
+laminas:
+- tipo: portada
+  etiqueta: Planning
+  kick: every friday
+  titulo: "Plan your week\nin *20 minutes*"
+  texto: Four steps, one desk, one cup of coffee.
+  foto: planear.jpg
+- tipo: punto
+  chip: Look back
+  titulo: "What moved\nthis week?"
+  texto: Which deals advanced, which stalled, who did not answer. *Two minutes of honesty* before you plan anything.
+- tipo: punto
+  chip: Dates first
+  titulo: "Check every\ndeadline"
+  lista:
+  - color: rojo
+    texto: Closings and inspections
+  - color: amarillo
+    texto: Expiring agreements
+  - color: azul
+    texto: Booked appointments
+- tipo: punto
+  chip: Follow-ups
+  titulo: "List who is\ngoing quiet"
+  texto: Anyone you have not talked to in a few days goes on the list. *Give each one a day* to hear from you.
+- tipo: punto
+  chip: Top three
+  titulo: "Pick three\npriorities"
+  texto: Not twenty. Three things that would make *next week a good week*, written where you will see them on Monday.
+- tipo: frase
+  titulo: "A plan on Friday is a\n*calm Monday.*"
+  texto: Twenty minutes now saves the scramble later.
+- tipo: cierre
+  titulo: See your whole week *on one calendar*
+  texto: Appointments, overdue follow-ups and expiring agreements, together in the XupraEstate calendar.

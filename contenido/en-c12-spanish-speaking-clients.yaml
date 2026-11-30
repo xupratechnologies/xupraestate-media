@@ -1,0 +1,43 @@
+id: en-c12-spanish-speaking-clients
+idioma: en
+tema: teal
+caption: |
+  Many of your clients think in Spanish. Small habits make them feel understood 🗣️
+
+  It is not about being perfectly fluent. It is about asking, putting things in writing and explaining clearly. Five habits you can start with your next client 👇
+
+  What would you add to the list? 💬
+
+  —
+  14 days free, no credit card. Link in bio.
+hashtags: [realestateagent, realtor, realtorlife, realtortips, latinorealtors, bilingualrealtor, hispanicrealtors, xupraestate]
+laminas:
+- tipo: portada
+  etiqueta: Tips
+  kick: bilingual clients
+  titulo: "Working with\n*Spanish-speaking*\nclients"
+  texto: Five habits that help every client feel understood.
+  foto: familia.jpg
+- tipo: punto
+  chip: Language
+  titulo: "Ask, don't\nassume"
+  texto: Ask which language they prefer for calls and for messages. Some want *Spanish to talk and English on paper*, or the other way around.
+- tipo: punto
+  chip: In writing
+  titulo: "Recap every call\nin writing"
+  texto: After a call, send a short summary *in their language*. What you agreed, what comes next and when.
+- tipo: punto
+  chip: Family
+  titulo: "Ask who else\ndecides"
+  texto: A parent, a partner, a sibling. If someone else has a say, *invite them early*, not after the third showing.
+- tipo: punto
+  chip: Plain words
+  titulo: "Explain the\nterms"
+  texto: Earnest money, closing costs, contingency. These words are new to *many first-time buyers*. Explain them simply, in either language.
+- tipo: punto
+  chip: Their channel
+  titulo: "Answer where\nthey write"
+  texto: If they text you on WhatsApp, reply on WhatsApp. *Meet them where they already are.*
+- tipo: cierre
+  titulo: Your CRM, in *English and Spanish*
+  texto: XupraEstate works in both languages and keeps every client, note and follow-up in one place.

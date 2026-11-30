@@ -1,0 +1,42 @@
+id: en-c14-your-word
+idioma: en
+tema: noche
+caption: |
+  Your word is your brand 🤝
+
+  Clients rarely remember the exact words you used. They do remember whether you called when you said you would. Reliability is not a talent, it is a habit 👇
+
+  What is one promise you make to every client? 💬
+
+  —
+  14 days free, no credit card. Link in bio.
+hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatemindset, clientexperience, latinorealtors, xupraestate]
+laminas:
+- tipo: portada
+  etiqueta: Mindset
+  kick: your reputation
+  titulo: "Your word is\nyour *brand*"
+  texto: Clients remember who did what they said.
+  personaje: mujer-1.jpg
+- tipo: punto
+  chip: Small promises
+  titulo: "Small promises\ncount most"
+  texto: "\"I'll send it tonight.\" \"I'll call you Friday.\" Each one is a small test. *Keep it, or don't say it.*"
+- tipo: punto
+  chip: On time
+  titulo: "Call when you\nsaid you would"
+  texto: Not a day later with an apology. If you said 5 pm, *call at 5 pm*.
+- tipo: punto
+  chip: Bad news
+  titulo: "Share bad news\nearly"
+  texto: A delay, a low offer, a showing that went badly. Clients can handle the news. *What hurts trust is the surprise.*
+- tipo: frase
+  titulo: "Promises are easy.\n*Keeping them is the brand.*"
+  texto: Reliable is not a talent. It is a habit.
+- tipo: punto
+  chip: Write it
+  titulo: "Give every\npromise a date"
+  texto: Write it down the moment you say it, with the day it is due. *Then it is much harder to forget.*
+- tipo: cierre
+  titulo: Keep every *promise to a client*
+  texto: XupraEstate's daily coach lists who to contact first, and overdue follow-ups show up on your calendar.
