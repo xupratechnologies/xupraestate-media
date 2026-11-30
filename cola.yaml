@@ -45,7 +45,23 @@
 
 - contenido: en-c01-messages
 
+- id: en-whatif-01-leads-in-your-head
+  tipo: reel
+  serie: what_if
+  archivos: [reels/en-whatif-01-leads-in-your-head.mp4]
+  caption: |
+    What would happen if you kept every lead in your head? 🧠🌧️
+
+    Monday it's three leads. By Friday it's twenty. And somewhere in that flood is the one who was ready to buy.
+
+    XupraEstate turns a client red after 3 days without contact and tells you who to call first, so nobody gets lost.
+
+    Create your free account: link in bio. 14 days free, no credit card.
+  hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, followup, whatif, latinorealtors, xupraestate]
+
 - contenido: en-f01-commission
+
+- contenido: en-c02-bra
 
 - id: en-visitas
   tipo: reel
@@ -64,13 +80,13 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
-- contenido: en-c02-bra
+- contenido: en-c06-buyer-questions
 
 - video: en-v01-open-house
 
-- contenido: en-c06-buyer-questions
-
 - contenido: en-c04-organize
+
+- contenido: en-f02-agreement-calendar
 
 - id: en-senales
   tipo: reel
@@ -84,7 +100,7 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
-- contenido: en-f02-agreement-calendar
+- contenido: en-c09-offer-to-keys
 
 - id: en-notas
   tipo: reel
@@ -101,13 +117,13 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
-- contenido: en-c09-offer-to-keys
-
 - contenido: en-f03-ai-notes
+
+- contenido: en-c05-three-day-rule
 
 - video: en-v02-seller-texts
 
-- contenido: en-c05-three-day-rule
+- contenido: en-f04-compare-showings
 
 - id: en-errores
   tipo: reel
@@ -121,9 +137,9 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
-- contenido: en-f04-compare-showings
-
 - contenido: en-c08-referral-scripts
+
+- contenido: en-c07-your-morning
 
 - id: en-cartera
   tipo: reel
@@ -140,13 +156,13 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
-- contenido: en-c07-your-morning
+- contenido: en-c10-own-boss
 
 - video: en-v03-listing-appointment
 
-- contenido: en-c10-own-boss
-
 - contenido: en-f05-metrics
+
+- contenido: en-c03-mistakes
 
 - id: en-mensajes
   tipo: reel
@@ -160,7 +176,7 @@
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
 
-- contenido: en-c03-mistakes
+- contenido: en-f06-pipeline
 
 - id: en-calendario
   tipo: reel
@@ -176,7 +192,5 @@
     —
     14 days free, no credit card. Link in bio.
   hashtags: [realestateagent, realtor, realtorlife, realtortips, realestatecrm, realestatemarketing, latinorealtors, followup, xupraestate]
-
-- contenido: en-f06-pipeline
 
 - contenido: en-c11-first-24-hours
