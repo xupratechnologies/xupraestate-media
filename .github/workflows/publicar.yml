@@ -13,7 +13,14 @@ name: Publicar en Instagram
 on:
   schedule:
     - cron: "37 15 * * *"   # franja de mediodia
-    - cron: "37 21 * * *"   # franja de la tarde
+    # Franja de la tarde. El cron de GitHub puede llegar con horas de retraso o
+    # no llegar: van varios. El primero que llega espera a las 7:00 pm y publica;
+    # los demas ven que hoy ya salio un post y no hacen nada.
+    - cron: "17 20 * * *"
+    - cron: "37 21 * * *"
+    - cron: "13 22 * * *"
+    - cron: "43 22 * * *"
+    - cron: "19 23 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -73,21 +80,28 @@ jobs:
       # En las corridas por cron, y en un disparo manual que lo pida (sirve de
       # respaldo cuando el cron de GitHub no arranca); si no, publica al momento.
       - name: Esperar a la hora de Miami
+        id: hora
         if: (github.event_name == 'schedule' && steps.franja.outputs.esperar == 'si') || github.event.inputs.esperar == 'true'
         run: |
           objetivo=$(TZ=America/New_York date -d "today ${{ steps.franja.outputs.hora }}" +%s)
           ahora=$(date +%s)
           faltan=$(( objetivo - ahora ))
           echo "ahora en Miami: $(TZ=America/New_York date '+%F %H:%M %Z')"
-          # El tope de 4 h evita que un disparo a deshora deje el runner colgado.
-          if [ "$faltan" -gt 0 ] && [ "$faltan" -le 14400 ]; then
+          # Solo se publica cerca de la hora: desde 4 h antes (se espera) hasta
+          # 3 h despues (sale ya). Un cron que GitHub entrega a deshora NO publica:
+          # el 1 dic 2026 uno llego a las 5:10 am y saco un post de madrugada.
+          if [ "$faltan" -gt 14400 ] || [ "$faltan" -lt -10800 ]; then
+            echo "::warning::Fuera de la ventana de las ${{ steps.franja.outputs.hora }} (faltan ${faltan}s): no se publica."
+            echo "publicar=no" >> "$GITHUB_OUTPUT"
+          elif [ "$faltan" -gt 0 ]; then
             echo "esperando $faltan s hasta las ${{ steps.franja.outputs.hora }} de Miami"
             sleep "$faltan"
           else
-            echo "fuera de ventana (faltan ${faltan}s); se publica ya"
+            echo "pasada la hora por $(( -faltan )) s: se publica ya"
           fi
 
       - name: Publicar
+        if: steps.hora.outputs.publicar != 'no'
         env:
           FB_PAGE_TOKEN:  ${{ secrets.FB_PAGE_TOKEN }}
           IG_USER_ID:     ${{ secrets.IG_USER_ID }}
