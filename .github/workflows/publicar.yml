@@ -109,6 +109,12 @@ jobs:
             echo "pasada la hora por $(( -faltan )) s: se publica ya"
           fi
 
+      # La espera puede durar horas: se vuelve a leer la cola por si cambio
+      # el orden mientras tanto.
+      - name: Traer lo ultimo de la cola
+        if: steps.hora.outputs.publicar != 'no'
+        run: git pull --rebase || echo "::warning::No se pudo traer lo ultimo; se publica con lo que habia."
+
       - name: Publicar
         if: steps.hora.outputs.publicar != 'no'
         env:
