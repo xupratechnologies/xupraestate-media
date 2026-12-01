@@ -21,6 +21,11 @@ on:
     - cron: "13 22 * * *"
     - cron: "43 22 * * *"
     - cron: "19 23 * * *"
+  # Reloj de respaldo: una tarea programada en la nube de Claude toca
+  # disparo/ultimo.txt cada tarde. Sirve cuando el cron de GitHub no llega.
+  push:
+    branches: [main]
+    paths: ["disparo/**"]
   workflow_dispatch:
     inputs:
       dry_run:
@@ -85,7 +90,7 @@ jobs:
       # respaldo cuando el cron de GitHub no arranca); si no, publica al momento.
       - name: Esperar a la hora de Miami
         id: hora
-        if: (github.event_name == 'schedule' && steps.franja.outputs.esperar == 'si') || github.event.inputs.esperar == 'true'
+        if: (github.event_name == 'schedule' && steps.franja.outputs.esperar == 'si') || github.event_name == 'push' || github.event.inputs.esperar == 'true'
         run: |
           objetivo=$(TZ=America/New_York date -d "today ${{ steps.franja.outputs.hora }}" +%s)
           ahora=$(date +%s)

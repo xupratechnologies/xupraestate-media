@@ -1,0 +1,2 @@
+La tarea programada "XupraEstate - reloj de publicacion" escribe aqui ultimo.txt cada tarde.
+Ese cambio arranca la publicacion, que espera a las 7:00 pm de Miami.
