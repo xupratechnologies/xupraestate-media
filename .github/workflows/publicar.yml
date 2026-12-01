@@ -49,7 +49,11 @@ jobs:
   publicar:
     runs-on: ubuntu-latest
     steps:
+      # Siempre lo ultimo de main, no el commit que disparo la corrida: mientras
+      # esta espera su turno, la otra (publicar / generar) puede haber guardado algo.
       - uses: actions/checkout@v4
+        with:
+          ref: main
 
       - uses: actions/setup-python@v5
         with:
