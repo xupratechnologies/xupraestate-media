@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-01T05:12:39-05:00",
+ "generado": "2026-12-01T05:58:31-05:00",
  "zona": "America/New_York",
  "por_dia": 1,
  "horas": [
@@ -135,6 +135,17 @@
    "portada": "posts/en-c04-organize/1.jpg",
    "titulo": "How I organize 40 leads in one afternoon 🗂️",
    "caption": "How I organize 40 leads in one afternoon 🗂️\n\nYou do not need Salesforce or $300 a month. You need a system. Here is exactly how to go from chaos to knowing who to contact each day 👇\n\nSave it for the day you sit down to clean up your book of business 📌\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #productivity #realestateorganization #latinorealtors #xupraestate",
+   "publicado": null
+  },
+  {
+   "id": "ep02_open_house_follow_up",
+   "tipo": "reel",
+   "archivos": [
+    "reels/ep02_open_house_follow_up.mp4"
+   ],
+   "portada": "reels/portadas/ep02_open_house_follow_up.jpg",
+   "titulo": "Saturday: a great open house and twelve names on the sign-in sheet. Monday: the sheet is under your coffee. Two weeks later, the couple who loved the kitchen is touring homes with another agent.",
+   "caption": "Saturday: a great open house and twelve names on the sign-in sheet. Monday: the sheet is under your coffee. Two weeks later, the couple who loved the kitchen is touring homes with another agent.\n\nRun that Saturday again with XupraEstate: import your sign-in list from a spreadsheet, dictate a note by voice, and the AI suggests profile updates that you accept or reject, one by one.\n\nYour daily coach shows who to contact first, and any client who goes 3 days without contact turns red.\n\nCreate your free account: link in bio. 14 days free, no credit card.\n\n#realestateagent #realtor #xupraestate #openhouse #realestatetips #realtorlife #realestatecrm #leadfollowup",
    "publicado": null
   },
   {
@@ -397,6 +408,79 @@
    "portada": "posts/en-c11-first-24-hours/1.jpg",
    "titulo": "A new lead just came in. What you do in the next 24 hours decides the rest 📲",
    "caption": "A new lead just came in. What you do in the next 24 hours decides the rest 📲\n\nNot a script, a routine. Five small things that take minutes and make you the agent they remember 👇\n\nWhich one do you skip when you are busy? 💬\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #newleads #followup #latinorealtors #xupraestate",
+   "publicado": null
+  },
+  {
+   "id": "en-c12-spanish-speaking-clients",
+   "tipo": "carrusel",
+   "archivos": [
+    "posts/en-c12-spanish-speaking-clients/1.jpg",
+    "posts/en-c12-spanish-speaking-clients/2.jpg",
+    "posts/en-c12-spanish-speaking-clients/3.jpg",
+    "posts/en-c12-spanish-speaking-clients/4.jpg",
+    "posts/en-c12-spanish-speaking-clients/5.jpg",
+    "posts/en-c12-spanish-speaking-clients/6.jpg",
+    "posts/en-c12-spanish-speaking-clients/7.jpg"
+   ],
+   "portada": "posts/en-c12-spanish-speaking-clients/1.jpg",
+   "titulo": "Many of your clients think in Spanish. Small habits make them feel understood 🗣️",
+   "caption": "Many of your clients think in Spanish. Small habits make them feel understood 🗣️\n\nIt is not about being perfectly fluent. It is about asking, putting things in writing and explaining clearly. Five habits you can start with your next client 👇\n\nWhat would you add to the list? 💬\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #latinorealtors #bilingualrealtor #hispanicrealtors #xupraestate",
+   "publicado": null
+  },
+  {
+   "id": "en-c13-plan-your-week",
+   "tipo": "carrusel",
+   "archivos": [
+    "posts/en-c13-plan-your-week/1.jpg",
+    "posts/en-c13-plan-your-week/2.jpg",
+    "posts/en-c13-plan-your-week/3.jpg",
+    "posts/en-c13-plan-your-week/4.jpg",
+    "posts/en-c13-plan-your-week/5.jpg",
+    "posts/en-c13-plan-your-week/6.jpg",
+    "posts/en-c13-plan-your-week/7.jpg"
+   ],
+   "portada": "posts/en-c13-plan-your-week/1.jpg",
+   "titulo": "20 minutes on Friday can save your whole Monday 🗓️",
+   "caption": "20 minutes on Friday can save your whole Monday 🗓️\n\nBefore you close the laptop for the weekend, look back, check your dates and decide what matters next week. Four steps 👇\n\nDo you plan your week, or does your week plan you? 💬\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #weeklyplanning #timemanagement #latinorealtors #xupraestate",
+   "publicado": null
+  },
+  {
+   "id": "en-v04-time-wasters",
+   "tipo": "reel",
+   "archivos": [
+    "reels/en-v04-time-wasters.mp4"
+   ],
+   "portada": "reels/portadas/en-v04-time-wasters.jpg",
+   "titulo": "5 time-wasters to cut from your week ⏳",
+   "caption": "5 time-wasters to cut from your week ⏳\n\nNone of them looks like a big deal. Together they can eat hours you could spend with clients 👇\n\nWhich one steals the most time from you? 💬\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #timemanagement #productivity #latinorealtors #xupraestate",
+   "publicado": null
+  },
+  {
+   "id": "en-c14-your-word",
+   "tipo": "carrusel",
+   "archivos": [
+    "posts/en-c14-your-word/1.jpg",
+    "posts/en-c14-your-word/2.jpg",
+    "posts/en-c14-your-word/3.jpg",
+    "posts/en-c14-your-word/4.jpg",
+    "posts/en-c14-your-word/5.jpg",
+    "posts/en-c14-your-word/6.jpg",
+    "posts/en-c14-your-word/7.jpg"
+   ],
+   "portada": "posts/en-c14-your-word/1.jpg",
+   "titulo": "Your word is your brand 🤝",
+   "caption": "Your word is your brand 🤝\n\nClients rarely remember the exact words you used. They do remember whether you called when you said you would. Reliability is not a talent, it is a habit 👇\n\nWhat is one promise you make to every client? 💬\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #realestatemindset #clientexperience #latinorealtors #xupraestate",
+   "publicado": null
+  },
+  {
+   "id": "en-f07-log-showing",
+   "tipo": "foto",
+   "archivos": [
+    "posts/en-f07-log-showing/1.jpg"
+   ],
+   "portada": "posts/en-f07-log-showing/1.jpg",
+   "titulo": "Three showings in one afternoon, and by dinner they all blur together 🏡",
+   "caption": "Three showings in one afternoon, and by dinner they all blur together 🏡\n\nIn XupraEstate you log each showing as you walk out: how the client felt, a thumbs up or down on the kitchen, bedrooms, bathrooms and more, and whether they want to make an offer. Later you can compare the homes side by side and share a PDF with your client.\n\nWhat do you write down after a showing? 👇\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #showings #homebuyers #realestatecrm #xupraestate",
    "publicado": null
   }
  ]
