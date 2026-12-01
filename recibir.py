@@ -42,7 +42,7 @@ DURACION = (30.0, 75.0)
 VOLUMEN_MEDIO = (-25.0, -15.0)        # el nivel que el dueno aprobo ronda -19 / -20 dB
 VOLUMEN_PICO_MAX = -0.5
 NOMBRE = re.compile(r"ep\d{2}_[a-z0-9_]{3,60}")
-LEJOS_DE_OTRO_EPISODIO = 3            # posts de separacion entre dos episodios de la serie
+SEGUIDOS = 3                          # cuantos episodios de la serie pueden salir en dias seguidos
 
 
 def leer_yaml(ruta):
@@ -149,19 +149,21 @@ def es_de_la_serie(bloque):
 
 
 def donde_poner(bloques, publicados):
-    """La posicion del episodio nuevo: lo antes posible, pero dejando salir primero los
-    dos posts que siguen, nunca al lado de otro video y lejos de otro episodio."""
+    """La posicion del episodio nuevo: al frente de la cola, detras de los episodios
+    que ya esperan ahi (decision del dueno, 1 dic 2026: quiere estos videos seguidos).
+    Tras SEGUIDOS episodios en fila, contando los que acaban de salir, se deja pasar
+    un post de otro tipo."""
     ids = [id_de(b) for b in bloques]
-    primero = next((i for i, x in enumerate(ids) if x not in publicados), len(ids))
-    for pos in range(min(primero + 2, len(bloques)), len(bloques) + 1):
-        vecinos = [bloques[i] for i in (pos - 1, pos) if 0 <= i < len(bloques)]
-        if any(es_video(v) for v in vecinos):
-            continue
-        cerca = bloques[max(0, pos - LEJOS_DE_OTRO_EPISODIO):pos + LEJOS_DE_OTRO_EPISODIO]
-        if any(es_de_la_serie(c) for c in cerca):
-            continue
-        return pos
-    return len(bloques)
+    pos = next((i for i, x in enumerate(ids) if x not in publicados), len(ids))
+    fila, i = 0, pos - 1
+    while i >= 0 and es_de_la_serie(bloques[i]):
+        fila, i = fila + 1, i - 1
+    while True:
+        while pos < len(bloques) and es_de_la_serie(bloques[pos]):
+            pos, fila = pos + 1, fila + 1
+        if fila < SEGUIDOS or pos >= len(bloques):
+            return pos
+        pos, fila = pos + 1, 0
 
 
 def donde_poner_al_final(bloques):

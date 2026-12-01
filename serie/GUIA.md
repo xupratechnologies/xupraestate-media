@@ -134,5 +134,5 @@ realestateagent, realtor and xupraestate), `narracion` (the full narration) and
 Append the episode to `serie/episodios.yaml` with `n`, `tema` and `escenas`.
 
 GitHub then downloads the video, checks it (1080×1920, 30–75 s, sound between
--25 and -15 dB mean, no clipping), puts it in the queue a few posts ahead and
-publishes it at 7:00 pm Miami time. Nobody reviews it first.
+-25 and -15 dB mean, no clipping), puts it at the front of the queue (it goes out
+that evening or the next, 7:00 pm Miami time). Nobody reviews it first.

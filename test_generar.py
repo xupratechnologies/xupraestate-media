@@ -280,28 +280,33 @@ def test_un_video_que_no_sirve_no_entra():
     assert "satura" in r.problemas_del_video(dict(bien, pico=0.0))[0]
 
 
-def test_el_episodio_entra_pronto_pero_nunca_pegado_a_otro_video():
+def test_el_episodio_entra_al_frente_y_van_tres_seguidos_como_mucho():
     import recibir as r
     V, I, E = "- id: v{}NLX  tipo: reel".replace("NLX", chr(10)), "- contenido: i{}", "- episodio: e{}"
     cola = [V.format(1), I.format(1), V.format(2), I.format(2), I.format(3), V.format(3), I.format(4), I.format(5)]
-    # nada publicado: salen primero los dos siguientes; el primer hueco entre dos imagenes es el 4
-    assert r.donde_poner(cola, {}) == 4
-    # con el primero publicado, el hueco sigue siendo el mismo
-    assert r.donde_poner(cola, {"v1": {}}) == 4
-    # si ya hay un episodio cerca, se va mas lejos
-    con_episodio = cola[:4] + [E.format(1)] + cola[4:]
-    assert r.donde_poner(con_episodio, {}) == 8
-    # una cola de solo videos: al final
-    assert r.donde_poner([V.format(1), V.format(2)], {}) == 2
+    # nada publicado: es el siguiente en salir
+    assert r.donde_poner(cola, {}) == 0 and r.donde_poner([], {}) == 0
+    # con el primero publicado, va justo despues
+    assert r.donde_poner(cola, {"v1": {}}) == 1
+    # detras de los episodios que ya esperan al frente
+    assert r.donde_poner([E.format(1), E.format(2)] + cola, {}) == 2
+    # tres en fila: se deja pasar un post de otro tipo
+    tres = [E.format(1), E.format(2), E.format(3)]
+    assert r.donde_poner(tres + cola, {}) == 4
+    # los que acaban de salir tambien cuentan
+    assert r.donde_poner(tres + cola, {"e1": {}, "e2": {}, "e3": {}}) == 4
+    assert r.donde_poner(tres + cola, {"e1": {}, "e2": {}, "e3": {}, "v1": {}}) == 4
+    assert r.donde_poner(tres[:2] + cola, {"e1": {}, "e2": {}}) == 2
+    assert r.donde_poner(tres, {}) == 3
     assert r.es_video(E.format(1)) and r.es_video("- video: x") and not r.es_video(I.format(1))
     assert r.es_de_la_serie("- id: aNLX  tipo: reelNLX  serie: what_if".replace("NLX", chr(10))) and not r.es_de_la_serie(V.format(1))
     with tempfile.TemporaryDirectory() as raiz:
         ruta, pub = os.path.join(raiz, "cola.yaml"), os.path.join(raiz, "publicados.json")
         with open(ruta, "w", encoding="utf-8") as fh:
             fh.write("# cabecera" + chr(10) + chr(10) + (chr(10) * 2).join(cola) + chr(10))
-        assert r.encolar("ep02_x", ruta, pub) == 5 and r.encolar("ep02_x", ruta, pub) is None
+        assert r.encolar("ep02_x", ruta, pub) == 1 and r.encolar("ep02_x", ruta, pub) is None
         cabeza, bloques = r.bloques_de(open(ruta, encoding="utf-8").read())
-        assert cabeza == "# cabecera" and bloques[4] == "- episodio: ep02_x" and len(bloques) == 9
+        assert cabeza == "# cabecera" and bloques[0] == "- episodio: ep02_x" and len(bloques) == 9
         fila = p.desde_contenido({"episodio": "ep02_x"}, raiz)
         assert fila["tipo"] == "reel" and fila["archivos"] == ["reels/ep02_x.mp4"]
 
