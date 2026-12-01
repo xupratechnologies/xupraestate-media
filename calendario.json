@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-01T10:10:31-05:00",
+ "generado": "2026-12-01T18:12:13-05:00",
  "zona": "America/New_York",
  "por_dia": 1,
  "horas": [
@@ -41,6 +41,17 @@
     "fecha": "2026-12-01",
     "enlace": "https://www.instagram.com/p/DgZvJnzjfCQ/"
    }
+  },
+  {
+   "id": "ep03_buyer_agreement_expired",
+   "tipo": "reel",
+   "archivos": [
+    "reels/ep03_buyer_agreement_expired.mp4"
+   ],
+   "portada": "reels/portadas/ep03_buyer_agreement_expired.jpg",
+   "titulo": "Day one: Maria signs a buyer agreement with you. Ninety days. Easy to remember... until showings, calls and other clients eat the calendar.",
+   "caption": "Day one: Maria signs a buyer agreement with you. Ninety days. Easy to remember... until showings, calls and other clients eat the calendar.\n\nDay ninety-one: Maria finds THE house. You pull out the agreement, and it expired last week. Now you're chasing a new signature instead of writing the offer.\n\nRun those ninety days again with XupraEstate: every buyer agreement gets its own countdown, you get a warning 7 days before it expires, and your calendar shows expiring agreements right next to your appointments.\n\nCreate your free account: link in bio. 14 days free, no credit card.\n\n#realestateagent #realtor #xupraestate #buyersagent #buyeragreement #realestatetips #realtorlife #realestatecrm",
+   "publicado": null
   },
   {
    "id": "ep02_open_house_follow_up",
@@ -207,17 +218,6 @@
    "portada": "posts/en-f03-ai-notes/1.jpg",
    "titulo": "Dictate the note. The AI updates the client ✨",
    "caption": "Dictate the note. The AI updates the client ✨\n\n\"His budget went up to 350k and he wants to see homes on Saturday.\" You say it once and XupraEstate offers to update the budget, book the appointment and raise the interest level. You decide what gets saved.\n\n—\n14 days free, no credit card. Link in bio.\n\n#realestateagent #realtor #realtorlife #realtortips #ai #realestatecrm #latinorealtors #xupraestate",
-   "publicado": null
-  },
-  {
-   "id": "ep03_buyer_agreement_expired",
-   "tipo": "reel",
-   "archivos": [
-    "reels/ep03_buyer_agreement_expired.mp4"
-   ],
-   "portada": "reels/portadas/ep03_buyer_agreement_expired.jpg",
-   "titulo": "Day one: Maria signs a buyer agreement with you. Ninety days. Easy to remember... until showings, calls and other clients eat the calendar.",
-   "caption": "Day one: Maria signs a buyer agreement with you. Ninety days. Easy to remember... until showings, calls and other clients eat the calendar.\n\nDay ninety-one: Maria finds THE house. You pull out the agreement, and it expired last week. Now you're chasing a new signature instead of writing the offer.\n\nRun those ninety days again with XupraEstate: every buyer agreement gets its own countdown, you get a warning 7 days before it expires, and your calendar shows expiring agreements right next to your appointments.\n\nCreate your free account: link in bio. 14 days free, no credit card.\n\n#realestateagent #realtor #xupraestate #buyersagent #buyeragreement #realestatetips #realtorlife #realestatecrm",
    "publicado": null
   },
   {
