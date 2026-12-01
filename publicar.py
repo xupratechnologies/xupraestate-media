@@ -323,6 +323,15 @@ def main():
         return
 
     fecha = hoy()
+    # extra.txt: fechas (AAAA-MM-DD, una por linea) en las que sale un post mas a las 7:00 pm.
+    try:
+        with open(os.path.join(RAIZ, "extra.txt"), encoding="utf-8") as fh:
+            extras = {l.split("#")[0].strip() for l in fh}
+    except OSError:
+        extras = set()
+    if a.franja == "tarde" and str(fecha) in extras:
+        limite += 1
+        log(f"hoy ({fecha}) esta en extra.txt: sale un post mas")
     if publicados_el(publicados, fecha) >= limite and not a.forzar and not a.dry_run:
         log(f"hoy ({fecha}) ya se publicaron {limite}; no se publica otro")
         return
