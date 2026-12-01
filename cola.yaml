@@ -2,7 +2,9 @@
 #
 # Sale el primero que todavia no este en publicados.json: uno al dia a las
 # 7:00 pm de Miami, o dos (12:30 pm y 7:00 pm) si la variable POSTS_POR_DIA
-# del repositorio vale 2. No hay fechas: para cambiar el orden, mueve los
+# del repositorio vale 2. Los episodios de la serie "What if" salen solo martes,
+# jueves, sabado y domingo; los demas dias sale el resto, en su orden.
+# No hay fechas: para cambiar el orden, mueve los
 # bloques. Para quitar un post, borra su bloque.
 #
 # CAMPOS

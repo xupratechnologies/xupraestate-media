@@ -112,7 +112,16 @@ function programar(pendientes, inicio, horas) {
       turnos.push({ fecha: dia, hora: h });
     }
   }
-  return pendientes.map((post, i) => ({ ...post, fecha: turnos[i].fecha, hora: turnos[i].hora }));
+  // Igual que publicar.py: en dia de serie sale el primer episodio que espere; los
+  // demas dias, el primer post que no sea de la serie; si no queda, el primero que haya.
+  const dias = datos.dias_de_serie || [];
+  const faltan = [...pendientes];
+  return turnos.map(t => {
+    const toca = dias.includes(new Date(t.fecha + 'T12:00:00Z').getUTCDay());
+    let i = dias.length ? faltan.findIndex(p => !!p.serie === toca) : 0;
+    if (i < 0) i = 0;
+    return { ...faltan.splice(i, 1)[0], fecha: t.fecha, hora: t.hora };
+  });
 }
 
 function pintar() {

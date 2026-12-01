@@ -47,6 +47,27 @@ def test_sale_el_primero_que_no_se_ha_publicado():
         assert [f["id"] for f in p.pendientes(cola, {"a": {}})] == ["b"]
 
 
+def test_la_serie_sale_martes_jueves_sabado_y_domingo():
+    cola = [{"id": "i1"}, {"id": "e1", "serie": "what_if"}, {"id": "i2"}, {"id": "e2", "serie": "what_if"}]
+    dias = {"lun": "2026-12-07", "mar": "2026-12-01", "mie": "2026-12-02", "jue": "2026-12-03",
+            "vie": "2026-12-04", "sab": "2026-12-05", "dom": "2026-12-06"}
+    for d in ("mar", "jue", "sab", "dom"):
+        assert p.siguiente(cola, {}, dias[d])["id"] == "e1", d
+    for d in ("lun", "mie", "vie"):
+        assert p.siguiente(cola, {}, dias[d])["id"] == "i1", d
+    # una semana entera, en orden
+    hechos, orden = {}, []
+    for d in ("mar", "mie", "jue", "vie"):
+        f = p.siguiente(cola, hechos, dias[d])
+        orden.append(f["id"]); hechos[f["id"]] = {}
+    assert orden == ["e1", "i1", "e2", "i2"]
+    # si no queda de lo que toca, sale lo que haya
+    assert p.siguiente([{"id": "i1"}], {}, dias["mar"])["id"] == "i1"
+    assert p.siguiente([{"id": "e1", "serie": "what_if"}], {}, dias["mie"])["id"] == "e1"
+    assert p.siguiente(cola, {"i1": {}, "e1": {}, "i2": {}, "e2": {}}, dias["mar"]) is None
+    assert p.desde_contenido({"episodio": "x"}).get("serie") == "what_if"
+
+
 def test_cuenta_los_posts_de_cada_dia():
     publicados = {"a": {"fecha": "2026-12-01"}, "b": {"fecha": "2026-12-01"}, "c": {"fecha": "2026-12-02"}}
     assert p.publicados_el(publicados, "2026-12-01") == 2

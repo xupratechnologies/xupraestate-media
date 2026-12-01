@@ -74,7 +74,7 @@ def desde_contenido(fila, raiz=RAIZ):
         if os.path.isfile(ruta):
             with open(ruta, encoding="utf-8") as fh:
                 post = yaml.safe_load(fh) or {}
-        return {"id": ident, "tipo": "reel", "archivos": [f"reels/{ident}.mp4"],
+        return {"id": ident, "tipo": "reel", "archivos": [f"reels/{ident}.mp4"], "serie": "what_if",
                 "caption": post.get("caption", ""), "hashtags": post.get("hashtags") or []}
     if fila.get("video"):
         # Un video de lista: el texto del post vive en videos/<id>.yaml y el
@@ -168,11 +168,27 @@ def problemas_de(cola, raiz=RAIZ):
     return errores
 
 
-def siguiente(cola, publicados):
-    for fila in cola:
-        if str(fila.get("id")) not in publicados:
-            return fila
-    return None
+# Los videos de la serie "What if...?" salen martes, jueves, sabado y domingo
+# (decision del dueno, 1 dic 2026: un dia si y uno no, menos el fin de semana).
+# Los demas dias sale el resto de la cola. Lunes = 0.
+DIAS_DE_SERIE = (1, 3, 5, 6)
+
+
+def es_dia_de_serie(fecha):
+    return datetime.date.fromisoformat(str(fecha)).weekday() in DIAS_DE_SERIE
+
+
+def siguiente(cola, publicados, fecha=None):
+    """El primero de la cola que toca ese dia: en dia de serie, el primer episodio
+    que espere; los demas dias, el primer post que no sea de la serie. Si de lo
+    que toca no queda nada, sale el primero que haya. Sin fecha: el primero."""
+    faltan = pendientes(cola, publicados)
+    if not faltan:
+        return None
+    if fecha is None:
+        return faltan[0]
+    toca = es_dia_de_serie(fecha)
+    return next((f for f in faltan if bool(f.get("serie")) == toca), faltan[0])
 
 
 def pendientes(cola, publicados):
@@ -295,7 +311,8 @@ def main():
     if a.revisar:
         log(f"cola correcta: {len(cola)} posts, {len(faltan)} por publicar")
         if faltan:
-            log(f"el siguiente es: {faltan[0]['id']} ({faltan[0]['tipo']})")
+            prox = siguiente(cola, publicados, hoy())
+            log(f"el siguiente es: {prox['id']} ({prox['tipo']})")
         return
 
     if a.vigilar:
@@ -336,7 +353,7 @@ def main():
         log(f"hoy ({fecha}) ya se publicaron {limite}; no se publica otro")
         return
 
-    fila = siguiente(cola, publicados)
+    fila = siguiente(cola, publicados, fecha)
     if fila is None:
         print("::error::La cola de Instagram esta vacia: no hay nada que publicar.")
         sys.exit(1)
