@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-01T18:20:44-05:00",
+ "generado": "2026-12-01T19:02:04-05:00",
  "zona": "America/New_York",
  "por_dia": 1,
  "horas": [
@@ -71,6 +71,18 @@
    "portada": "reels/portadas/ep02_open_house_follow_up.jpg",
    "titulo": "Saturday: a great open house and twelve names on the sign-in sheet. Monday: the sheet is under your coffee. Two weeks later, the couple who loved the kitchen is touring homes with another agent.",
    "caption": "Saturday: a great open house and twelve names on the sign-in sheet. Monday: the sheet is under your coffee. Two weeks later, the couple who loved the kitchen is touring homes with another agent.\n\nRun that Saturday again with XupraEstate: import your sign-in list from a spreadsheet, dictate a note by voice, and the AI suggests profile updates that you accept or reject, one by one.\n\nYour daily coach shows who to contact first, and any client who goes 3 days without contact turns red.\n\nCreate your free account: link in bio. 14 days free, no credit card.\n\n#realestateagent #realtor #xupraestate #openhouse #realestatetips #realtorlife #realestatecrm #leadfollowup",
+   "serie": true,
+   "publicado": null
+  },
+  {
+   "id": "ep04_forgot_which_house",
+   "tipo": "reel",
+   "archivos": [
+    "reels/ep04_forgot_which_house.mp4"
+   ],
+   "portada": "reels/portadas/ep04_forgot_which_house.jpg",
+   "titulo": "Saturday: ten showings, back to back. House one had the big kitchen. House four had the yard for the dog. House seven... wait, which one had the lemon tree?",
+   "caption": "Saturday: ten showings, back to back. House one had the big kitchen. House four had the yard for the dog. House seven... wait, which one had the lemon tree?\n\nBy evening, all ten houses blur together. Then your client texts: \"Can we see the one with the yellow door again?\" Which yellow door?\n\nRun that Saturday again with XupraEstate: every showing gets its own checklist to mark what your clients love, you can dictate notes with your voice, and that night you compare the houses side by side and give your clients a PDF.\n\nCreate your free account: link in bio. 14 days free, no credit card.\n\n#realestateagent #realtor #xupraestate #buyersagent #showings #househunting #realestatetips #realtorlife #realestatecrm",
    "serie": true,
    "publicado": null
   },
