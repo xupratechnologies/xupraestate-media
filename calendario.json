@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-02T19:00:09-05:00",
+ "generado": "2026-12-03T09:48:38-05:00",
  "zona": "America/New_York",
  "por_dia": 1,
  "horas": [
@@ -103,6 +103,18 @@
     "fecha": "2026-12-02",
     "enlace": "https://www.instagram.com/p/Dgdyqw8FTzw/"
    }
+  },
+  {
+   "id": "ep05_new_lead_a_day_late",
+   "tipo": "reel",
+   "archivos": [
+    "reels/ep05_new_lead_a_day_late.mp4"
+   ],
+   "portada": "reels/portadas/ep05_new_lead_a_day_late.jpg",
+   "titulo": "Monday, 9 AM: a buyer rings your bell, ready to see homes this week. You think: I'll call them tomorrow.",
+   "caption": "Monday, 9 AM: a buyer rings your bell, ready to see homes this week. You think: I'll call them tomorrow.\n\nThe sun goes down, the sun comes up... and another agent already called them back that same morning. On Tuesday, the only visitor at your door is a tumbleweed.\n\nRun that Monday again with XupraEstate: add the new lead to your pipeline straight from your phone contacts, and every morning your daily coach lists who to contact first. Hot clients get flagged after 2 days without contact, and anyone you forget turns red after 3.\n\nCreate your free account: link in bio. 14 days free, no credit card.\n\n#realestateagent #realtor #xupraestate #leadfollowup #realestateleads #realestatetips #realtorlife #realestatecrm",
+   "serie": true,
+   "publicado": null
   },
   {
    "id": "en-c02-bra",
