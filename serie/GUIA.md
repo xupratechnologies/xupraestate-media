@@ -11,10 +11,34 @@ Account: @xupraestate. Site: xupraestate.com. 14-day free trial, no credit card.
 
 ## The series
 
-"What if…?": 45–55 second vertical shorts (1080×1920), in ENGLISH, in Higgsfield
-Content Factory's what-if format, Toy Planet style. Each one shows, with humour,
-what happens to an agent who works from memory, then runs the same day again with
-XupraEstate, and ends by asking the viewer to create a free account.
+45–55 second vertical shorts (1080×1920), in ENGLISH, in Higgsfield Content
+Factory's what-if format, Toy Planet style. Each one shows, with humour, an
+everyday mistake of an agent who works from memory and how XupraEstate fixes it,
+asks the viewer to create a free account, and LOOPS back to its own start.
+
+## Formats: change them every episode (owner, 2026-12-04)
+
+The owner does not want every video built the same way ("como Xupra Gamers: varios
+temas"). Three episodes go out each day, side by side in the feed. Read the
+`formato` of the last three entries in `serie/episodios.yaml` (an entry without
+one was WHAT IF) and pick a format NOT used in any of them that suits the topic:
+
+- WHAT IF: the classic. "What if you…?", the disaster from memory, then the same
+  day again with XupraEstate.
+- THREE MISTAKES: three mistakes about one topic, escalating from small to absurd,
+  each one fixed in a beat by a real feature.
+- ONE DAY: one agent's day from 7 am to 9 pm told by the clock, the chaos piling
+  up hour by hour, then the same clock with XupraEstate.
+- POV: "POV: …" in the first second, a tiny sketch seen through the agent's eyes
+  (a client's text, a showing, a call) that goes wrong and is saved.
+- BEFORE / AFTER: the screen split down the middle, the same Monday played on both
+  sides at once, memory on the left, XupraEstate on the right.
+- QUIZ: a question to the viewer in the first second ("Which of these clients are
+  you about to lose?"), three toy options, the answer and why at the end.
+
+The title on screen and the first line follow the format (only WHAT IF starts with
+"What if"). Write the format in the episode's entry as `formato:` (one of the names
+above, in capitals), in the "in production" entry too.
 
 ## The look is shared; the scenes are not
 
@@ -27,7 +51,7 @@ Keep (this is the template):
 - pill-shaped chips that pop with a bounce, big numbers with racing counters;
 - word-by-word captions in heavy caps around y=1425, the spoken word highlighted;
 - a hook in the first 2 seconds, about 12–14 shots, motion in every shot;
-- a clear "from memory / with XupraEstate" turn, and the closing card.
+- a clear "from memory / with XupraEstate" turn, the closing card and the loop.
 
 Never use (they belong to the other business): rising water or floods, a
 hurricane or storm spiral, a bathtub with oars, a rubber duck, a floating couch or
@@ -55,17 +79,25 @@ Palette accents: teal #0EA5A0, navy #0D1F3C, gold #F59E0B, plus the toy world's
 warm roofs and greens. Caption highlight: #FFD21F. Fonts: Archivo Black for chips
 and numbers, DM Sans 700 for small text.
 
-## The ending (fixed)
+## The ending: call to action, then a perfect loop (owner, 2026-12-04)
 
-- Narration ends with exactly: "Stop running your business from memory. Create
-  your free account at Supra Estate dot com. Fourteen days free. No credit card."
-  (Written "Supra Estate" so the voice says it right. On screen and in captions it
-  is always XUPRAESTATE.)
-- End card, last 6–7 s: a cream rounded panel with the logo
+- The call to action, said in full: "Create your free account at Supra Estate dot
+  com. Fourteen days free. No credit card." (Written "Supra Estate" so the voice
+  says it right. On screen and in captions it is always XUPRAESTATE.)
+- End card while it is said, about 4–5 s: a cream rounded panel with the logo
   (https://raw.githubusercontent.com/xupratechnologies/xupraestate-media/main/plantilla/logo.png),
   the wordmark "XupraEstate", one line that fits the episode, a teal button
   "Create your free account" with XUPRAESTATE.COM in big type, and under it
   "14 days free · no credit card".
+- Then the LOOP, the series' signature, never skipped: the narration's very last
+  line trails off and leads straight into the first line (for example the last
+  line "…and on Monday the phone rings again, and—" before a first line "What if
+  you answered every new lead a day late?"), and over the last 1.5–2 s the picture
+  moves back to the exact opening frame, so the end and the start join without a
+  cut. Plant an open loop early (a question or a "hold that thought") and pay it
+  off just before the call to action.
+- The opening frame is also the cover: keep the hook text inside the centre
+  square, because the profile grid crops it.
 
 ## What may be said about the app (only this)
 
@@ -131,8 +163,9 @@ credit card."), `hashtags` (a list, without #, 6–9 items, always including
 realestateagent, realtor and xupraestate), `narracion` (the full narration) and
 `escenas` (one line: the sets and gags used).
 
-Append the episode to `serie/episodios.yaml` with `n`, `tema` and `escenas`.
+Append the episode to `serie/episodios.yaml` with `n`, `tema`, `formato` and
+`escenas`.
 
 GitHub then downloads the video, checks it (1080×1920, 30–75 s, sound between
 -25 and -15 dB mean, no clipping), puts it at the front of the queue. Episodes go
-out on Tuesdays, Thursdays, Saturdays and Sundays at 7:00 pm Miami time. Nobody reviews it first.
+out three a day, at 11:00 am, 3:00 pm and 7:00 pm Miami time. Nobody reviews it first.
