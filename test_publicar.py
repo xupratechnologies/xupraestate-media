@@ -47,24 +47,19 @@ def test_sale_el_primero_que_no_se_ha_publicado():
         assert [f["id"] for f in p.pendientes(cola, {"a": {}})] == ["b"]
 
 
-def test_la_serie_sale_martes_jueves_sabado_y_domingo():
+def test_la_serie_sale_primero_todos_los_dias():
     cola = [{"id": "i1"}, {"id": "e1", "serie": "what_if"}, {"id": "i2"}, {"id": "e2", "serie": "what_if"}]
-    dias = {"lun": "2026-12-07", "mar": "2026-12-01", "mie": "2026-12-02", "jue": "2026-12-03",
-            "vie": "2026-12-04", "sab": "2026-12-05", "dom": "2026-12-06"}
-    for d in ("mar", "jue", "sab", "dom"):
-        assert p.siguiente(cola, {}, dias[d])["id"] == "e1", d
-    for d in ("lun", "mie", "vie"):
-        assert p.siguiente(cola, {}, dias[d])["id"] == "i1", d
-    # una semana entera, en orden
+    for fecha in ("2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13"):
+        assert p.siguiente(cola, {}, fecha)["id"] == "e1", fecha
+    # tres franjas de un dia: primero los episodios, despues lo demas
     hechos, orden = {}, []
-    for d in ("mar", "mie", "jue", "vie"):
-        f = p.siguiente(cola, hechos, dias[d])
+    for _ in range(3):
+        f = p.siguiente(cola, hechos, "2026-12-07")
         orden.append(f["id"]); hechos[f["id"]] = {}
-    assert orden == ["e1", "i1", "e2", "i2"]
-    # si no queda de lo que toca, sale lo que haya
-    assert p.siguiente([{"id": "i1"}], {}, dias["mar"])["id"] == "i1"
-    assert p.siguiente([{"id": "e1", "serie": "what_if"}], {}, dias["mie"])["id"] == "e1"
-    assert p.siguiente(cola, {"i1": {}, "e1": {}, "i2": {}, "e2": {}}, dias["mar"]) is None
+    assert orden == ["e1", "e2", "i1"]
+    # sin episodios, sale lo que haya
+    assert p.siguiente([{"id": "i1"}], {}, "2026-12-08")["id"] == "i1"
+    assert p.siguiente(cola, {"i1": {}, "e1": {}, "i2": {}, "e2": {}}, "2026-12-08") is None
     assert p.desde_contenido({"episodio": "x"}).get("serie") == "what_if"
 
 
@@ -75,18 +70,30 @@ def test_cuenta_los_posts_de_cada_dia():
     assert p.publicados_el({}, "2026-12-01") == 0
 
 
-def test_el_limite_diario_es_1_o_2():
+def test_el_limite_diario_es_1_2_o_3():
+    assert p.posts_por_dia("3") == 3
     assert p.posts_por_dia("2") == 2
     assert p.posts_por_dia("1") == 1
-    for raro in (None, "", "dos", "0", "5", "-1"):
+    for raro in (None, "", "dos", "0", "4", "-1"):
         assert p.posts_por_dia(raro) == 1, raro
 
 
-def test_mediodia_solo_publica_con_dos_al_dia():
-    assert p.toca_en_franja("tarde", 1) is True
-    assert p.toca_en_franja("mediodia", 1) is False
-    assert p.toca_en_franja("mediodia", 2) is True
-    assert p.toca_en_franja("tarde", 2) is True
+def test_las_franjas_que_publican_segun_el_ritmo():
+    assert p.franjas_activas(1) == ["noche"]
+    assert p.franjas_activas(2) == ["tarde", "noche"]
+    assert p.franjas_activas(3) == ["manana", "tarde", "noche"]
+    assert p.toca_en_franja("manana", 1) is False
+    assert p.toca_en_franja("manana", 3) is True
+    assert p.FRANJAS == {"manana": "11:00", "tarde": "15:00", "noche": "19:00"}
+
+
+def test_cada_franja_publica_una_vez():
+    pub = {"a": {"fecha": "2026-12-05", "franja": "manana"},
+           "b": {"fecha": "2026-12-04"},   # anotado antes de las franjas: era la noche
+           "c": {"fecha": "2026-12-05", "franja": "noche"}}
+    assert p.publicados_en_franja(pub, "2026-12-05", "manana") == 1
+    assert p.publicados_en_franja(pub, "2026-12-05", "tarde") == 0
+    assert p.publicados_en_franja(pub, "2026-12-04", "noche") == 1
 
 
 def test_el_texto_lleva_los_hashtags_con_almohadilla():

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """publicar.py — publica en el Instagram de XupraEstate el siguiente post de la cola.
 
-Uno o dos posts al dia (variable POSTS_POR_DIA, por defecto 1), en el orden de
+De uno a tres posts al dia (variable POSTS_POR_DIA, por defecto 1), en el orden de
 cola.yaml. No hay fechas en la cola: cada vez sale "el siguiente que no se ha
 publicado". Asi la cola arranca el dia que se conecta la cuenta y un dia
 fallido no deja un hueco: el post sale en la siguiente corrida.
 
-Hay dos franjas: mediodia (12:30 de Miami) y tarde (19:00). Con 1 post al dia
-solo publica la de la tarde; con 2, publican las dos.
+Hay tres franjas, hora de Miami: manana (11:00), tarde (15:00) y noche (19:00).
+Con 1 post al dia solo publica la noche; con 2, tarde y noche; con 3, las tres.
+Cada franja publica una sola vez al dia.
 
 Lo ya publicado se anota en publicados.json (lo commitea el workflow). Ese
 archivo es la unica memoria: sin el, el mismo post saldria todos los dias.
@@ -18,7 +19,7 @@ Uso:
   python publicar.py               publica el siguiente
   python publicar.py --vigilar     falla si quedan pocos posts en la cola
 
-Variables: FB_PAGE_TOKEN, IG_USER_ID, PAGES_BASE_URL, POSTS_POR_DIA (1 o 2).
+Variables: FB_PAGE_TOKEN, IG_USER_ID, PAGES_BASE_URL, POSTS_POR_DIA (1, 2 o 3).
 """
 import argparse
 import datetime
@@ -168,10 +169,11 @@ def problemas_de(cola, raiz=RAIZ):
     return errores
 
 
-# Los videos de la serie "What if...?" salen martes, jueves, sabado y domingo
-# (decision del dueno, 1 dic 2026: un dia si y uno no, menos el fin de semana).
-# Los demas dias sale el resto de la cola. Lunes = 0.
-DIAS_DE_SERIE = (1, 3, 5, 6)
+# Los videos de la serie "What if...?" salen primero todos los dias y en cada
+# franja (decision del dueno, 4 dic 2026: tres al dia, 11 am, 3 pm y 7 pm). Si no
+# hay episodio listo, sale lo siguiente del resto de la cola. Lunes = 0.
+# (Antes, del 1 al 4 dic: solo martes, jueves, sabado y domingo.)
+DIAS_DE_SERIE = (0, 1, 2, 3, 4, 5, 6)
 
 
 def es_dia_de_serie(fecha):
@@ -200,18 +202,33 @@ def publicados_el(publicados, fecha):
 
 
 def posts_por_dia(valor):
-    """1 o 2. Cualquier otra cosa (vacio, texto, 5) cuenta como 1: ante la duda,
+    """1, 2 o 3. Cualquier otra cosa (vacio, texto, 5) cuenta como 1: ante la duda,
     publicar de menos."""
     try:
         n = int(str(valor).strip())
     except (TypeError, ValueError):
         return 1
-    return 2 if n == 2 else 1
+    return n if n in (1, 2, 3) else 1
+
+
+# Franjas en orden, con su hora de Miami.
+FRANJAS = {"manana": "11:00", "tarde": "15:00", "noche": "19:00"}
+
+
+def franjas_activas(limite):
+    """Las ultimas `limite` franjas: con 1 solo la noche; con 2, tarde y noche."""
+    return list(FRANJAS)[-limite:]
 
 
 def toca_en_franja(franja, limite):
-    """La franja de mediodia solo existe cuando se publican 2 al dia."""
-    return franja != "mediodia" or limite >= 2
+    return franja in franjas_activas(limite)
+
+
+def publicados_en_franja(publicados, fecha, franja):
+    """Lo ya publicado hoy en esa franja. Lo anotado antes del 4 dic 2026 no
+    tiene franja: salia a las 7:00 pm, asi que cuenta como noche."""
+    return sum(1 for v in publicados.values()
+               if v.get("fecha") == fecha and v.get("franja", "noche") == franja)
 
 
 # ── Meta ──────────────────────────────────────────────────────
@@ -296,7 +313,7 @@ def main():
     ap.add_argument("--vigilar", action="store_true", help="falla si quedan pocos posts")
     ap.add_argument("--dry-run", action="store_true", help="crea el contenedor pero NO publica")
     ap.add_argument("--forzar", action="store_true", help="publica aunque hoy ya se haya llegado al limite")
-    ap.add_argument("--franja", choices=("mediodia", "tarde"), default="tarde")
+    ap.add_argument("--franja", choices=tuple(FRANJAS), default="noche")
     a = ap.parse_args()
 
     cola = leer_cola()
@@ -336,7 +353,7 @@ def main():
 
     limite = posts_por_dia(os.environ.get("POSTS_POR_DIA"))
     if not toca_en_franja(a.franja, limite) and not a.forzar and not a.dry_run:
-        log("franja de mediodia y la cuenta publica 1 post al dia: no toca")
+        log(f"franja {a.franja}: con {limite} post(s) al dia no publica")
         return
 
     fecha = hoy()
@@ -346,12 +363,18 @@ def main():
             extras = {l.split("#")[0].strip() for l in fh}
     except OSError:
         extras = set()
-    if a.franja == "tarde" and str(fecha) in extras:
+    en_franja = 1
+    if a.franja == "noche" and str(fecha) in extras:
+        en_franja = 2
         limite += 1
-        log(f"hoy ({fecha}) esta en extra.txt: sale un post mas")
-    if publicados_el(publicados, fecha) >= limite and not a.forzar and not a.dry_run:
-        log(f"hoy ({fecha}) ya se publicaron {limite}; no se publica otro")
-        return
+        log(f"hoy ({fecha}) esta en extra.txt: sale un post mas a las 7:00 pm")
+    if not a.forzar and not a.dry_run:
+        if publicados_en_franja(publicados, fecha, a.franja) >= en_franja:
+            log(f"hoy ({fecha}) ya salio el post de la franja {a.franja}; no se publica otro")
+            return
+        if publicados_el(publicados, fecha) >= limite:
+            log(f"hoy ({fecha}) ya se publicaron {limite}; no se publica otro")
+            return
 
     fila = siguiente(cola, publicados, fecha)
     if fila is None:
@@ -371,7 +394,7 @@ def main():
             enlace = api("get", media_id, fields="permalink").get("permalink", "")
         except Exception:
             pass
-        publicados[str(fila["id"])] = {"fecha": fecha, "media_id": media_id, "enlace": enlace}
+        publicados[str(fila["id"])] = {"fecha": fecha, "franja": a.franja, "media_id": media_id, "enlace": enlace}
         with open(PUBLICADOS, "w", encoding="utf-8") as fh:
             json.dump(publicados, fh, ensure_ascii=False, indent=2)
             fh.write("\n")

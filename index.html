@@ -76,7 +76,7 @@
   <div class="datos" id="datos"></div>
   <div class="controles" id="controles" hidden>
     <label>Primer día de publicación<input type="date" id="inicio"></label>
-    <label>Posts al día<select id="ritmo"><option value="1">1 · 7:00 pm</option><option value="2">2 · 12:30 pm y 7:00 pm</option></select></label>
+    <label>Posts al día<select id="ritmo"><option value="1">1 · 7:00 pm</option><option value="2">2 · 3:00 pm y 7:00 pm</option><option value="3">3 · 11:00 am, 3:00 pm y 7:00 pm</option></select></label>
     <p class="nota" id="nota-controles"></p>
   </div>
   <div class="filtros" id="filtros"></div>
@@ -87,7 +87,8 @@
 
 <script>
 const NOMBRE = { reel: 'Video', carrusel: 'Carrusel', foto: 'Imagen' };
-const HORA = { '12:30': '12:30 pm', '19:00': '7:00 pm' };
+const HORA = { '11:00': '11:00 am', '15:00': '3:00 pm', '19:00': '7:00 pm' };
+const HORAS = { '1': ['19:00'], '2': ['15:00', '19:00'], '3': ['11:00', '15:00', '19:00'] };
 let datos = null, filtro = 'todos';
 
 // La fecha y la hora de Miami, sin depender de la zona del telefono que mira la pagina.
@@ -129,7 +130,7 @@ function pintar() {
   const hechos = datos.posts.filter(p => p.publicado).map(p => ({ ...p, fecha: p.publicado.fecha, hora: null }));
   const pendientes = datos.posts.filter(p => !p.publicado);
   const inicio = document.getElementById('inicio').value || hoy.fecha;
-  const horas = document.getElementById('ritmo').value === '2' ? ['12:30', '19:00'] : ['19:00'];
+  const horas = HORAS[document.getElementById('ritmo').value] || ['19:00'];
   const futuros = programar(pendientes, inicio < hoy.fecha ? hoy.fecha : inicio, horas);
   const ultimo = futuros.length ? futuros[futuros.length - 1].fecha : null;
 

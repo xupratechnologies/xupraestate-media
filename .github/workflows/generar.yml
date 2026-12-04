@@ -29,8 +29,10 @@ on:
         default: false
 
 concurrency:
-  # Comparte turno con la publicacion: los dos escriben en el repositorio.
-  group: publicar-instagram
+  # Grupo propio desde el 4 dic 2026: la publicacion espera horas a su franja y,
+  # con el grupo compartido, cancelaba las corridas que reciben los episodios.
+  # Las dos guardan con pull --rebase, asi que pueden correr a la vez.
+  group: generar-instagram
   cancel-in-progress: false
 
 permissions:

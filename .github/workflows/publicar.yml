@@ -2,9 +2,11 @@ name: Publicar en Instagram
 
 # Publica el siguiente post de cola.yaml que no este en publicados.json.
 #
-# Dos franjas, hora de Miami (America/New_York):
-#   mediodia  12:30   solo si la variable POSTS_POR_DIA vale 2
-#   tarde     19:00   siempre
+# Tres franjas, hora de Miami (America/New_York):
+#   manana  11:00   solo si la variable POSTS_POR_DIA vale 3
+#   tarde   15:00   si vale 2 o 3
+#   noche   19:00   siempre
+# Cada franja publica una sola vez al dia; los episodios de la serie salen primero.
 #
 # El cron de GitHub solo entiende UTC y no sabe de horario de verano, asi que
 # cada cron solo ARRANCA temprano (antes de su hora de Miami tanto en EDT como
@@ -12,10 +14,21 @@ name: Publicar en Instagram
 # tambien absorbe el retraso habitual del cron de GitHub.
 on:
   schedule:
-    - cron: "37 15 * * *"   # franja de mediodia
-    # Franja de la tarde. El cron de GitHub puede llegar con horas de retraso o
-    # no llegar: van varios. El primero que llega espera a las 7:00 pm y publica;
-    # los demas ven que hoy ya salio un post y no hacen nada.
+    # El cron de GitHub puede llegar con horas de retraso o no llegar: van varios
+    # por franja. El primero que llega espera a su hora y publica; los demas ven
+    # que esa franja ya salio y no hacen nada. El nombre de la franja sale de la
+    # hora UTC del cron (paso "Decidir la franja").
+    # Franja de la manana (11:00): 13-14 UTC = 8-9 am EST / 9-10 am EDT.
+    - cron: "07 13 * * *"
+    - cron: "37 13 * * *"
+    - cron: "17 14 * * *"
+    - cron: "47 14 * * *"
+    # Franja de la tarde (15:00): 17-18 UTC = 12-1 pm EST / 1-2 pm EDT.
+    - cron: "07 17 * * *"
+    - cron: "37 17 * * *"
+    - cron: "17 18 * * *"
+    - cron: "47 18 * * *"
+    # Franja de la noche (19:00).
     - cron: "17 20 * * *"
     - cron: "37 21 * * *"
     - cron: "13 22 * * *"
@@ -37,13 +50,20 @@ on:
         type: boolean
         default: false
       esperar:
-        description: "Esperar a las 7:00 pm de Miami antes de publicar"
+        description: "Esperar a la hora de la franja antes de publicar"
         type: boolean
         default: false
+      franja:
+        description: "Franja (manana 11:00, tarde 15:00, noche 19:00)"
+        type: choice
+        options: [noche, tarde, manana]
+        default: noche
 
 concurrency:
-  # Dos corridas a la vez podrian publicar el mismo post dos veces.
-  group: publicar-instagram
+  # Dos corridas a la vez podrian publicar el mismo post dos veces. Grupo propio:
+  # una corrida que espera su hora no debe frenar ni cancelar la que recibe los
+  # episodios (generar.yml), que guarda con pull --rebase.
+  group: publicar-instagram-turno
   cancel-in-progress: false
 
 permissions:
@@ -74,16 +94,28 @@ jobs:
       - name: Decidir la franja
         id: franja
         run: |
-          if [ "${{ github.event.schedule }}" = "37 15 * * *" ]; then
-            echo "nombre=mediodia" >> "$GITHUB_OUTPUT"; echo "hora=12:30" >> "$GITHUB_OUTPUT"
+          CRON="${{ github.event.schedule }}"
+          HORA_UTC=$(echo "$CRON" | awk '{print $2}')
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            NOMBRE="${{ github.event.inputs.franja }}"
+          elif [ -z "$CRON" ]; then
+            NOMBRE=noche            # el reloj de respaldo (push a disparo/) es la noche
+          elif [ "$HORA_UTC" -le 15 ]; then
+            NOMBRE=manana
+          elif [ "$HORA_UTC" -le 19 ]; then
+            NOMBRE=tarde
           else
-            echo "nombre=tarde" >> "$GITHUB_OUTPUT"; echo "hora=19:00" >> "$GITHUB_OUTPUT"
+            NOMBRE=noche
           fi
-          # Con 1 post al dia la franja de mediodia no publica: no hay que esperar.
-          if [ "${{ github.event.schedule }}" = "37 15 * * *" ] && [ "${{ vars.POSTS_POR_DIA }}" != "2" ]; then
-            echo "esperar=no" >> "$GITHUB_OUTPUT"
-          else
+          case "$NOMBRE" in manana) HORA=11:00;; tarde) HORA=15:00;; *) NOMBRE=noche; HORA=19:00;; esac
+          echo "nombre=$NOMBRE" >> "$GITHUB_OUTPUT"; echo "hora=$HORA" >> "$GITHUB_OUTPUT"
+          echo "franja: $NOMBRE ($HORA de Miami)"
+          # Una franja que con el ritmo actual no publica no espera a nada.
+          if python -c "import publicar as p, sys; sys.exit(0 if p.toca_en_franja('$NOMBRE', p.posts_por_dia('${{ vars.POSTS_POR_DIA }}')) else 1)"; then
             echo "esperar=si" >> "$GITHUB_OUTPUT"
+          else
+            echo "esperar=no" >> "$GITHUB_OUTPUT"
+            echo "con POSTS_POR_DIA=${{ vars.POSTS_POR_DIA }} la franja $NOMBRE no publica"
           fi
 
       # En las corridas por cron, y en un disparo manual que lo pida (sirve de

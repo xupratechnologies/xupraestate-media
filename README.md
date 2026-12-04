@@ -119,7 +119,7 @@ Variable del repositorio:
 | | |
 |---|---|
 | `PAGES_BASE_URL` | `https://xupratechnologies.github.io/xupraestate-media` |
-| `POSTS_POR_DIA` | `1` (solo a las 7:00 pm) o `2` (12:30 pm y 7:00 pm). Sin definir cuenta como 1 |
+| `POSTS_POR_DIA` | `1` (7:00 pm), `2` (3:00 pm y 7:00 pm) o `3` (11:00 am, 3:00 pm y 7:00 pm). Sin definir cuenta como 1 |
 
 Mientras falten los secrets, la corrida diaria termina en verde con un aviso y
 no publica nada.
@@ -158,16 +158,17 @@ aquí: se hacen aparte y se suben ya hechos a `reels/`.
 
 ## La serie "What if…?" se hace sola
 
-Una tarea programada en la nube de Claude hace un episodio (video Toy Planet con
-voz y música) y sube solo un borrador `borradores/epNN_tema.yaml` con la dirección
+Una tarea programada en la nube de Claude hace tres episodios al día, a las 3, 5 y
+7 am de Miami (video Toy Planet con voz y música); cada corrida hace uno y sube solo un borrador `borradores/epNN_tema.yaml` con la dirección
 del video. GitHub lo recibe (`recibir.py`): baja el video, comprueba tamaño,
 duración y volumen, lo deja en `reels/`, guarda su texto en `serie/hechos/` y lo
 coloca al frente de la cola, detrás de los episodios que ya esperan ahí.
 
-Los episodios de la serie salen solo **martes, jueves, sábado y domingo** (nunca dos
-días seguidos entre semana); lunes, miércoles y viernes sale el resto de la cola, en
-su orden. Si un día no queda de lo que toca, sale lo que haya. Los días están en
-`DIAS_DE_SERIE` de `publicar.py`.
+Desde el 4 dic 2026 (pedido del dueño) los episodios salen **primero en cada franja,
+todos los días**: 11:00 am, 3:00 pm y 7:00 pm. Si en una franja no hay episodio listo
+(una corrida falló o se acabaron los créditos de Higgsfield), sale lo siguiente del
+resto de la cola, así nunca queda un hueco. Los días están en `DIAS_DE_SERIE` y las
+horas en `FRANJAS`, los dos en `publicar.py`.
 
 La dirección creativa, los temas y lo que se puede decir de la app están en
 `serie/GUIA.md`: para cambiar cómo salen los episodios, se edita ese archivo.

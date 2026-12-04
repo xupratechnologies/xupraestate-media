@@ -51,7 +51,7 @@ def armar(cola, publicados, por_dia, conectado, ahora):
         "generado": ahora.isoformat(timespec="seconds"),
         "zona": "America/New_York",
         "por_dia": por_dia,
-        "horas": ["12:30", "19:00"] if por_dia == 2 else ["19:00"],
+        "horas": [p.FRANJAS[f] for f in p.franjas_activas(por_dia)],
         "conectado": bool(conectado),
         # Dias en que sale la serie, como los cuenta el navegador (domingo = 0).
         "dias_de_serie": sorted((d + 1) % 7 for d in p.DIAS_DE_SERIE),
