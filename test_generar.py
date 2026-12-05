@@ -168,7 +168,7 @@ def test_el_calendario_junta_la_cola_y_lo_publicado():
         {"id": "f", "tipo": "foto", "archivos": ["posts/f/1.jpg"], "caption": "Foto"},
     ]
     d = c.armar(cola, {"v": {"fecha": "2026-12-01", "media_id": "1", "enlace": "https://x"}}, 2, "", datetime.datetime(2026, 12, 2, 9, 0))
-    assert d["por_dia"] == 2 and d["horas"] == ["12:30", "19:00"] and d["conectado"] is False
+    assert d["por_dia"] == 2 and d["horas"] == ["15:00", "19:00"] and d["conectado"] is False
     assert d["posts"][0]["portada"] == "reels/portadas/v.jpg" and d["posts"][1]["portada"] == "posts/f/1.jpg"
     assert d["posts"][0]["titulo"] == "Primera linea"
     assert d["posts"][0]["publicado"] == {"fecha": "2026-12-01", "enlace": "https://x"} and d["posts"][1]["publicado"] is None
