@@ -193,6 +193,19 @@ def siguiente(cola, publicados, fecha=None):
     return next((f for f in faltan if bool(f.get("serie")) == toca), faltan[0])
 
 
+# Solo videos (decision del dueno, 5 dic 2026): las fotos y carruseles se quedan
+# en la cola, pero no salen mientras esto valga True. Para volver a publicar
+# imagenes, ponlo en False.
+SOLO_VIDEOS = True
+
+
+def lo_que_sale(cola, solo_videos=None):
+    """La cola sin lo que hoy no se publica: con SOLO_VIDEOS, solo los reels."""
+    if solo_videos is None:
+        solo_videos = SOLO_VIDEOS
+    return [f for f in cola if f.get("tipo") == "reel"] if solo_videos else list(cola)
+
+
 def pendientes(cola, publicados):
     return [f for f in cola if str(f.get("id")) not in publicados]
 
@@ -324,6 +337,7 @@ def main():
             log(f"ERROR en cola.yaml: {e}")
         sys.exit(1)
 
+    cola = lo_que_sale(cola)
     faltan = pendientes(cola, publicados)
     if a.revisar:
         log(f"cola correcta: {len(cola)} posts, {len(faltan)} por publicar")

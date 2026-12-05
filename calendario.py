@@ -87,7 +87,7 @@ def igual_salvo_la_hora(a, b):
 
 
 def main():
-    cola = p.leer_cola()
+    cola = p.lo_que_sale(p.leer_cola())
     nuevas = hacer_portadas(cola)
     if nuevas:
         print("portadas de video nuevas: " + ", ".join(nuevas))

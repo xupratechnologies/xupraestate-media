@@ -113,9 +113,17 @@ def test_la_cola_real_esta_bien():
     assert p.problemas_de(p.leer_cola()) == []
 
 
+def test_solo_videos():
+    cola = [{"id": "f", "tipo": "foto"}, {"id": "r", "tipo": "reel"}, {"id": "c", "tipo": "carrusel"}]
+    assert [f["id"] for f in p.lo_que_sale(cola, True)] == ["r"]
+    assert [f["id"] for f in p.lo_que_sale(cola, False)] == ["f", "r", "c"]
+    assert p.siguiente(p.lo_que_sale(cola, True), {}, "2026-12-07")["id"] == "r"
+
+
 if __name__ == "__main__":
     pruebas = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for prueba in pruebas:
         prueba()
         print("ok ", prueba.__name__)
     print(f"{len(pruebas)} pruebas pasaron")
+
