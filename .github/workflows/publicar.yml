@@ -35,7 +35,8 @@ on:
     - cron: "43 22 * * *"
     - cron: "19 23 * * *"
   # Reloj de respaldo: una tarea programada en la nube de Claude toca
-  # disparo/ultimo.txt cada tarde. Sirve cuando el cron de GitHub no llega.
+  # disparo/ultimo.txt antes de cada franja (3 veces al dia). Sirve cuando el
+  # cron de GitHub no llega (el 5 dic 2026 no llego ninguno de la manana).
   push:
     branches: [main]
     paths: ["disparo/**"]
@@ -99,7 +100,12 @@ jobs:
           if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
             NOMBRE="${{ github.event.inputs.franja }}"
           elif [ -z "$CRON" ]; then
-            NOMBRE=noche            # el reloj de respaldo (push a disparo/) es la noche
+            # El reloj de respaldo (push a disparo/) toca antes de cada franja:
+            # la franja sale de la hora de Miami en que llega. Hasta las 13:59
+            # es la manana (tambien recupera una de 11:00 que se perdio), hasta
+            # las 17:59 la tarde, despues la noche.
+            H=$((10#$(TZ=America/New_York date +%H)))
+            if [ "$H" -lt 14 ]; then NOMBRE=manana; elif [ "$H" -lt 18 ]; then NOMBRE=tarde; else NOMBRE=noche; fi
           elif [ "$HORA_UTC" -le 15 ]; then
             NOMBRE=manana
           elif [ "$HORA_UTC" -le 19 ]; then
