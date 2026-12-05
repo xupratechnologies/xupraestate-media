@@ -101,11 +101,11 @@ jobs:
             NOMBRE="${{ github.event.inputs.franja }}"
           elif [ -z "$CRON" ]; then
             # El reloj de respaldo (push a disparo/) toca antes de cada franja:
-            # la franja sale de la hora de Miami en que llega. Hasta las 13:59
-            # es la manana (tambien recupera una de 11:00 que se perdio), hasta
-            # las 17:59 la tarde, despues la noche.
+            # la franja sale de la hora de Miami en que llega. Hasta las 11:59
+            # es la manana, hasta las 15:59 la tarde, despues la noche. La tarea
+            # toca a las 14:10, 18:10 y 22:10 UTC: 9/10, 13/14 y 17/18 h en Miami.
             H=$((10#$(TZ=America/New_York date +%H)))
-            if [ "$H" -lt 14 ]; then NOMBRE=manana; elif [ "$H" -lt 18 ]; then NOMBRE=tarde; else NOMBRE=noche; fi
+            if [ "$H" -lt 12 ]; then NOMBRE=manana; elif [ "$H" -lt 16 ]; then NOMBRE=tarde; else NOMBRE=noche; fi
           elif [ "$HORA_UTC" -le 15 ]; then
             NOMBRE=manana
           elif [ "$HORA_UTC" -le 19 ]; then
