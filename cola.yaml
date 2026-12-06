@@ -69,6 +69,8 @@
 
 - episodio: ep09_one_day_double_booked
 
+- episodio: ep10_sticky_note_pipeline
+
 - id: en-visitas
   tipo: reel
   archivos: [reels/en-visitas.mp4]
