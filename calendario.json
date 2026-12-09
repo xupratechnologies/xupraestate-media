@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09T03:27:14-05:00",
+ "generado": "2026-12-09T05:50:22-05:00",
  "zona": "America/New_York",
  "por_dia": 3,
  "horas": [
@@ -292,6 +292,18 @@
    "portada": "reels/portadas/ep18_follow_up_texts_from_scratch.jpg",
    "titulo": "Same agent, same evening, 12 clients waiting for a text. Only one side makes it to dinner.",
    "caption": "Same agent, same evening, 12 clients waiting for a text. Only one side makes it to dinner.\n\nOn the left, every text from scratch: type, delete, type again. By 7 PM it's four texts and three coffees. At 9 the text for Maya goes to Tom. At 11 the cafe closes and five clients heard nothing.\n\nOn the right, with XupraEstate: the daily coach lists who to contact first, message templates (Pro plan) let you write your best check-in once and use it for every client, and anyone you miss turns red after 3 days. Then: pizza.\n\nCreate your free account: link in bio. 14 days free, no credit card.\n\n#realestateagent #realtor #xupraestate #realestatecrm #realtorlife #realestatetips #followup #realestatemarketing",
+   "serie": true,
+   "publicado": null
+  },
+  {
+   "id": "ep19_forgot_client_after_closing",
+   "tipo": "reel",
+   "archivos": [
+    "reels/ep19_forgot_client_after_closing.mp4"
+   ],
+   "portada": "reels/portadas/ep19_forgot_client_after_closing.jpg",
+   "titulo": "Friday: closing day. Keys, photos, confetti. Saturday: the clients go in a snow globe, on the shelf. Next!",
+   "caption": "Friday: closing day. Keys, photos, confetti. Saturday: the clients go in a snow globe, on the shelf. Next!\n\nDay 3 they ask for a plumber. No reply. Month 3: dust. Month 9: cobwebs. Then a baby is on the way, they need a bigger house... and they call the agent on the fridge magnet. What was his name again?\n\nWith XupraEstate: a closing checklist for every client, the next check-in on your calendar, notes by voice where the AI suggests profile updates you accept or reject, clients who turn red after 3 days without contact, and a daily coach that lists who to contact first.\n\nCreate your free account: link in bio. 14 days free, no credit card.\n\n#realestateagent #realtor #xupraestate #realestatecrm #realtorlife #realestatetips #pastclients #closingday",
    "serie": true,
    "publicado": null
   },
