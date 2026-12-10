@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-10T03:43:49-05:00",
+ "generado": "2026-12-10T05:37:46-05:00",
  "zona": "America/New_York",
  "por_dia": 3,
  "horas": [
@@ -340,6 +340,18 @@
    "portada": "reels/portadas/ep21_quiz_leads_you_remembered.jpg",
    "titulo": "Quiz: three leads are waiting at three stops. Which one are you about to forget? A, B or C?",
    "caption": "Quiz: three leads are waiting at three stops. Which one are you about to forget? A, B or C?\n\nThis agent only works the leads he remembers, so his bus stops at A every single day. B signed in at an open house, and her number sits in an old spreadsheet. C texted three weeks ago and got buried in his phone. The answer: B and C. Any lead you don't see, you forget.\n\nWith XupraEstate you can import contacts from a spreadsheet, your phone or a vCard. A client turns red after 3 days without contact, and a daily coach lists who to contact first.\n\nCreate your free account: link in bio. 14 days free, no credit card.\n\n#realestateagent #realtor #xupraestate #realestatecrm #realtorlife #realestatetips #leadfollowup #realestateleads",
+   "serie": true,
+   "publicado": null
+  },
+  {
+   "id": "ep22_where_closings_come_from",
+   "tipo": "reel",
+   "archivos": [
+    "reels/ep22_where_closings_come_from.mp4"
+   ],
+   "portada": "reels/portadas/ep22_where_closings_come_from.jpg",
+   "titulo": "POV: it's December. Six closings this year... and no idea where they came from.",
+   "caption": "POV: it's December. Six closings this year... and no idea where they came from.\n\nEvery house in this garden grew from a seed: an open house, a referral, a sign-in sheet. But nobody wrote down which. So next year you guess, pour everything into the fanciest seed bag, and nothing comes up. Meanwhile, the happy client who sent you two friends gets no water.\n\nWith XupraEstate you can dictate a note the day you meet someone (\"met at Sunday's open house\"), the AI suggests the profile update and you accept it, and a daily coach lists who to contact first.\n\nCreate your free account: link in bio. 14 days free, no credit card.\n\n#realestateagent #realtor #xupraestate #realestatecrm #realestatereferrals #realestatetips #realtorlife #leadgeneration",
    "serie": true,
    "publicado": null
   },
