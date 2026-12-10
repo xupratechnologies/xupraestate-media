@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09T07:37:06-05:00",
+ "generado": "2026-12-10T03:43:49-05:00",
  "zona": "America/New_York",
  "por_dia": 3,
  "horas": [
@@ -328,6 +328,18 @@
    "portada": "reels/portadas/en-whatif-01-leads-in-your-head.jpg",
    "titulo": "What would happen if you kept every lead in your head? 🧠🌧️",
    "caption": "What would happen if you kept every lead in your head? 🧠🌧️\n\nMonday it's three leads. By Friday it's twenty. And somewhere in that flood is the one who was ready to buy.\n\nXupraEstate turns a client red after 3 days without contact and tells you who to call first, so nobody gets lost.\n\nCreate your free account: link in bio. 14 days free, no credit card.\n\n#realestateagent #realtor #realtorlife #realtortips #realestatecrm #followup #whatif #latinorealtors #xupraestate",
+   "serie": true,
+   "publicado": null
+  },
+  {
+   "id": "ep21_quiz_leads_you_remembered",
+   "tipo": "reel",
+   "archivos": [
+    "reels/ep21_quiz_leads_you_remembered.mp4"
+   ],
+   "portada": "reels/portadas/ep21_quiz_leads_you_remembered.jpg",
+   "titulo": "Quiz: three leads are waiting at three stops. Which one are you about to forget? A, B or C?",
+   "caption": "Quiz: three leads are waiting at three stops. Which one are you about to forget? A, B or C?\n\nThis agent only works the leads he remembers, so his bus stops at A every single day. B signed in at an open house, and her number sits in an old spreadsheet. C texted three weeks ago and got buried in his phone. The answer: B and C. Any lead you don't see, you forget.\n\nWith XupraEstate you can import contacts from a spreadsheet, your phone or a vCard. A client turns red after 3 days without contact, and a daily coach lists who to contact first.\n\nCreate your free account: link in bio. 14 days free, no credit card.\n\n#realestateagent #realtor #xupraestate #realestatecrm #realtorlife #realestatetips #leadfollowup #realestateleads",
    "serie": true,
    "publicado": null
   },
